@@ -4,7 +4,7 @@ import { CanvasWorkspaceHistoryPanel } from "./canvas-workspace-history-panel";
 import type { InsertAssetPayload } from "./asset-picker-modal";
 import { useDeferredValue, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Button, Grid } from "antd";
-import { Home, PanelLeftClose, PanelLeftOpen, Layers3, Images, ListChecks, History, X } from "lucide-react";
+import { Home, Layers3, Images, ListChecks, History, X } from "lucide-react";
 import { AppDrawer } from "@/components/ui/product/app-drawer";
 import { searchCanvasNodes } from "@/lib/canvas/canvas-node-search";
 import { useEffectiveConfig } from "@/stores/use-config-store";
@@ -98,9 +98,8 @@ export function CanvasWorkspacePanel({
         <>
             <div className={`canvas-workspace-shell ${open && screens.lg ? "is-expanded" : ""}`} style={{ ...canvasDockStyle(theme), "--canvas-workspace-base": theme.node.panel, background: undefined } as CSSProperties}>
                 <nav className="canvas-workspace-rail" aria-label="画布左侧菜单" data-canvas-no-zoom onWheel={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()}>
-                    <Link to="/" className="canvas-workspace-rail-button" aria-label="主页" title="返回主页">
+                    <Link to="/" className="canvas-workspace-rail-button" aria-label="主页" title="主页">
                         <Home />
-                        <span>主页</span>
                     </Link>
                     <span className="canvas-workspace-rail-divider" aria-hidden />
                     <div className="canvas-workspace-rail-items">
@@ -109,7 +108,8 @@ export function CanvasWorkspacePanel({
                                 key={id}
                                 type="button"
                                 className="canvas-workspace-rail-button"
-                                title={open && tab === id ? `收起${label}` : `打开${label}`}
+                                title={label}
+                                aria-label={open && tab === id ? `收起${label}` : `打开${label}`}
                                 aria-pressed={open && tab === id}
                                 onPointerDown={markPointer}
                                 onKeyDown={markKeyboard}
@@ -122,24 +122,9 @@ export function CanvasWorkspacePanel({
                                 }}
                             >
                                 <Icon />
-                                <span>{label}</span>
                             </button>
                         ))}
                     </div>
-                    <span className="canvas-workspace-rail-divider is-end" aria-hidden />
-                    <button
-                        className="canvas-workspace-rail-button canvas-workspace-rail-toggle"
-                        type="button"
-                        onClick={open ? onClose : onOpen}
-                        onPointerDown={markPointer}
-                        onKeyDown={markKeyboard}
-                        aria-expanded={open}
-                        aria-label={open ? "折叠面板" : "展开面板"}
-                        title={open ? "收起面板，扩大画布" : "展开工作区面板"}
-                    >
-                        {open ? <PanelLeftClose /> : <PanelLeftOpen />}
-                        <span>{open ? "收起" : "展开"}</span>
-                    </button>
                 </nav>
                 {open && screens.lg ? (
                     <aside className="w-80 shrink-0 min-h-0" aria-label="画布工作区">

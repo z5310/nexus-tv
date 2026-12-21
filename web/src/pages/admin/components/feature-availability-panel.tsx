@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { App, Button, Skeleton } from "antd";
 import { Switch } from "@/pages/admin/ui/controls";
-import { AlertTriangle, Clapperboard, Coins, ListChecks, MonitorCog, PlugZap, RadioTower, RefreshCw, ShieldCheck, Boxes, ImageIcon, Quote } from "lucide-react";
+import { AlertTriangle, Clapperboard, ListChecks, MonitorCog, PlugZap, RadioTower, RefreshCw, ShieldCheck, Boxes, ImageIcon } from "lucide-react";
 
 import { Link } from "react-router";
 
@@ -12,7 +12,7 @@ import { AdminStatusBadge } from "./admin-ui";
 import "./feature-availability-panel.css";
 
 type FeatureKey =
-    "shortDramaEnabled" | "taskCenterEnabled" | "creditsEnabled" | "customChannelsEnabled" | "inspirationSourcesVisible" | "frontendModelsEnabled" | "pluginCenterEnabled" | "systemPluginsVisibleToUsers" | "imageWorkbenchEnabled" | "videoWorkbenchEnabled";
+    "shortDramaEnabled" | "taskCenterEnabled" | "customChannelsEnabled" | "frontendModelsEnabled" | "pluginCenterEnabled" | "systemPluginsVisibleToUsers" | "imageWorkbenchEnabled" | "videoWorkbenchEnabled";
 type FeatureRow = {
     key: FeatureKey;
     title: string;
@@ -24,9 +24,7 @@ type FeatureRow = {
 const editableFeatureKeys: FeatureKey[] = [
     "shortDramaEnabled",
     "taskCenterEnabled",
-    "creditsEnabled",
     "customChannelsEnabled",
-    "inspirationSourcesVisible",
     "imageWorkbenchEnabled",
     "videoWorkbenchEnabled",
     "frontendModelsEnabled",
@@ -48,22 +46,10 @@ const workspaceFeatureRows: FeatureRow[] = [
         icon: <ListChecks className="size-4" aria-hidden="true" />,
     },
     {
-        key: "creditsEnabled",
-        title: "积分计费",
-        description: "控制积分中心弹窗及新任务的积分预授权与结算。",
-        icon: <Coins className="size-4" aria-hidden="true" />,
-    },
-    {
         key: "customChannelsEnabled",
         title: "自定义渠道",
         description: "允许用户配置并使用自己的模型渠道。",
         icon: <RadioTower className="size-4" aria-hidden="true" />,
-    },
-    {
-        key: "inspirationSourcesVisible",
-        title: "素材来源署名",
-        description: "显示创作首页的素材来源说明；关闭后隐藏该面板。",
-        icon: <Quote className="size-4" aria-hidden="true" />,
     },
     {
         key: "imageWorkbenchEnabled",
@@ -183,17 +169,6 @@ export default function FeatureAvailabilityPanel() {
 
     const requestFeatureChange = (key: FeatureKey, enabled: boolean) => {
         if (!savedFeatures || saving || savedFeatures[key] === enabled) return;
-        if (key === "creditsEnabled" && !enabled) {
-            modal.confirm({
-                title: "关闭用户积分功能？",
-                content: "保存后新创建的任务和系统渠道请求将不再扣减积分；已经冻结的计费订单仍按原规则结算，已有余额和流水继续保留。",
-                okText: "确认关闭",
-                cancelText: "取消",
-                okButtonProps: { danger: true },
-                onOk: () => setFeature(key, false),
-            });
-            return;
-        }
         if (key === "frontendModelsEnabled" && !enabled) {
             modal.confirm({
                 title: "关闭前台模型功能？",
@@ -384,16 +359,17 @@ function effectiveFeatureValue(features: FeatureAvailability, key: FeatureKey) {
 
 function toEditablePayload(features: FeatureAvailability) {
     return {
+        welcomeEnabled: false,
         shortDramaEnabled: features.shortDramaEnabled,
         taskCenterEnabled: features.taskCenterEnabled,
-        creditsEnabled: features.creditsEnabled,
+        creditsEnabled: false,
         customChannelsEnabled: features.customChannelsEnabled,
-        inspirationSourcesVisible: features.inspirationSourcesVisible,
         imageWorkbenchEnabled: features.imageWorkbenchEnabled,
         videoWorkbenchEnabled: features.videoWorkbenchEnabled,
         frontendModelsEnabled: features.frontendModelsEnabled,
         pluginCenterEnabled: features.pluginCenterEnabled,
         systemPluginsVisibleToUsers: features.systemPluginsVisibleToUsers,
+        inspirationSourcesVisible: false,
     };
 }
 
@@ -408,12 +384,10 @@ function parseFeatureAvailability(value: unknown): FeatureAvailability {
         if (typeof record[key] !== "boolean") throw new Error("功能开放配置响应缺少有效开关状态");
     }
     return {
-        welcomeEnabled: record.welcomeEnabled as boolean,
         shortDramaEnabled: record.shortDramaEnabled as boolean,
         taskCenterEnabled: record.taskCenterEnabled as boolean,
-        creditsEnabled: record.creditsEnabled as boolean,
+        creditsEnabled: false,
         customChannelsEnabled: record.customChannelsEnabled as boolean,
-        inspirationSourcesVisible: record.inspirationSourcesVisible as boolean,
         imageWorkbenchEnabled: record.imageWorkbenchEnabled as boolean,
         videoWorkbenchEnabled: record.videoWorkbenchEnabled as boolean,
         frontendModelsEnabled: record.frontendModelsEnabled as boolean,

@@ -25,12 +25,8 @@ export type CanvasAppearance = Omit<CanvasAppearanceSelection, "mode"> & {
 };
 
 export const CANVAS_APPEARANCE_PRESETS: ReadonlyArray<{ id: CanvasAppearancePresetId; label: string; values: CanvasCustomAppearance }> = [
-    { id: "light", label: "经典浅色", values: { baseTheme: "light", backgroundColor: "#F0F0F0", backgroundBrightness: 0, gridColor: "#000000", gridOpacity: 23 } },
-    { id: "pink", label: "粉色", values: { baseTheme: "light", backgroundColor: "#F3DCE5", backgroundBrightness: 0, gridColor: "#000000", gridOpacity: 23 } },
-    { id: "sand", label: "米色", values: { baseTheme: "light", backgroundColor: "#EEE5D8", backgroundBrightness: 0, gridColor: "#000000", gridOpacity: 23 } },
-    { id: "mint", label: "浅绿", values: { baseTheme: "light", backgroundColor: "#DFE9E6", backgroundBrightness: 0, gridColor: "#000000", gridOpacity: 23 } },
-    { id: "dark", label: "经典深色", values: { baseTheme: "dark", backgroundColor: "#000000", backgroundBrightness: 0, gridColor: "#FFFFFF", gridOpacity: 32 } },
-    { id: "slate", label: "柔和深灰", values: { baseTheme: "dark", backgroundColor: "#101418", backgroundBrightness: 0, gridColor: "#CFD8E3", gridOpacity: 30 } },
+    { id: "dark", label: "深空暗黑", values: { baseTheme: "dark", backgroundColor: "#0D1320", backgroundBrightness: 0, gridColor: "#94A3B8", gridOpacity: 22 } },
+    { id: "slate", label: "深海青蓝", values: { baseTheme: "dark", backgroundColor: "#0C1826", backgroundBrightness: 0, gridColor: "#67E8F9", gridOpacity: 16 } },
 ];
 
 export type CanvasAppearanceDefault = {
@@ -57,12 +53,12 @@ export function canvasAppearanceForTheme(theme: CanvasColorTheme, previous?: Can
 }
 
 export function canvasAppearanceForPreset(id: CanvasAppearancePresetId, previous?: CanvasAppearance): CanvasAppearance {
-    const preset = CANVAS_APPEARANCE_PRESETS.find((item) => item.id === id)!;
+    const preset = CANVAS_APPEARANCE_PRESETS.find((item) => item.id === id) ?? CANVAS_APPEARANCE_PRESETS[0];
     const saved = rememberAppearance(previous);
     const custom = saved[preset.values.baseTheme]?.custom;
     return withThemeMemory({
         mode: "preset",
-        preset: { id, values: { ...preset.values } },
+        preset: { id: preset.id, values: { ...preset.values } },
         ...(custom ? { custom: { ...custom } } : {}),
     }, previous);
 }
@@ -129,7 +125,7 @@ function rememberAppearance(appearance?: CanvasAppearance): NonNullable<CanvasAp
         memory[appearance.custom.baseTheme] = { mode: "custom", custom: { ...appearance.custom } };
     }
     if (appearance?.mode === "preset" || appearance?.mode === "custom") {
-        const theme = canvasAppearanceBaseTheme(appearance, "light");
+        const theme = canvasAppearanceBaseTheme(appearance, "dark");
         memory[theme] = {
             mode: appearance.mode,
             ...(appearance.preset?.values.baseTheme === theme ? { preset: { ...appearance.preset, values: { ...appearance.preset.values } } } : {}),
@@ -144,22 +140,19 @@ function withThemeMemory(next: CanvasAppearance, previous?: CanvasAppearance): C
     return Object.keys(themeMemory).length ? { ...next, themeMemory } : next;
 }
 
-export function canvasAppearanceBaseTheme(appearance: CanvasAppearance | undefined, fallback: CanvasColorTheme): CanvasColorTheme {
-    if (appearance?.mode === "light" || appearance?.mode === "dark") return appearance.mode;
-    if (appearance?.mode === "preset" && appearance.preset) return appearance.preset.values.baseTheme;
-    return appearance?.custom?.baseTheme === "light" || appearance?.custom?.baseTheme === "dark"
-        ? appearance.custom.baseTheme
-        : fallback;
+export function canvasAppearanceBaseTheme(_appearance: CanvasAppearance | undefined, _fallback: CanvasColorTheme): CanvasColorTheme {
+    return "dark";
 }
 
-export function normalizeCanvasAppearance(value: unknown, fallback: CanvasColorTheme): CanvasAppearance {
+export function normalizeCanvasAppearance(value: unknown, _fallback: CanvasColorTheme): CanvasAppearance {
+    const fallback: CanvasColorTheme = "dark";
     if (!value || typeof value !== "object") return { mode: fallback };
     const candidate = value as Partial<CanvasAppearance>;
-    let mode = candidate.mode === "light" || candidate.mode === "dark" || candidate.mode === "custom" || candidate.mode === "preset" ? candidate.mode : fallback;
+    let mode = candidate.mode === "dark" || candidate.mode === "custom" || candidate.mode === "preset" ? candidate.mode : fallback;
     const custom = normalizeCustomAppearance(candidate.custom);
     const preset = normalizePreset(candidate.preset);
     const themeMemory: NonNullable<CanvasAppearance["themeMemory"]> = {};
-    for (const theme of ["light", "dark"] as const) {
+    for (const theme of ["dark"] as const) {
         const saved = candidate.themeMemory?.[theme];
         if (!saved || typeof saved !== "object") continue;
         const savedCustom = normalizeCustomAppearance(saved.custom);
@@ -226,9 +219,8 @@ export function readCanvasAppearanceDefault(): CanvasAppearanceDefault | null {
     try {
         const parsed = JSON.parse(value) as Partial<CanvasAppearanceDefault>;
         if (parsed.backgroundMode !== "dots" && parsed.backgroundMode !== "lines" && parsed.backgroundMode !== "blank") return null;
-        const fallback = canvasAppearanceBaseTheme(parsed.appearance, "dark");
         return {
-            appearance: normalizeCanvasAppearance(parsed.appearance, fallback),
+            appearance: normalizeCanvasAppearance(parsed.appearance, "light"),
             backgroundMode: parsed.backgroundMode,
         };
     } catch {
@@ -237,9 +229,8 @@ export function readCanvasAppearanceDefault(): CanvasAppearanceDefault | null {
 }
 
 export function writeCanvasAppearanceDefault(value: CanvasAppearanceDefault) {
-    const fallback = canvasAppearanceBaseTheme(value.appearance, "dark");
     scopedLocalStorage.setItem(CANVAS_APPEARANCE_DEFAULT_KEY, JSON.stringify({
-        appearance: normalizeCanvasAppearance(value.appearance, fallback),
+        appearance: normalizeCanvasAppearance(value.appearance, "light"),
         backgroundMode: value.backgroundMode,
     }));
 }
@@ -249,13 +240,13 @@ function normalizeCustomAppearance(value: unknown): CanvasCustomAppearance | und
     const candidate = value as Partial<CanvasCustomAppearance>;
     const backgroundColor = typeof candidate.backgroundColor === "string" ? normalizeHexColor(candidate.backgroundColor) : null;
     const gridColor = typeof candidate.gridColor === "string" ? normalizeHexColor(candidate.gridColor) : null;
-    if (!backgroundColor || !gridColor || (candidate.baseTheme !== "light" && candidate.baseTheme !== "dark")) return undefined;
+    if (!backgroundColor || !gridColor || candidate.baseTheme !== "light") return undefined;
     return {
-        baseTheme: candidate.baseTheme,
+        baseTheme: "light",
         backgroundColor,
         backgroundBrightness: clampNumber(candidate.backgroundBrightness, -30, 30, 0),
         gridColor,
-        gridOpacity: clampNumber(candidate.gridOpacity, 0, 100, CUSTOM_GRID_OPACITY[candidate.baseTheme]),
+        gridOpacity: clampNumber(candidate.gridOpacity, 0, 100, CUSTOM_GRID_OPACITY.light),
     };
 }
 

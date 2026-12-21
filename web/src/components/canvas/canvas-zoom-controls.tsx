@@ -97,15 +97,10 @@ export function CanvasZoomControls({ scale, onScaleChange, onFitContent, onAutoA
     }
 
     const items: FloatingDockEntry[] = [
-        { id: "zoom-minimap", label: isMiniMapOpen ? "关闭小地图" : "打开小地图", icon: <Compass />, active: isMiniMapOpen, onClick: onToggleMiniMap },
-        { id: "zoom-fit", label: "适应画布", icon: <Focus />, onClick: onFitContent },
-        ...(onAutoArrange ? [{ id: "zoom-auto-arrange", label: "自动整理节点", icon: <LayoutTemplate />, onClick: onAutoArrange }] : []),
-        ...(onHideNodeConnectionsChange ? [{ id: "zoom-hide-node-connections", label: hideNodeConnections ? "显示全部连线" : "设置隐藏节点连线", icon: hideNodeConnections ? <Eye /> : <EyeOff />, active: hideNodeConnections, onClick: () => onHideNodeConnectionsChange(!hideNodeConnections) }] : []),
-        { kind: "separator", id: "zoom-separator" },
         { id: "zoom-out", label: "缩小画布", icon: <Minus />, onClick: () => commitScale(liveScaleRef.current - 0.1) },
         {
             id: "zoom-precision",
-            label: "精确缩放",
+            label: "缩放与视图",
             wide: true,
             quiet: true,
             icon: <span className="inline-flex h-full items-center justify-center whitespace-nowrap text-[var(--fs-caption)] font-semibold leading-none tabular-nums"><span ref={dockLabelRef}>{Math.round(scale * 100)}</span><span className="ml-px text-[var(--fs-micro)] font-medium leading-none opacity-50">%</span></span>,
@@ -166,6 +161,45 @@ export function CanvasZoomControls({ scale, onScaleChange, onFitContent, onAutoA
                                     {Math.round(level * 100)}%
                                 </motion.button>
                             ))}
+                        </div>
+                        <div className="mt-2 grid grid-cols-2 gap-1 border-t pt-2" style={{ borderColor: theme.toolbar.border }}>
+                            <button
+                                type="button"
+                                className="flex h-7 items-center justify-center gap-1.5 rounded-[var(--dock-item-radius)] text-[var(--fs-micro)] font-medium transition hover:opacity-100"
+                                style={{ background: isMiniMapOpen ? theme.toolbar.activeBg : theme.spatial.surface, color: isMiniMapOpen ? theme.node.text : theme.node.muted }}
+                                onClick={onToggleMiniMap}
+                            >
+                                <Compass className="size-3.5" />小地图
+                            </button>
+                            <button
+                                type="button"
+                                className="flex h-7 items-center justify-center gap-1.5 rounded-[var(--dock-item-radius)] text-[var(--fs-micro)] font-medium transition hover:opacity-100"
+                                style={{ background: theme.spatial.surface, color: theme.node.muted }}
+                                onClick={onFitContent}
+                            >
+                                <Focus className="size-3.5" />适应画布
+                            </button>
+                            {onAutoArrange ? (
+                                <button
+                                    type="button"
+                                    className="flex h-7 items-center justify-center gap-1.5 rounded-[var(--dock-item-radius)] text-[var(--fs-micro)] font-medium transition hover:opacity-100"
+                                    style={{ background: theme.spatial.surface, color: theme.node.muted }}
+                                    onClick={onAutoArrange}
+                                >
+                                    <LayoutTemplate className="size-3.5" />整理节点
+                                </button>
+                            ) : null}
+                            {onHideNodeConnectionsChange ? (
+                                <button
+                                    type="button"
+                                    className="flex h-7 items-center justify-center gap-1.5 rounded-[var(--dock-item-radius)] text-[var(--fs-micro)] font-medium transition hover:opacity-100"
+                                    style={{ background: hideNodeConnections ? theme.toolbar.activeBg : theme.spatial.surface, color: hideNodeConnections ? theme.node.text : theme.node.muted }}
+                                    onClick={() => onHideNodeConnectionsChange(!hideNodeConnections)}
+                                >
+                                    {hideNodeConnections ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
+                                    {hideNodeConnections ? "显示连线" : "隐藏连线"}
+                                </button>
+                            ) : null}
                         </div>
                     </motion.div>
                 ) : null}

@@ -14,7 +14,7 @@
 .creation-section-heading h2 { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--user-ink); font-size: var(--fs-body); font-weight: 600; }
 .creation-section-heading h2 svg { width: var(--user-icon-size); height: var(--user-icon-size); color: var(--user-ink-muted); }
 .creation-section-link { display: inline-flex; height: var(--user-control-height-sm); align-items: center; gap: var(--space-1); border-radius: var(--user-radius-button-xl); padding: 0 var(--space-2); color: var(--user-ink-muted); font-size: var(--fs-caption); font-weight: var(--user-button-font-weight); transition: background var(--user-motion), color var(--user-motion); }
-.creation-section-link:hover { background: var(--user-surface-muted); color: var(--user-ink); }
+.creation-section-link:hover { background: transparent; color: var(--user-ink); }
 .creation-section-link svg { width: 14px; height: 14px; }
 .creation-canvas-strip { display: flex; gap: var(--space-3); overflow-x: auto; padding: var(--space-1) var(--space-1) var(--space-2); margin-inline: calc(-1 * var(--space-1)); scroll-snap-type: x proximity; }
 .creation-canvas-strip-item { min-width: 200px; flex: 1 0 200px; scroll-snap-align: start; }
@@ -108,8 +108,17 @@
     }
 
 }
-.creation-agent-entry { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 16px 24px; padding: 28px; margin-bottom: 20px; border-radius: var(--user-radius-card); background: var(--user-surface); animation: product-card-enter var(--product-enter) var(--product-ease) backwards; }
-.creation-agent-orb { grid-row: span 2; }
+.creation-agent-entry { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 16px 24px; padding: 28px; margin-bottom: 20px; border-radius: var(--user-radius-card); background: var(--user-surface); border: 1px solid var(--user-border); animation: product-card-enter var(--product-enter) var(--product-ease) backwards; }
+.dark .app-user-workspace .creation-agent-entry {
+    background: linear-gradient(135deg, rgba(14, 24, 38, 0.56) 0%, rgba(9, 17, 29, 0.44) 100%);
+    border: 1px solid rgba(148, 197, 255, 0.16);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    box-shadow:
+        0 16px 40px -24px rgba(2, 6, 14, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.creation-agent-orb { grid-row: span 2; position: relative; width: 112px; height: 112px; }
 .creation-agent-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--user-accent); }
 .creation-agent-copy h2 { margin: 4px 0 8px; font-size: 22px; font-weight: 600; color: var(--user-ink); }
 .creation-agent-copy p { margin: 0; max-width: 62ch; font-size: 13px; line-height: 1.8; color: var(--user-ink-muted); }
@@ -280,13 +289,12 @@
 .app-product-overlays .creation-control-popover .ant-popover-container,
 .app-product-overlays .creation-control-popover .ant-popover-inner,
 .app-product-overlays .creation-control-popover-surface {
-    border: 0 !important;
+    border: 1px solid rgba(125, 211, 252, 0.28);
     outline: 0 !important;
-    background: var(--user-surface-raised) !important;
-    background-image: none !important;
-    box-shadow: 0 1px 2px color-mix(in srgb, rgba(0, 0, 0, .36) 50%, transparent), 0 18px 40px rgba(0, 0, 0, .36) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    background: linear-gradient(165deg, rgba(19, 36, 56, 0.78) 0%, rgba(10, 21, 35, 0.74) 55%, rgba(7, 16, 28, 0.82) 100%);
+    box-shadow: 0 12px 32px -12px rgba(2, 6, 14, 0.56), inset 0 1px 0 rgba(186, 230, 253, 0.20);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
     border-radius: 16px !important;
 }
 
@@ -490,4 +498,32 @@ html:not(.dark) .app-product-overlays .creation-control-popover-surface {
 
 .creation-home .creation-chat-mention-container {
     min-height: 0 !important;
+}
+
+/* 暗黑深空主题下的参数/模式/参考来源浮层：磨砂透明渐变 + 轻微高亮冷蓝边框 */
+html.dark .app-user-overlays .creation-control-popover.ant-popover,
+html.dark .app-product-overlays .creation-control-popover.ant-popover,
+html.dark .app-user-overlays .creation-control-popover .ant-popover-inner:not(.creation-control-popover-surface),
+html.dark .app-product-overlays .creation-control-popover .ant-popover-inner:not(.creation-control-popover-surface),
+html.dark .app-user-overlays .creation-control-popover .ant-popover-container:not(.creation-control-popover-surface),
+html.dark .app-product-overlays .creation-control-popover .ant-popover-container:not(.creation-control-popover-surface) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.dark .app-user-overlays .creation-control-popover .creation-control-popover-surface,
+html.dark .app-product-overlays .creation-control-popover .creation-control-popover-surface {
+    border: 1px solid rgba(125, 211, 252, 0.30) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(165deg, rgba(19, 36, 56, 0.72) 0%, rgba(10, 20, 34, 0.64) 55%, rgba(7, 15, 26, 0.72) 100%) !important;
+    background-image: linear-gradient(165deg, rgba(19, 36, 56, 0.72) 0%, rgba(10, 20, 34, 0.64) 55%, rgba(7, 15, 26, 0.72) 100%) !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    box-shadow:
+        0 12px 32px -12px rgba(2, 6, 14, 0.56),
+        inset 0 1px 0 rgba(186, 230, 253, 0.22) !important;
 }

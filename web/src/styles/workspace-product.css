@@ -171,7 +171,7 @@
     flex-direction: column;
     gap: 16px;
     overflow: auto;
-    padding-right: 4px;
+    padding-right: 6px;
 }
 .collection-filter-group { display: flex; flex-direction: column; gap: 8px; }
 .collection-filter-label { color: var(--user-ink-soft); font-size: 11px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
@@ -598,7 +598,7 @@
 }
 /* 内容库分段筛选：创作历史状态/视图、灵感类型共用同一组几何。
    轨道 34px（紧凑 28px）+ 3px 内衬，选中块为卡片表面，计数为弱化等宽数字。 */
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented {
+.app-product-workspace :is(.collection-toolbar) .app-segmented {
     width: fit-content;
     max-width: 100%;
     height: var(--user-control-height);
@@ -607,10 +607,10 @@
     background: var(--user-surface-muted);
     padding: 4px;
 }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented.is-sm { height: var(--user-control-height-sm); padding: 2px; border-radius: var(--user-radius-button-sm); }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented-thumb { inset-block: 4px; border-radius: 4px; background: var(--user-surface); box-shadow: none; }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented.is-sm .app-segmented-thumb { inset-block: 2px; border-radius: 4px; }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented-item {
+.app-product-workspace :is(.collection-toolbar) .app-segmented.is-sm { height: var(--user-control-height-sm); padding: 2px; border-radius: var(--user-radius-button-sm); }
+.app-product-workspace :is(.collection-toolbar) .app-segmented-thumb { inset-block: 4px; border-radius: 4px; background: var(--user-surface); box-shadow: none; }
+.app-product-workspace :is(.collection-toolbar) .app-segmented.is-sm .app-segmented-thumb { inset-block: 2px; border-radius: 4px; }
+.app-product-workspace :is(.collection-toolbar) .app-segmented-item {
     min-height: 0;
     gap: 8px;
     border-radius: 8px;
@@ -620,10 +620,10 @@
     font-weight: var(--user-button-font-weight);
     transition: color var(--product-state) var(--product-ease), background var(--product-state) var(--product-ease);
 }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented.is-sm .app-segmented-item { padding-inline: 8px; border-radius: 4px; font-size: var(--fs-caption); }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented-item svg { width: 14px; height: 14px; stroke-width: var(--user-button-icon-stroke); }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented-item:not(:disabled):hover { background: transparent; color: var(--user-ink); }
-.app-product-workspace :is(.collection-toolbar, .inspiration-hall-toolbar) .app-segmented-item[aria-checked="true"] { background: transparent; color: var(--user-ink); box-shadow: none; }
+.app-product-workspace :is(.collection-toolbar) .app-segmented.is-sm .app-segmented-item { padding-inline: 8px; border-radius: 4px; font-size: var(--fs-caption); }
+.app-product-workspace :is(.collection-toolbar) .app-segmented-item svg { width: 14px; height: 14px; stroke-width: var(--user-button-icon-stroke); }
+.app-product-workspace :is(.collection-toolbar) .app-segmented-item:not(:disabled):hover { background: transparent; color: var(--user-ink); }
+.app-product-workspace :is(.collection-toolbar) .app-segmented-item[aria-checked="true"] { background: transparent; color: var(--user-ink); box-shadow: none; }
 .app-product-workspace .app-segmented-count {
     min-width: 0;
     padding: 0;
@@ -1053,4 +1053,544 @@
     .app-user-workspace .app-workspace-nav-link,
     .app-user-workspace .app-workspace-nav-icon,
     .app-user-workspace .app-workspace-nav-icon svg { animation: none !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   深空星空背景 + 浮动 Dock 侧栏（参考图 2 React Bits Dock & 图 4 星空夜幕）
+   ========================================================================== */
+.dark .app-user-workspace .app-workspace-shell,
+.dark .app-user-workspace .app-workspace-shell.is-creation-workspace {
+    background:
+        radial-gradient(ellipse 68% 58% at 82% 88%, rgba(16, 78, 128, 0.34), transparent 68%),
+        radial-gradient(ellipse 52% 44% at 18% 12%, rgba(28, 52, 98, 0.30), transparent 70%),
+        linear-gradient(160deg, #060b14 0%, #091322 48%, #0a1b2e 100%) !important;
+}
+
+.dark .app-user-workspace .app-workspace-shell .app-workspace-stage,
+.dark .app-user-workspace .app-workspace-shell.is-creation-workspace .app-workspace-stage,
+.dark .app-user-workspace .creation-home,
+.dark .app-user-workspace .app-user-content,
+.dark .app-user-workspace .app-workspace-topbar {
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .app-workspace-topbar {
+    border-bottom-color: transparent !important;
+}
+
+/* 左侧浮动 Dock 外壳 */
+.dark .app-user-workspace .app-workspace-sidebar {
+    width: 74px !important;
+    flex-basis: 74px !important;
+    padding: 12px 0 12px 12px;
+    background: transparent !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+}
+
+.dark .app-user-workspace .workspace-dock-shell {
+    width: 60px !important;
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .workspace-dock-rail {
+    position: relative;
+    width: 60px;
+    padding: 12px 6px 10px;
+    border-radius: 22px;
+    border: 1px solid rgba(125, 211, 252, 0.14);
+    background: linear-gradient(180deg, rgba(16, 30, 48, 0.56) 0%, rgba(9, 17, 30, 0.50) 100%);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    box-shadow:
+        0 8px 24px -12px rgba(2, 6, 14, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .app-user-workspace .workspace-dock-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 12px auto 12px;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(129, 140, 248, 0.45), transparent);
+    pointer-events: none;
+}
+
+.dark .app-user-workspace .workspace-dock-scroll {
+    padding: 14px 0 10px !important;
+    gap: 8px !important;
+    overflow: visible !important;
+    scrollbar-width: none;
+}
+
+.dark .app-user-workspace .workspace-dock-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.dark .app-user-workspace .workspace-dock-group {
+    gap: 4px !important;
+}
+
+.dark .app-user-workspace .workspace-dock-divider {
+    width: 22px;
+    height: 1px;
+    margin: 5px 0;
+    background: rgba(148, 197, 255, 0.16);
+}
+
+.dark .app-user-workspace .workspace-dock-item.app-workspace-nav-link {
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 13px !important;
+    color: rgba(226, 236, 255, 0.66) !important;
+    background: transparent !important;
+    overflow: visible !important;
+    transition: color 180ms ease, background-color 180ms ease !important;
+}
+
+.dark .app-user-workspace .workspace-dock-item.app-workspace-nav-link:hover,
+.dark .app-user-workspace .workspace-dock-item.app-workspace-nav-link:focus-visible {
+    color: #f4f8ff !important;
+    background: rgba(148, 197, 255, 0.10) !important;
+}
+
+.dark .app-user-workspace .workspace-dock-item.app-workspace-nav-link.is-active {
+    color: #e6f6ff !important;
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .workspace-dock-item .app-workspace-nav-active-pill {
+    border-radius: 13px;
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.30) 0%, rgba(2, 132, 199, 0.18) 100%);
+    box-shadow:
+        0 2px 10px -4px rgba(2, 6, 14, 0.35),
+        inset 0 1px 0 rgba(224, 242, 254, 0.16);
+}
+
+/* 悬浮标签气泡（参考 React Bits Dock 的 Mail 标签） */
+.dark .app-user-workspace .workspace-dock-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    z-index: 60;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    background: rgba(13, 21, 35, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #edf5ff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px -8px rgba(2, 6, 14, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-6px, -50%);
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .app-user-workspace .workspace-dock-item:hover .workspace-dock-tooltip,
+.dark .app-user-workspace .workspace-dock-item:focus-visible .workspace-dock-tooltip {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+.dark .app-user-workspace .workspace-dock-footer {
+    width: 100%;
+    padding: 8px 0 0 !important;
+    border-top: 1px solid rgba(148, 197, 255, 0.12) !important;
+}
+
+/* Dock 底部存储容量与头像底色统一为冷色调磨砂 */
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-storage {
+    width: 44px !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    background: rgba(148, 197, 255, 0.065) !important;
+    color: rgba(214, 230, 246, 0.78) !important;
+    box-shadow: none !important;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-storage:hover {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+    background: rgba(148, 197, 255, 0.12) !important;
+    color: #f0f9ff !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-storage-icon {
+    background: transparent !important;
+    color: currentColor !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-storage-track {
+    background: rgba(148, 197, 255, 0.16) !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-storage-track > span {
+    background: #38bdf8 !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-profile {
+    width: 44px !important;
+    min-width: 44px !important;
+    flex: 0 0 44px !important;
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-profile-avatar {
+    border: 1px solid rgba(148, 197, 255, 0.18) !important;
+    background: rgba(148, 197, 255, 0.10) !important;
+    color: rgba(226, 238, 255, 0.82) !important;
+}
+
+.dark .app-user-workspace .workspace-dock-footer .app-workspace-sidebar-profile:hover .app-workspace-sidebar-profile-avatar {
+    border-color: rgba(125, 211, 252, 0.34) !important;
+    background: rgba(148, 197, 255, 0.16) !important;
+    color: #f0f9ff !important;
+}
+
+/* 创作主页输入框与最近画布卡片：克制的半透明暗色磨砂玻璃（参考图 2 生成历史栏） */
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer,
+.dark .app-user-workspace .creation-composer,
+.dark .app-user-workspace .creation-empty-suggest .creation-hero-prompt,
+.dark .app-user-workspace .creation-empty-suggest .suggest-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(12, 18, 28, 0.56) !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    box-shadow:
+        0 8px 24px -14px rgba(2, 6, 14, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer:focus-within {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    background: rgba(14, 21, 32, 0.64) !important;
+    box-shadow:
+        0 10px 28px -14px rgba(2, 6, 14, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-writing-surface,
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-editor,
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-mention-container {
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .creation-canvas-tile {
+    position: relative;
+    overflow: hidden;
+    background: rgba(12, 18, 28, 0.48) !important;
+    border: 1px solid rgba(255, 255, 255, 0.075) !important;
+    backdrop-filter: blur(16px) saturate(118%);
+    -webkit-backdrop-filter: blur(16px) saturate(118%);
+    box-shadow:
+        0 6px 18px -12px rgba(2, 6, 14, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+.dark .app-user-workspace .creation-canvas-tile:hover,
+.dark .app-user-workspace .creation-canvas-tile:focus-visible {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(18, 27, 40, 0.58) !important;
+    box-shadow:
+        0 8px 22px -12px rgba(2, 6, 14, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail,
+.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail.is-create,
+.dark .app-user-workspace .creation-canvas-tile .canvas-project-empty {
+    background: rgba(148, 197, 255, 0.06) !important;
+    border: 1px solid rgba(148, 197, 255, 0.11);
+    color: rgba(226, 238, 255, 0.72);
+}
+
+.dark .app-user-workspace .creation-canvas-tile:hover .creation-canvas-thumbnail.is-create {
+    background: rgba(148, 197, 255, 0.11) !important;
+    border-color: rgba(148, 197, 255, 0.22);
+    color: #f1f6ff;
+}
+
+/* 输入框内参考图添加卡片、模型选择与底部发送按钮统一为冷色调磨砂 */
+.dark .app-user-workspace .creation-launchpad .creation-reference-add-button {
+    background: rgba(148, 197, 255, 0.065) !important;
+    border: 1px solid rgba(148, 197, 255, 0.13) !important;
+    color: rgba(226, 238, 255, 0.72) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-reference-add-button:hover:not(:disabled) {
+    background: rgba(148, 197, 255, 0.12) !important;
+    border-color: rgba(148, 197, 255, 0.24) !important;
+    color: #f4f8ff !important;
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-model-picker:hover,
+.dark .app-user-workspace .creation-launchpad .creation-model-picker[aria-expanded="true"],
+.dark .app-user-workspace .creation-launchpad .creation-chat-controls .creation-chat-control:hover,
+.dark .app-user-workspace .creation-launchpad .creation-chat-controls .creation-chat-control[aria-expanded="true"],
+.dark .app-user-workspace .creation-launchpad .creation-voice-trigger.ant-btn:hover {
+    background: rgba(148, 197, 255, 0.09) !important;
+    color: #edf5ff !important;
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-submit {
+    min-width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-submit .creation-submit-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 112px !important;
+    height: 34px !important;
+    padding: 0 24px !important;
+    border-radius: 10px !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    color: #0b1220 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease !important;
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-submit:not(:disabled):hover .creation-submit-action {
+    background: #e2e8f0 !important;
+    color: #0b1220 !important;
+}
+
+.dark .app-user-workspace .creation-launchpad .creation-submit:disabled .creation-submit-action {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: rgba(11, 18, 32, 0.58) !important;
+    box-shadow: none !important;
+}
+
+/* 参数设置弹窗配色：深海蓝透明磨砂渐变 + 线框比例图标 + 天空蓝选中态 */
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu {
+    background: transparent !important;
+    color: #dbe8f6;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-label, .creation-parameter-section h3, .image-size-custom summary) {
+    color: rgba(196, 214, 236, 0.82) !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .creation-parameter-section > header > span {
+    color: rgba(148, 184, 218, 0.72) !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-tiers button, .image-size-ratios button, .image-size-auto, .creation-choice-grid button) {
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    background: rgba(15, 29, 45, 0.72) !important;
+    color: rgba(214, 228, 244, 0.78) !important;
+    box-shadow: none !important;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-tiers button, .image-size-ratios button, .image-size-auto, .creation-choice-grid button):hover {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+    background: rgba(22, 42, 64, 0.82) !important;
+    color: #f0f7ff !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-tiers button[aria-pressed="true"], .image-size-ratios button[aria-pressed="true"], .image-size-auto[aria-pressed="true"], .creation-choice-grid button.is-selected, .creation-choice-grid button[aria-pressed="true"]) {
+    border-color: rgba(56, 189, 248, 0.72) !important;
+    background: rgba(14, 116, 178, 0.26) !important;
+    color: #7dd3fc !important;
+    box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14) !important;
+}
+
+/* 比例图标改为细线框样式，选中时高亮为天空蓝 */
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .image-size-ratio-icon {
+    background: transparent !important;
+    border: 1.5px solid currentColor !important;
+    border-radius: 3px !important;
+    opacity: 0.72;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .image-size-ratios button[aria-pressed="true"] .image-size-ratio-icon {
+    opacity: 1;
+    color: #38bdf8;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-output, .creation-custom-value) {
+    background: rgba(7, 15, 25, 0.72) !important;
+    border: 1px solid rgba(148, 197, 255, 0.10) !important;
+    color: rgba(214, 230, 246, 0.88) !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .creation-custom-value input {
+    color: #eef6ff !important;
+}
+
+/* ==========================================================================
+   子页面（插件中心等）统一透出星空背景 + 冷色调磨砂玻璃层级
+   ========================================================================== */
+.dark .app-user-workspace .app-workspace-page,
+.dark .app-user-workspace .plugins-page,
+.dark .app-user-workspace .assets-page {
+    background: transparent !important;
+}
+
+.dark .app-user-workspace .plugins-sidebar-item {
+    color: rgba(203, 222, 244, 0.68) !important;
+    border-radius: 10px;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dark .app-user-workspace .plugins-sidebar-item:hover {
+    background: rgba(148, 197, 255, 0.08) !important;
+    color: #f0f7ff !important;
+}
+
+.dark .app-user-workspace .plugins-sidebar-item.is-active {
+    background: rgba(14, 116, 178, 0.24) !important;
+    border: 1px solid rgba(56, 189, 248, 0.44) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-section-icon,
+.dark .app-user-workspace .plugins-page .plugin-section-count {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(214, 230, 246, 0.82) !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugins-search.ant-input-affix-wrapper,
+.dark .app-user-workspace .plugins-page .plugins-filter .ant-select-selector,
+.dark .app-user-workspace .plugins-page .plugins-toolbar-actions .ant-btn:not(.ant-btn-primary) {
+    background: rgba(12, 20, 32, 0.56) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(226, 238, 255, 0.86) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .app-user-workspace .plugins-page .plugins-search.ant-input-affix-wrapper:hover,
+.dark .app-user-workspace .plugins-page .plugins-search.ant-input-affix-wrapper-focused,
+.dark .app-user-workspace .plugins-page .plugins-toolbar-actions .ant-btn:not(.ant-btn-primary):hover {
+    border-color: rgba(125, 211, 252, 0.34) !important;
+    background: rgba(18, 30, 46, 0.68) !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card {
+    background: linear-gradient(180deg, rgba(14, 25, 40, 0.62) 0%, rgba(9, 17, 28, 0.56) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    backdrop-filter: blur(16px) saturate(125%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    box-shadow:
+        0 6px 18px -12px rgba(2, 6, 14, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card:hover {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+    background: linear-gradient(180deg, rgba(18, 33, 52, 0.72) 0%, rgba(11, 21, 35, 0.64) 100%) !important;
+    box-shadow:
+        0 8px 22px -12px rgba(2, 6, 14, 0.48),
+        inset 0 1px 0 rgba(186, 230, 253, 0.09) !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-icon-tile {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(214, 230, 246, 0.86) !important;
+}
+
+.dark .app-user-workspace .plugins-page :is(.plugin-source-label, .plugin-category-label, .plugin-card-tags > span) {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.11) !important;
+    color: rgba(203, 222, 244, 0.80) !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-actions {
+    border-top-color: rgba(148, 197, 255, 0.10) !important;
+}
+
+.dark .app-user-workspace .creation-home-heading h1 {
+    color: #f1f6ff !important;
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   暗黑星空工作区统一细滚动条（兼容 WebKit 5px 与 Firefox thin）
+   ========================================================================== */
+@layer base {
+    @supports not selector(::-webkit-scrollbar) {
+        .dark .app-user-workspace,
+        .dark .app-user-workspace * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 197, 255, 0.2) transparent;
+        }
+    }
+
+    .dark .app-user-workspace::-webkit-scrollbar,
+    .dark .app-user-workspace *::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    .dark .app-user-workspace::-webkit-scrollbar-track,
+    .dark .app-user-workspace *::-webkit-scrollbar-track,
+    .dark .app-user-workspace::-webkit-scrollbar-corner,
+    .dark .app-user-workspace *::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    .dark .app-user-workspace::-webkit-scrollbar-thumb,
+    .dark .app-user-workspace *::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(148, 197, 255, 0.18);
+    }
+
+    .dark .app-user-workspace::-webkit-scrollbar-thumb:hover,
+    .dark .app-user-workspace *::-webkit-scrollbar-thumb:hover {
+        background: rgba(125, 211, 252, 0.38);
+    }
+}
+
+.dark .app-user-workspace .assets-collection-filter-scroll::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.dark .app-user-workspace .assets-collection-filter-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dark .app-user-workspace .assets-collection-filter-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(148, 197, 255, 0.18);
+}
+
+.dark .app-user-workspace .assets-collection-filter-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(125, 211, 252, 0.42);
+}
+
+@media (max-width: 1023px) {
+    .dark .app-user-workspace .app-workspace-sidebar {
+        padding: 8px;
+    }
 }

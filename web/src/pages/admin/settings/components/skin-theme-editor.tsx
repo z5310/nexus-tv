@@ -1,7 +1,7 @@
 import { Button, Form, Input, InputNumber } from "antd";
-import { IconButton, SegmentedControl, Select, Tooltip } from "@/pages/admin/ui/controls";
-import { Check, Copy, LockKeyhole, Moon, Plus, Sun, Trash2, Palette } from "lucide-react";
-import { useMemo, useState } from "react";
+import { IconButton, Select, Tooltip } from "@/pages/admin/ui/controls";
+import { Check, Copy, LockKeyhole, Plus, Trash2, Palette } from "lucide-react";
+import { useMemo } from "react";
 
 import { SKIN_COLOR_GROUPS, SKIN_COMPONENT_NUMBER_FIELDS, SKIN_BUTTON_COLOR_FIELDS, getSkinButtonAppearance, skinSwatches, type SkinButtonFill, type SkinComponentTokens, type SkinDefinition, type SkinModeTokens, type SkinThemeMode } from "@/lib/skin-themes";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ export function SkinThemeEditor({
     onDelete: (id: string) => void;
     onChange: (theme: SkinDefinition) => void;
 }) {
-    const [mode, setMode] = useState<SkinThemeMode>("light");
+    const mode: SkinThemeMode = "dark";
     const selected = useMemo(() => themes.find((theme) => theme.id === selectedID) || themes[0], [selectedID, themes]);
     if (!selected) return null;
     const editorDisabled = disabled || selected.locked;
@@ -67,8 +67,8 @@ export function SkinThemeEditor({
                     return (
                         <article key={theme.id} className={cn("admin-skin-card", active && "is-selected")}>
                             <button type="button" className="admin-skin-card-select" role="radio" aria-checked={active} disabled={disabled} onClick={() => onSelect(theme.id)}>
-                                <span className="admin-skin-card-preview" aria-hidden="true" style={{ background: theme.tokens.dark.canvas, borderRadius: theme.tokens.components.cardRadius }}>
-                                    <span style={{ background: theme.tokens.dark.surface, borderRadius: theme.tokens.components.inputRadius }}>
+                                <span className="admin-skin-card-preview" aria-hidden="true" style={{ background: theme.tokens.light.canvas, borderRadius: theme.tokens.components.cardRadius }}>
+                                    <span style={{ background: theme.tokens.light.surface, borderRadius: theme.tokens.components.inputRadius }}>
                                         {swatches.map((color, index) => (
                                             <i key={`${color}-${index}`} style={{ background: color }} />
                                         ))}
@@ -139,37 +139,12 @@ export function SkinThemeEditor({
                         <strong>颜色体系</strong>
                         <span>同一用途的控件统一消费下列语义颜色</span>
                     </div>
-                    <SegmentedControl<SkinThemeMode>
-                        ariaLabel="皮肤预览模式"
-                        value={mode}
-                        options={[
-                            {
-                                label: (
-                                    <span className="admin-skin-mode-label">
-                                        <Sun />
-                                        浅色
-                                    </span>
-                                ),
-                                value: "light",
-                            },
-                            {
-                                label: (
-                                    <span className="admin-skin-mode-label">
-                                        <Moon />
-                                        深色
-                                    </span>
-                                ),
-                                value: "dark",
-                            },
-                        ]}
-                        onChange={setMode}
-                    />
                 </div>
 
                 <SkinThemePreview theme={selected} mode={mode} />
 
                 <details className="admin-skin-token-group" open>
-                    <summary><span>主按钮填充</span><small>{mode === "light" ? "浅色" : "深色"}模式</small></summary>
+                    <summary><span>主按钮填充</span><small>深色模式</small></summary>
                     <div className="admin-skin-component-grid">
                         <label className="admin-skin-number-field">
                             <span>填充方式</span>

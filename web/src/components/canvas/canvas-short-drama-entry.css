@@ -227,6 +227,7 @@
     width: var(--space-8);
     height: var(--space-8);
     flex-shrink: 0;
+    margin-left: auto;
     place-items: center;
     border: 0;
     border-radius: var(--button-radius);
@@ -266,43 +267,45 @@
 
 /* ---------- 其他起点 ---------- */
 .canvas-entry-paths {
-    display: grid;
+    display: flex;
     width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-2);
-    margin-top: var(--space-8);
+    margin-top: var(--space-5);
 }
 
 .canvas-entry-paths button {
-    display: flex;
+    display: inline-flex;
     min-width: 0;
+    height: 36px;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: 0 var(--space-4);
     border: 1px solid var(--canvas-entry-hairline);
-    border-radius: var(--r-xl);
-    background: color-mix(in srgb, var(--canvas-entry-surface) 60%, transparent);
-    color: var(--canvas-entry-text);
-    text-align: left;
-    transition: background-color var(--motion-state) ease, border-color var(--motion-state) ease, transform var(--motion-state) var(--motion-ease-out);
+    border-radius: var(--r-full);
+    background: color-mix(in srgb, var(--canvas-entry-surface) 52%, transparent);
+    color: var(--canvas-entry-muted);
+    text-align: center;
+    transition: background-color var(--motion-state) ease, border-color var(--motion-state) ease, color var(--motion-state) ease;
 }
 
 .canvas-entry-paths button:hover {
-    border-color: color-mix(in srgb, var(--canvas-entry-text) 20%, transparent);
+    border-color: color-mix(in srgb, var(--canvas-entry-text) 24%, transparent);
     background: var(--canvas-entry-surface);
+    color: var(--canvas-entry-text);
 }
 
 .canvas-entry-paths svg {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     flex-shrink: 0;
-    color: var(--canvas-entry-muted);
-    stroke-width: 1.7;
+    color: currentColor;
+    stroke-width: 1.75;
 }
 
-.canvas-entry-paths span { display: grid; min-width: 0; gap: 2px; }
-.canvas-entry-paths strong { overflow: hidden; font-size: var(--fs-caption); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.canvas-entry-paths small { overflow: hidden; color: var(--canvas-entry-muted); font-size: var(--fs-tiny); text-overflow: ellipsis; white-space: nowrap; }
+.canvas-entry-paths strong { font-size: var(--fs-caption); font-weight: 500; white-space: nowrap; }
 
 @media (max-width: 640px) {
     .canvas-entry-stage { padding-inline: var(--space-4); }

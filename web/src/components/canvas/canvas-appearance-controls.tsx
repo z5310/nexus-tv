@@ -1,13 +1,12 @@
 import { useEffect, useId, useState } from "react";
 import { Button, ColorPicker, Input, Segmented, Slider } from "antd";
-import { ChevronDown, CircleDot, Grid2x2, Moon, Paintbrush, RotateCcw, Square, Sun } from "lucide-react";
+import { ChevronDown, CircleDot, Grid2x2, Paintbrush, RotateCcw, Square } from "lucide-react";
 
 import {
     CANVAS_APPEARANCE_PRESETS,
     canvasAppearanceForPreset,
     canvasAppearanceValues,
     normalizeHexColor,
-    switchCanvasAppearanceTheme,
     updateCustomCanvasAppearance,
     type CanvasAppearance,
     type CanvasAppearancePresetId,
@@ -44,27 +43,16 @@ export function CanvasAppearanceControls({ appearance, backgroundMode, colorThem
 
     return (
         <div className="mt-2 space-y-2 text-[var(--fs-caption)]">
-            <div className="grid grid-cols-3 gap-1 rounded-[var(--dock-item-radius)] border p-1" role="group" aria-label="画布主题模式" style={{ background: theme.spatial.surface, borderColor: theme.toolbar.border }}>
-                {([
-                    { id: "light", label: "浅色", icon: Sun },
-                    { id: "dark", label: "深色", icon: Moon },
-                ] as const).map(({ id, label, icon: Icon }) => {
-                    const active = values.baseTheme === id;
-                    return <button key={id} type="button" aria-label={`切换到${label}主题`} aria-pressed={active}
-                        className="inline-flex min-h-8 items-center justify-center gap-1 rounded-[var(--dock-item-radius)] px-1 font-medium focus-visible:outline focus-visible:outline-2"
-                        style={{ background: active ? theme.toolbar.itemHover : undefined, color: active ? theme.node.text : theme.toolbar.item }}
-                        onClick={() => apply(switchCanvasAppearanceTheme(draft, id))}>
-                        <Icon className="size-3.5" />{label}
-                    </button>;
-                })}
+            <div className="flex items-center justify-between rounded-[var(--dock-item-radius)] border px-2 py-1" style={{ background: theme.spatial.surface, borderColor: theme.toolbar.border }}>
+                <span className="font-medium" style={{ color: theme.node.text }}>画布底色</span>
                 <button type="button" aria-label="自定义配色" aria-expanded={customExpanded} aria-controls={customId}
-                    className="inline-flex min-h-8 items-center justify-center gap-1 rounded-[var(--dock-item-radius)] px-1 font-medium focus-visible:outline focus-visible:outline-2"
+                    className="inline-flex min-h-7 items-center justify-center gap-1 rounded-[var(--dock-item-radius)] px-2 font-medium focus-visible:outline focus-visible:outline-2"
                     style={{ color: theme.toolbar.item }} onClick={() => setCustomExpanded(!customExpanded)}>
                     <Paintbrush className="size-3.5" />自定义<ChevronDown className={`size-3 ${customExpanded ? "rotate-180" : ""}`} />
                 </button>
             </div>
             {customExpanded ? <div id={customId} className="space-y-2 rounded-[var(--dock-item-radius)] border p-2" role="region" aria-label="自定义配色" style={{ borderColor: theme.toolbar.border }}>
-                <div className="grid grid-cols-4 gap-2" role="group" aria-label={`${values.baseTheme === "light" ? "浅色" : "深色"}配色预设`}>
+                <div className="grid grid-cols-4 gap-2" role="group" aria-label="浅色配色预设">
                 {presets.map((preset) => {
                     const palette = canvasThemes[preset.values.baseTheme];
                     return (

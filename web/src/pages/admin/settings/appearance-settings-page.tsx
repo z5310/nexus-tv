@@ -5,7 +5,6 @@ import { AdminPageFrame } from "@/pages/admin/components/admin-shell";
 import { Palette, RefreshCw, Undo2, RotateCcw, Save, Sun, Moon, MonitorPlay, Globe2, Search, Copyright, Type } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/pages/admin/ui/controls";
-import { WelcomeSetting } from "@/pages/admin/settings/components/welcome-setting";
 import { SkinThemeEditor } from "@/pages/admin/settings/components/skin-theme-editor";
 import { CanvasAppearanceEditor } from "./components/canvas-appearance-editor";
 import { UpdateAnnouncementEditor } from "./components/update-announcement-editor";
@@ -476,7 +475,7 @@ export default function AppearanceSettingsPage() {
                                     <strong>{dirty ? "站点配置有调整待保存" : "站点及外观已与服务端同步"}</strong>
                                     <AdminStatusBadge label={dirty ? "尚未生效" : "服务端当前值"} tone={dirty ? "warning" : "neutral"} />
                                 </div>
-                                <p>{dirty ? "切换分类保留草稿；保存修改会一次应用品牌、登录页、更新公告、SEO、备案和皮肤调整。" : "按分类管理站点配置；欢迎页开关独立即时保存，其余修改统一保存。"}</p>
+                                <p>{dirty ? "切换分类保留草稿；保存修改会一次应用品牌、登录页、更新公告、SEO、备案和皮肤调整。" : "按分类管理站点配置，修改后点击保存统一生效。"}</p>
                             </div>
                         </div>
                         <div className="admin-appearance-command-actions">
@@ -529,9 +528,6 @@ export default function AppearanceSettingsPage() {
                                                         placeholder="例如：hima-studio"
                                                         onChange={(event) => setBrandSlug(event.target.value.toLocaleLowerCase().replace(/[^a-z0-9-]/g, ""))}
                                                     />
-                                                </Form.Item>
-                                                <Form.Item label="兑换码购买链接" extra="填写 HTTPS 购买页面地址；留空则不显示“获取兑换码”入口。">
-                                                    <Input value={redeemPurchaseUrl} maxLength={500} showCount placeholder="例如：https://wzyp.cn/shop/xxx" onChange={(event) => setRedeemPurchaseUrl(event.target.value)} />
                                                 </Form.Item>
                                             </Form>
                                             <div className="admin-appearance-brand-logo admin-appearance-logo-stack">
@@ -676,17 +672,6 @@ export default function AppearanceSettingsPage() {
                                                 </div>
                                                 <p>预览与正式登录页使用同一文案和媒体。正式页面会先解析公开配置，再渲染品牌内容。</p>
                                             </div>
-                                        </div>
-                                    </SettingsSectionCard>
-                                ),
-                            },
-                            {
-                                key: "welcome",
-                                label: "欢迎页",
-                                children: (
-                                    <SettingsSectionCard className="admin-appearance-section" icon={<Globe2 className="size-4" aria-hidden="true" />} title="欢迎页" description="控制访客是否可以访问欢迎页，开关修改后立即保存。">
-                                        <div className="admin-appearance-section-form">
-                                            <WelcomeSetting />
                                         </div>
                                     </SettingsSectionCard>
                                 ),

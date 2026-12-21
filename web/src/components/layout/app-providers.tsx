@@ -11,7 +11,6 @@ import { getAntThemeConfig } from "@/lib/app-theme";
 import { applySkinTheme } from "@/lib/skin-themes";
 import { appQueryClient } from "@/lib/query-client";
 import { isIsolatedPrevisRepro } from "@/lib/dev-repro";
-import { useActiveTheme } from "@/stores/canvas/use-canvas-theme-store";
 import { applyAppearanceMetadata, useAppearanceStore } from "@/stores/use-appearance-store";
 import { useUserStore } from "@/stores/use-user-store";
 import { refreshPublicAppearance } from "@/services/appearance-bootstrap";
@@ -29,16 +28,14 @@ function ClientRootBoundary({ children }: { children: ReactNode }) {
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
-    const theme = useActiveTheme();
-    const dark = theme === "dark";
     const appearance = useAppearanceStore((state) => state.appearance);
 
     useLayoutEffect(() => {
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.style.colorScheme = theme;
-        applySkinTheme(appearance.activeSkin, theme);
+        document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = "dark";
+        applySkinTheme(appearance.activeSkin, "dark");
         applyAppearanceMetadata(appearance);
-    }, [appearance, dark, theme]);
+    }, [appearance]);
 
     // DEV 复现台必须是同源本地确定性场景：AuthSessionHydrator 会打 /api/auth/session，
     // ClientRootInit 会打 /api/model-catalog，没有后端时产生真实 502，与导演台无关却会污染判据。
@@ -60,7 +57,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     return (
         // 两个汉字的按钮（取消、确定）不再被 antd 拉开字距，与其他按钮的文字节奏一致。
-        <ConfigProvider locale={zhCN} theme={getAntThemeConfig(dark, appearance.activeSkin)} wave={{ disabled: true }} button={{ autoInsertSpace: false }}>
+        <ConfigProvider locale={zhCN} theme={getAntThemeConfig(true, appearance.activeSkin)} wave={{ disabled: true }} button={{ autoInsertSpace: false }}>
             <AppFeedbackProvider>
                 <QueryClientProvider client={appQueryClient}>
                     {isolateDevRepro ? (

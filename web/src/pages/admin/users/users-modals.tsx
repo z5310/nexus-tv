@@ -1,18 +1,13 @@
 import { App, Button, Form, Input } from "antd";
 import { AdminModal } from "@/pages/admin/ui/overlays";
-import { Select, Switch } from "@/pages/admin/ui/controls";
+import { Select } from "@/pages/admin/ui/controls";
 import { useEffect, useState } from "react";
 
 import { createAdminUser, updateAdminUser, type AdminUser, type LocalUser } from "@/services/api/auth";
-import { DEFAULT_USER_GROUP_CODE, formatRatioBasisPoints, userGroupCode, type UserGroup } from "@/services/api/user-groups";
 
-type UserFormValues = Pick<LocalUser, "displayName" | "email" | "role" | "status"> & { password?: string; isPromoter: boolean; userGroup: string };
+type UserFormValues = Pick<LocalUser, "displayName" | "email" | "role" | "status"> & { password?: string };
 
-function userGroupOptions(groups: UserGroup[]) {
-    return groups.map((group) => ({ value: group.code, label: `${group.name}（倍率 ${formatRatioBasisPoints(group.ratioBasisPoints)}）` }));
-}
-
-export function AdminUserEditModal({ user, actorId, groups, onClose, onSaved }: { user: AdminUser | null; actorId?: string; groups: UserGroup[]; onClose: () => void; onSaved: (user: LocalUser) => void }) {
+export function AdminUserEditModal({ user, actorId, onClose, onSaved }: { user: AdminUser | null; actorId?: string; onClose: () => void; onSaved: (user: LocalUser) => void }) {
     const { message, modal } = App.useApp();
     const [saving, setSaving] = useState(false);
     const [form] = Form.useForm<UserFormValues>();
@@ -26,8 +21,6 @@ export function AdminUserEditModal({ user, actorId, groups, onClose, onSaved }: 
             email: user.email || "",
             role: user.role,
             status: user.status,
-            isPromoter: Boolean(user.isPromoter),
-            userGroup: userGroupCode(user.userGroup),
         });
     }, [form, user]);
 
@@ -57,8 +50,6 @@ export function AdminUserEditModal({ user, actorId, groups, onClose, onSaved }: 
                 email: values.email?.trim() || "",
                 role: values.role,
                 status: values.status,
-                isPromoter: values.isPromoter,
-                userGroup: values.userGroup,
                 ...(values.password?.trim() ? { password: values.password } : {}),
             });
             onSaved(result.user);
@@ -113,7 +104,7 @@ export function AdminUserEditModal({ user, actorId, groups, onClose, onSaved }: 
                         ]}
                     />
                 </Form.Item>
-                <Form.Item name="status" label="账号状态" extra={editingSelf ? "不能停用当前登录账号。" : "停用后会清除登录态，但保留身份、任务和积分流水。"}>
+                <Form.Item name="status" label="账号状态" extra={editingSelf ? "不能停用当前登录账号。" : "停用后会清除登录态，但保留身份和任务记录。"}>
                     <Select
                         disabled={editingSelf}
                         options={[
@@ -121,12 +112,6 @@ export function AdminUserEditModal({ user, actorId, groups, onClose, onSaved }: 
                             { label: "已停用", value: "disabled" },
                         ]}
                     />
-                </Form.Item>
-                <Form.Item className="is-wide" name="userGroup" label="用户分组" extra="分组决定可见的系统渠道与模型、统一折扣和货币兑换比例；用户下次刷新工作台后生效。">
-                    <Select options={userGroupOptions(groups)} />
-                </Form.Item>
-                <Form.Item className="is-wide" name="isPromoter" label="推广人" valuePropName="checked" extra="推广中心设为「指定推广人」时，只有推广人能看到推广中心并获得返佣；全民推广时此标记不影响资格。">
-                    <Switch />
                 </Form.Item>
             </Form>
         </AdminModal>
@@ -140,10 +125,9 @@ type CreateUserFormValues = {
     password: string;
     role: LocalUser["role"];
     status: LocalUser["status"];
-    userGroup: string;
 };
 
-export function AdminUserCreateModal({ open, groups, onClose, onCreated }: { open: boolean; groups: UserGroup[]; onClose: () => void; onCreated: (user: AdminUser) => void }) {
+export function AdminUserCreateModal({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (user: AdminUser) => void }) {
     const { message, modal } = App.useApp();
     const [saving, setSaving] = useState(false);
     const [form] = Form.useForm<CreateUserFormValues>();
@@ -151,7 +135,7 @@ export function AdminUserCreateModal({ open, groups, onClose, onCreated }: { ope
     useEffect(() => {
         if (!open) return;
         form.resetFields();
-        form.setFieldsValue({ role: "user", status: "active", userGroup: DEFAULT_USER_GROUP_CODE });
+        form.setFieldsValue({ role: "user", status: "active" });
     }, [form, open]);
 
     const close = () => {
@@ -181,7 +165,6 @@ export function AdminUserCreateModal({ open, groups, onClose, onCreated }: { ope
                 password: values.password,
                 role: values.role,
                 status: values.status,
-                userGroup: values.userGroup,
             });
             onCreated(result.user);
             form.resetFields();
@@ -241,9 +224,6 @@ export function AdminUserCreateModal({ open, groups, onClose, onCreated }: { ope
                             { label: "\u5df2\u505c\u7528", value: "disabled" },
                         ]}
                     />
-                </Form.Item>
-                <Form.Item name="userGroup" label="用户分组">
-                    <Select options={userGroupOptions(groups)} />
                 </Form.Item>
             </Form>
         </AdminModal>

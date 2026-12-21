@@ -1,26 +1,22 @@
-import { App, Button, Dropdown, Input } from "antd";
+import { App, Button, Dropdown } from "antd";
 import { Checkbox } from "@/pages/admin/ui/controls";
-import { Ban, Crown, Search, Settings2, UserPlus } from "lucide-react";
-import { Link } from "react-router";
+import { Ban, Search, Settings2, UserPlus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { PaginationBar } from "@/pages/admin/components/admin-ui";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { bulkDisableAdminUsers, deleteAdminUser, listAdminUsers, updateAdminUser, type AdminUser, type LocalUser } from "@/services/api/auth";
-import { listAdminUserGroups, type UserGroup } from "@/services/api/user-groups";
 import { useUserStore } from "@/stores/use-user-store";
 import { AdminBatchBar, AdminDataTable, AdminTableEmpty } from "../components/admin-ui";
 import { useTableUrlState } from "../lib/use-table-url-state";
 import { AdminUserDetailDrawer } from "../components/admin-user-detail-drawer";
 import { createUserColumns, userColumnOptions, type UserColumnKey } from "./users-columns";
 import { AdminUserCreateModal, AdminUserEditModal } from "./users-modals";
-import { UserCreditAdjustModal } from "./user-credit-adjust-modal";
 import "./users-page.css";
 import { Select } from "@/components/ui/base/select";
 import { AdminSearchInput } from "../components/admin-search-input";
 
-// v2：新增累计充值、累计消耗、最近登录列，旧的显示列偏好不再适用。
-const columnStorageKey = "admin-users-visible-columns-v2";
+const columnStorageKey = "admin-users-visible-columns-v3";
 const allColumnKeys = userColumnOptions.map((item) => item.key);
 
 export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: LocalUser) => void }) {
@@ -35,11 +31,9 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
     const [retry, setRetry] = useState(0);
     const [detailUserId, setDetailUserId] = useState<string | null>(null);
     const [editingUser, setEditingUser] = useState<AdminUser | null>(null);
-    const [adjustingUser, setAdjustingUser] = useState<AdminUser | null>(null);
     const [createUserOpen, setCreateUserOpen] = useState(false);
     const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
     const [bulkDisabling, setBulkDisabling] = useState(false);
-    const [groups, setGroups] = useState<UserGroup[]>([]);
     const [visibleColumns, setVisibleColumns] = useState<Set<UserColumnKey>>(() => {
         if (typeof window === "undefined") return new Set(allColumnKeys);
         try {
@@ -51,7 +45,7 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
         }
     });
     const requestSequence = useRef(0);
-    const hasFilters = Boolean(state.filter || state.role !== "all" || state.status !== "all" || state.group !== "all");
+    const hasFilters = Boolean(state.filter || state.role !== "all" || state.status !== "all");
     const detailIndex = detailUserId ? users.findIndex((user) => user.id === detailUserId) : -1;
     const previousUserId = detailIndex > 0 ? users[detailIndex - 1]?.id : undefined;
     const nextUserId = detailIndex >= 0 && detailIndex < users.length - 1 ? users[detailIndex + 1]?.id : undefined;
@@ -59,12 +53,6 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
     useEffect(() => {
         window.localStorage.setItem(columnStorageKey, JSON.stringify([...visibleColumns]));
     }, [visibleColumns]);
-
-    useEffect(() => {
-        void listAdminUserGroups()
-            .then((result) => setGroups(result.groups))
-            .catch((error) => message.error(error instanceof Error ? error.message : "读取用户分组失败"));
-    }, [message]);
 
     useEffect(() => {
         const sequence = ++requestSequence.current;
@@ -76,7 +64,6 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
             keyword: debouncedFilter || undefined,
             role: state.role === "all" ? undefined : state.role,
             status: state.status === "all" ? undefined : state.status,
-            group: state.group === "all" ? undefined : state.group,
             page: state.page,
             pageSize: state.pageSize,
         })
@@ -96,7 +83,7 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
             .finally(() => {
                 if (sequence === requestSequence.current) setLoading(false);
             });
-    }, [debouncedFilter, message, retry, state.group, state.page, state.pageSize, state.role, state.status, update]);
+    }, [debouncedFilter, message, retry, state.page, state.pageSize, state.role, state.status, update]);
 
     const replaceUser = useCallback((nextUser: LocalUser) => {
         setUsers((items) => items.map((item) => item.id === nextUser.id ? { ...item, ...nextUser } : item));
@@ -129,19 +116,17 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
     const columns = useMemo(() => createUserColumns({
         actorId: actor?.id,
         visibleColumns,
-        groups,
         onView: (user) => setDetailUserId(user.id),
         onEdit: (user) => { setCreateUserOpen(false); setEditingUser(user); },
-        onAdjustCredits: setAdjustingUser,
         onToggleStatus: toggleStatus,
-    }), [actor?.id, groups, toggleStatus, visibleColumns]);
+    }), [actor?.id, toggleStatus, visibleColumns]);
 
-    const resetFilters = () => update({ filter: "", role: "all", status: "all", group: "all", page: 1 });
+    const resetFilters = () => update({ filter: "", role: "all", status: "all", page: 1 });
 
     const bulkDisable = () => {
         modal.confirm({
             title: `停用选中的 ${selectedUserIds.length} 个用户？`,
-            content: "这些用户的全部登录态会被清除，身份、任务和积分流水继续保留。操作会整体成功或整体回滚。",
+            content: "这些用户的全部登录态会被清除，身份和任务记录继续保留。操作会整体成功或整体回滚。",
             okText: "确认批量停用",
             cancelText: "取消",
             okButtonProps: { danger: true },
@@ -195,18 +180,10 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
                             options={[{ value: "all", label: "全部状态" }, { value: "active", label: "已启用" }, { value: "disabled", label: "已停用" }]}
                             onChange={(status) => update({ status, page: 1 })}
                         />
-                        <Select
-                            aria-label="筛选用户分组"
-                            className="w-36"
-                            value={state.group}
-                            options={[{ value: "all", label: "全部分组" }, ...groups.map((group) => ({ value: group.code, label: group.name }))]}
-                            onChange={(group) => update({ group, page: 1 })}
-                        />
                     </>
                 }
                 trailing={
                     <div className="flex items-center gap-2">
-                        <Link to="/admin/user-groups"><Button icon={<Crown className="size-4" />}>分组管理</Button></Link>
                         <Button icon={<UserPlus className="size-4" />} onClick={() => { setEditingUser(null); setCreateUserOpen(true); }}>{"\u6dfb\u52a0\u7528\u6237"}</Button>
                         <Dropdown
                             trigger={["click"]}
@@ -261,9 +238,8 @@ export default function UsersPanel({ onUserChanged }: { onUserChanged?: (user: L
             />
 
             <AdminUserDetailDrawer userId={detailUserId} previousUserId={previousUserId} nextUserId={nextUserId} onNavigate={setDetailUserId} onClose={() => setDetailUserId(null)} />
-            <AdminUserCreateModal open={createUserOpen} groups={groups} onClose={() => setCreateUserOpen(false)} onCreated={addUser} />
-            <AdminUserEditModal user={editingUser} actorId={actor?.id} groups={groups} onClose={() => setEditingUser(null)} onSaved={replaceUser} />
-            <UserCreditAdjustModal user={adjustingUser} onClose={() => setAdjustingUser(null)} onAdjusted={(patch) => setUsers((items) => items.map((item) => (item.id === patch.id ? { ...item, ...patch } : item)))} />
+            <AdminUserCreateModal open={createUserOpen} onClose={() => setCreateUserOpen(false)} onCreated={addUser} />
+            <AdminUserEditModal user={editingUser} actorId={actor?.id} onClose={() => setEditingUser(null)} onSaved={replaceUser} />
         </>
     );
 }

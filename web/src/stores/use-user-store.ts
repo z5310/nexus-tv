@@ -32,7 +32,6 @@ export type RuntimeLimits = {
 };
 
 export type FeatureAvailability = {
-    welcomeEnabled: boolean;
     shortDramaEnabled: boolean;
     taskCenterEnabled: boolean;
     creditsEnabled: boolean;
@@ -40,7 +39,6 @@ export type FeatureAvailability = {
     frontendModelsEnabled: boolean;
     pluginCenterEnabled: boolean;
     systemPluginsVisibleToUsers: boolean;
-    inspirationSourcesVisible: boolean;
     imageWorkbenchEnabled: boolean;
     videoWorkbenchEnabled: boolean;
     configured?: boolean;
@@ -49,15 +47,13 @@ export type FeatureAvailability = {
 };
 
 export const defaultFeatureAvailability: FeatureAvailability = {
-    welcomeEnabled: true,
     shortDramaEnabled: true,
     taskCenterEnabled: true,
-    creditsEnabled: true,
+    creditsEnabled: false,
     customChannelsEnabled: true,
     frontendModelsEnabled: false,
     pluginCenterEnabled: true,
     systemPluginsVisibleToUsers: true,
-    inspirationSourcesVisible: true,
     imageWorkbenchEnabled: false,
     videoWorkbenchEnabled: false,
 };
@@ -92,9 +88,9 @@ export const useUserStore = create<UserStore>()((set) => ({
     setUser: (user) => set({ user }),
     setRuntimeLimits: (runtimeLimits) => set({ runtimeLimits: runtimeLimits || { activeTaskLimit: 5, resourceUploadMB: 50, recycleBinRetentionDays: 30 } }),
     setDrawingEngine: (drawingEngine) => set({ drawingEngine: drawingEngine || { defaultEngine: DEFAULT_DRAWING_ENGINE } }),
-    setFeatures: (features) => set({ features: features ? { ...defaultFeatureAvailability, ...features } : defaultFeatureAvailability }),
-    setReferralAvailable: (available) => set({ referralAvailable: Boolean(available) }),
-    setUserGroup: (userGroup) => set({ userGroup: userGroup || null }),
+    setFeatures: (features) => set({ features: features ? { ...defaultFeatureAvailability, ...features, creditsEnabled: false } : defaultFeatureAvailability }),
+    setReferralAvailable: () => set({ referralAvailable: false }),
+    setUserGroup: () => set({ userGroup: null }),
     setHydrated: (hydrated) => set({ hydrated }),
     clearSession: () => set({ user: null, runtimeLimits: { activeTaskLimit: 5, resourceUploadMB: 50, recycleBinRetentionDays: 30 }, drawingEngine: { defaultEngine: DEFAULT_DRAWING_ENGINE }, features: defaultFeatureAvailability, referralAvailable: false, userGroup: null }),
 }));

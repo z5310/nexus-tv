@@ -4,13 +4,10 @@ import { lazy, useState } from "react";
 
 import { useAdminContext } from "./admin-context";
 import { AdminPageFrame } from "./components/admin-shell";
-import { readAnnouncementPendingReview } from "./components/admin-announcement-safety";
 import { BillingAutoRefundToggle } from "./components/billing-auto-refund-toggle";
 import { AdminSegmented } from "./ui/controls";
 
 const AnalyticsPanel = lazy(() => import("./components/analytics-panel"));
-const AdminAnnouncementsPanel = lazy(() => import("./components/admin-announcements-panel"));
-const AdminBannerAnnouncementsPanel = lazy(() => import("./components/admin-banner-announcements-panel"));
 const CreditOperationsPanel = lazy(() => import("./components/credit-operations-panel"));
 const AccessSettingsPanel = lazy(() => import("./components/access-settings-panel"));
 const EmailSettingsPanel = lazy(() => import("./components/email-settings-panel"));
@@ -24,56 +21,6 @@ export function AnalyticsPage() {
     return (
         <AdminPageFrame title="运行总览" description="请求质量、任务队列与成本 · 趋势按自然日统计" scroll>
             <AnalyticsPanel users={references.users} channels={references.channels} />
-        </AdminPageFrame>
-    );
-}
-
-export function AnnouncementsPage() {
-    const [publishOpen, setPublishOpen] = useState(false);
-    const [publishBlocked, setPublishBlocked] = useState(() => Boolean(readAnnouncementPendingReview()));
-    const [publishReturnFocus, setPublishReturnFocus] = useState<HTMLElement | null>(null);
-    return (
-        <AdminPageFrame
-            title="系统公告"
-            description="面向全体用户的通知发布与状态管理"
-            actions={
-                <Button
-                    id="admin-announcement-publish-trigger"
-                    type="primary"
-                    disabled={publishBlocked}
-                    title={publishBlocked ? "请先核对上一次结果不确定的发布请求" : undefined}
-                    icon={<Plus className="size-4" />}
-                    onClick={(event) => {
-                        setPublishReturnFocus(event.currentTarget);
-                        setPublishOpen(true);
-                    }}
-                >
-                    发布公告
-                </Button>
-            }
-        >
-            <AdminAnnouncementsPanel publishOpen={publishOpen} publishBlocked={publishBlocked} publishReturnFocus={publishReturnFocus} onPublishOpenChange={setPublishOpen} onPublishBlockedChange={setPublishBlocked} />
-        </AdminPageFrame>
-    );
-}
-
-export function BannerAnnouncementsPage() {
-    const [createOpen, setCreateOpen] = useState(false);
-    return (
-        <AdminPageFrame
-            title="常驻通知"
-            description="配置首页顶部常驻展示的通知，支持标题、状态与有效期"
-            actions={
-                <Button
-                    type="primary"
-                    icon={<Plus className="size-4" />}
-                    onClick={() => setCreateOpen(true)}
-                >
-                    新增常驻通知
-                </Button>
-            }
-        >
-            <AdminBannerAnnouncementsPanel createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         </AdminPageFrame>
     );
 }

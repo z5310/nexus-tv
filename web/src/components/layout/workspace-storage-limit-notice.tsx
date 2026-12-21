@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 
 import { accountFileStorageUsageQueryKey } from "@/lib/account-storage-usage";
-import { openStoragePurchase, STORAGE_LIMIT_REASONS } from "@/lib/workspace-storage";
+import { STORAGE_LIMIT_REASONS } from "@/lib/workspace-storage";
 import { apiClient } from "@/services/api/request";
 
 const NOTICE_KEY = "workspace-storage-limit";
@@ -33,27 +33,18 @@ export function WorkspaceStorageLimitNotice() {
                     notification.warning({
                         key: NOTICE_KEY,
                         title: readOnly ? "账号已进入只读状态" : "账号存储空间不足",
-                        description: readOnly ? "已超出容量且宽限期已结束。删除素材腾出空间或购买存储空间后即可恢复编辑。" : "已暂停上传和生成。可以清理素材，或购买更多存储空间。",
+                        description: readOnly ? "已超出容量且宽限期已结束。删除素材腾出空间后即可恢复编辑。" : "已暂停上传和生成。请清理无用素材释放存储空间。",
                         actions: (
                             <span style={{ display: "inline-flex", gap: "var(--space-2, 8px)" }}>
                                 <Button
                                     size="small"
+                                    type="primary"
                                     onClick={() => {
                                         notification.destroy(NOTICE_KEY);
                                         navigate("/assets");
                                     }}
                                 >
                                     清理素材
-                                </Button>
-                                <Button
-                                    size="small"
-                                    type="primary"
-                                    onClick={() => {
-                                        notification.destroy(NOTICE_KEY);
-                                        openStoragePurchase();
-                                    }}
-                                >
-                                    购买空间
                                 </Button>
                             </span>
                         ),

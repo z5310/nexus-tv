@@ -74,9 +74,9 @@ export function accountStorageMeter(usage?: AccountFileStorageUsage | null): Acc
     };
 }
 
-/** 超额提示文案，侧栏、素材页和扩容弹窗共用。 */
+/** 超额提示文案，侧栏和素材页共用。 */
 export function accountStorageStateMessage(meter: AccountStorageMeter) {
-    if (meter.state === "read_only") return "已超出容量且宽限期已结束，账号处于只读状态。删除素材或购买空间后恢复。";
+    if (meter.state === "read_only") return "已超出容量且宽限期已结束，账号处于只读状态。删除素材腾出空间后恢复。";
     if (meter.state === "grace") return `已超出容量，暂停上传和生成。${meter.readOnlyAtLabel ? `${meter.readOnlyAtLabel} 后` : "宽限期结束后"}将进入只读状态。`;
     if (meter.full) return "容量已满，暂停上传和生成。";
     return "";

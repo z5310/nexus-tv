@@ -15,7 +15,7 @@ async function prepareEntry(dev, pathname) {
             {
                 name: "entry-side-effects",
                 setup(builder) {
-                    builder.onResolve({ filter: /^(@fontsource-variable\/|@\/services\/appearance-bootstrap$|\.\/(welcome-)?application$)/ }, ({ path }) => ({ path, namespace: "entry-test" }));
+                    builder.onResolve({ filter: /^(@fontsource-variable\/|@\/services\/appearance-bootstrap$|\.\/application$)/ }, ({ path }) => ({ path, namespace: "entry-test" }));
                     builder.onLoad({ filter: /.*/, namespace: "entry-test" }, ({ path }) => {
                         if (path.startsWith("@fontsource-variable/")) return { contents: "", loader: "js" };
                         if (path === "@/services/appearance-bootstrap") {
@@ -58,15 +58,6 @@ for (const [dev, pathname] of [
         await entry.loaded;
         expect(entry.events).toEqual(["appearance", "./application"]);
         entry.resolveAppearance();
-    });
-}
-
-for (const pathname of ["/welcome", "/welcome/"]) {
-    test(`public film entry remains independent: ${pathname}`, async () => {
-        const entry = await prepareEntry(false, pathname);
-        await entry.loaded;
-        // 欢迎页沿用站点外观（#683），但外观请求不阻塞欢迎页入口加载。
-        expect(entry.events).toEqual(["appearance", "./welcome-application"]);
     });
 }
 

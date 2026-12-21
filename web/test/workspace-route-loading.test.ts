@@ -83,11 +83,9 @@ describe("workspace route loading", () => {
 
     test("defers modal-only markdown runtimes until interaction", () => {
         const changelogButton = source("../src/components/layout/app-changelog-modal.tsx");
-        const announcements = source("../src/components/layout/system-announcement-center.tsx");
 
         expect(changelogButton).toContain('lazy(() => import("@/components/layout/app-changelog-dialog")');
         expect(changelogButton).not.toContain('from "react-markdown"');
-        expect(announcements).toContain('lazy(() => import("@/components/ui/aceternity/announcement-timeline-modal")');
     });
 
     test("uses a quiet workspace skeleton for initial hydration", () => {
@@ -106,28 +104,18 @@ describe("workspace route loading", () => {
 });
 
 describe("workspace wallet entry", () => {
-    test("opens the credits modal instead of a dedicated wallet page", () => {
+    test("shields wallet route and topbar wallet triggers from workspace chrome", () => {
         const router = source("../src/router.tsx");
         const modules = source("../src/lib/workspace-route-modules.ts");
-        const host = source("../src/components/layout/workspace-wallet-modal.tsx");
         const palette = source("../src/components/layout/workspace-command-palette.tsx");
         const canvasTopBar = source("../src/pages/canvas/canvas-project-top-bar.tsx");
         const topBar = source("../src/components/layout/workspace-top-bar.tsx");
-        const css = source("../src/styles/globals.css");
 
-        expect(router).toContain('path: "/wallet"');
-        expect(router).toContain("element: <RequireAuth>{null}</RequireAuth>");
+        expect(router).not.toContain('path: "/wallet"');
         expect(router).not.toContain("WalletPage");
-        expect(router).not.toContain("loadWalletPage");
         expect(modules).not.toContain("pages/wallet");
-        expect(host).toContain('pathname !== "/wallet"');
-        expect(host).toContain("openWorkspaceWallet");
-        expect(palette).toContain("run: () => openWorkspaceWallet()");
-        expect(palette).not.toContain('"/wallet"');
-        expect(canvasTopBar).toContain("openWorkspaceWallet()");
-        expect(canvasTopBar).not.toContain('to="/wallet"');
-        expect(topBar).toContain("openWorkspaceWallet()");
-        expect(css).not.toContain(".wallet-library-page");
-        expect(css).not.toContain(".wallet-market-page");
+        expect(palette).not.toContain("openWorkspaceWallet");
+        expect(canvasTopBar).not.toContain("openWorkspaceWallet");
+        expect(topBar).not.toContain("openWorkspaceWallet");
     });
 });

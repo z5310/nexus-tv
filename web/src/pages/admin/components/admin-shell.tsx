@@ -4,16 +4,11 @@ import {
     Activity,
     ArrowLeft,
     BarChart3,
-    BellRing,
     BookMarked,
     ChevronDown,
     CloudUpload,
-    Coins,
-    CreditCard,
-    Crown,
     Database,
     FileClock,
-    Gift,
     HardDrive,
     Home,
     Inbox,
@@ -22,9 +17,7 @@ import {
     Layers3,
     LogIn,
     Mail,
-    Megaphone,
     MessageSquareText,
-    Moon,
     Paintbrush,
     Palette,
     PanelLeftClose,
@@ -38,8 +31,6 @@ import {
     ShieldAlert,
     ShieldCheck,
     Sparkles,
-    Sun,
-    TicketCheck,
     ToggleLeft,
     UsersRound,
 } from "lucide-react";
@@ -51,7 +42,6 @@ import { BrandLogoFrame } from "@/components/brand/brand-logo";
 import { publishWorkspaceSidebarCollapsed, readWorkspaceSidebarCollapsed, subscribeWorkspaceSidebarCollapsed } from "@/components/layout/workspace-sidebar-state";
 import { AppFeedbackProvider } from "@/components/layout/app-feedback";
 import { cn } from "@/lib/utils";
-import { useThemeStore } from "@/stores/use-theme-store";
 import { useUserStore } from "@/stores/use-user-store";
 import { useAppearanceStore } from "@/stores/use-appearance-store";
 import { getIsolatedAdminAntTheme } from "../theme/admin-ant-theme";
@@ -90,13 +80,6 @@ const adminNavigation: AdminNavigationGroup[] = [
         label: "用户与运营",
         items: [
             { path: "/admin/users", label: "用户管理", shortLabel: "用户", icon: <UsersRound className="size-4" /> },
-            { path: "/admin/user-groups", label: "用户分组", shortLabel: "分组", icon: <Crown className="size-4" /> },
-            { path: "/admin/credit-operations", label: "积分运营", shortLabel: "积分", icon: <Coins className="size-4" /> },
-            { path: "/admin/payments", label: "支付充值", shortLabel: "支付", icon: <CreditCard className="size-4" /> },
-            { path: "/admin/redemption-codes", label: "兑换码", shortLabel: "兑换", icon: <TicketCheck className="size-4" /> },
-            { path: "/admin/referral", label: "推广中心", shortLabel: "推广", icon: <Gift className="size-4" /> },
-            { path: "/admin/announcements", label: "系统公告", shortLabel: "公告", icon: <BellRing className="size-4" /> },
-            { path: "/admin/banner-announcements", label: "常驻通知", shortLabel: "通知", icon: <Megaphone className="size-4" /> },
             { path: "/admin/feedbacks", label: "用户反馈", shortLabel: "反馈", icon: <Inbox className="size-4" /> },
             { path: "/admin/agent-lessons", label: "Agent 记忆", shortLabel: "记忆", icon: <BookMarked className="size-4" /> },
         ],
@@ -189,7 +172,6 @@ function AdminShellLayout() {
     const { density } = useAdminDensity();
     const appearance = useAppearanceStore((state) => state.appearance);
     const [collapsed, setCollapsed] = useState(readWorkspaceSidebarCollapsed);
-    const dark = useThemeStore((state) => state.theme === "dark");
 
     // 进入后台后空闲预取其他页面代码，切换菜单时不再出现加载白屏。
     useEffect(() => {
@@ -212,7 +194,7 @@ function AdminShellLayout() {
     };
 
     return (
-        <ConfigProvider theme={getIsolatedAdminAntTheme(dark, appearance.activeSkin)} getPopupContainer={(node) => adminPopupContainer(node)}>
+        <ConfigProvider theme={getIsolatedAdminAntTheme(true, appearance.activeSkin)} getPopupContainer={(node) => adminPopupContainer(node)}>
             <AppFeedbackProvider>
                 <main id="admin-root" data-admin-root data-admin-density={density} className="admin-shell flex h-full min-h-0 overflow-hidden">
                     <aside className={cn("admin-sidebar hidden shrink-0 flex-col overflow-hidden lg:flex", collapsed && "is-collapsed")}>
@@ -309,7 +291,6 @@ export function AdminPageFrame({ title, description, actions, back, scroll = fal
                     <div className="admin-page-actions flex shrink-0 flex-wrap items-center">
                         {actions}
                         <AdminDensityButton />
-                        <AdminThemeButton />
                     </div>
                 </header>
                 {children}
@@ -325,20 +306,6 @@ function AdminDensityButton() {
             <button type="button" className="admin-density-toggle" onClick={toggleDensity} aria-label="紧凑表格行距" aria-pressed={density === "compact"}>
                 <Rows3 className="size-4" aria-hidden="true" />
                 {density === "compact" ? "紧凑" : "舒适"}
-            </button>
-        </AdminTooltip>
-    );
-}
-
-function AdminThemeButton() {
-    const theme = useThemeStore((state) => state.theme);
-    const setTheme = useThemeStore((state) => state.setTheme);
-    const dark = theme === "dark";
-
-    return (
-        <AdminTooltip title={dark ? "切换到浅色主题" : "切换到深色主题"} placement="bottom">
-            <button type="button" className="admin-page-theme-toggle shrink-0" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "切换到浅色主题" : "切换到深色主题"}>
-                {dark ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
             </button>
         </AdminTooltip>
     );

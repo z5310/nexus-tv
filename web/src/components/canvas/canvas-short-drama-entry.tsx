@@ -64,12 +64,6 @@ export function CanvasDramaEmptyState({ dramaName, studioPath, episodeLabel, onP
     );
 }
 
-const ENTRY_SUGGESTIONS = [
-    "一个外卖员意外捡到会说话的猫",
-    "都市甜宠：总裁和实习生的契约婚姻",
-    "古风悬疑：雨夜古宅里的第三声钟响",
-];
-
 export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, onStartFreeform, onUpload, onAddText, onAddScript }: {
     onCreatePipeline: () => void;
     /** 空字符串表示只打开 Agent，不自动提交。 */
@@ -100,9 +94,7 @@ export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, o
     useCanvasEntryClickRipple(stageRef);
     return (
         <div ref={stageRef} className="canvas-entry-stage" style={entryStyle}>
-            <CanvasEntryAmbientRipple />
             <div className="canvas-entry-shell" data-canvas-no-zoom data-canvas-wheel-scroll>
-                <span className="canvas-entry-eyebrow"><Clapperboard aria-hidden="true" />AI 短剧工作台</span>
                 <h2 className="canvas-entry-title">让灵感，<strong>开始成片。</strong></h2>
                 <p className="canvas-entry-subtitle">写下一句故事，Agent 帮你拆剧本、定角色、出分镜和视频。</p>
                 <form
@@ -127,31 +119,16 @@ export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, o
                     />
                     <div className="canvas-entry-composer-bar">
                         <button type="button" className="canvas-entry-ghost" onClick={onUpload}><Upload aria-hidden="true" />导入素材</button>
-                        <span className="canvas-entry-hint">Enter 发送 · Shift+Enter 换行</span>
                         <button type="submit" className="canvas-entry-send" disabled={!prompt.trim()} aria-label="交给 Agent"><ArrowUp aria-hidden="true" /></button>
                     </div>
                 </form>
-                <div className="canvas-entry-suggestions" role="list" aria-label="灵感示例">
-                    {ENTRY_SUGGESTIONS.map((item) => (
-                        <button key={item} type="button" role="listitem" onClick={() => setPrompt(item)}>{item}</button>
-                    ))}
-                </div>
                 <div className="canvas-entry-paths">
-                    <button type="button" onClick={onCreatePipeline}><Workflow aria-hidden="true" /><span><strong>自己创作</strong><small>按短剧流程搭好节点</small></span></button>
-                    <button type="button" onClick={onAddScript}><Clapperboard aria-hidden="true" /><span><strong>空白分镜</strong><small>直接写分镜表</small></span></button>
-                    <button type="button" onClick={onAddText}><Type aria-hidden="true" /><span><strong>新建文本</strong><small>先记下想法</small></span></button>
-                    <button type="button" onClick={onStartFreeform}><LayoutGrid aria-hidden="true" /><span><strong>空白画布</strong><small>不预设流程</small></span></button>
+                    <button type="button" onClick={onCreatePipeline}><Workflow aria-hidden="true" /><strong>自己创作</strong></button>
+                    <button type="button" onClick={onAddScript}><Clapperboard aria-hidden="true" /><strong>空白分镜</strong></button>
+                    <button type="button" onClick={onAddText}><Type aria-hidden="true" /><strong>新建文本</strong></button>
+                    <button type="button" onClick={onStartFreeform}><LayoutGrid aria-hidden="true" /><strong>空白画布</strong></button>
                 </div>
             </div>
-        </div>
-    );
-}
-
-/** 背景常驻涟漪：只动 transform/opacity，走合成层，不触发布局。 */
-function CanvasEntryAmbientRipple() {
-    return (
-        <div className="canvas-entry-ripple" aria-hidden="true">
-            <span /><span /><span /><span />
         </div>
     );
 }
