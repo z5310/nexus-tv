@@ -60,7 +60,6 @@ export function AgentWelcome({ appearance, nodeCount, installedSkillCount = null
                     <ArrowUpRight className="agent-welcome-arrow" aria-hidden="true" />
                 </button>
             </div>
-            <p className="agent-welcome-footnote">先聊想法，再决定下一步</p>
         </section>
     );
 }

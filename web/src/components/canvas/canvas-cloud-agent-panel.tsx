@@ -205,8 +205,8 @@ export const CanvasCloudAgentPanel = memo(function CanvasCloudAgentPanel() {
     const [scenePresets, setScenePresets] = useState<SkillPreset[]>([]);
     const [presetApplyingId, setPresetApplyingId] = useState("");
     const presetApplyingRef = useRef<string | null>(null);
-    // 连接器条默认展示，关闭后本次会话内不再显示。
-    const [connectorsVisible, setConnectorsVisible] = useState(true);
+    // 连接器条默认收起，保持输入框底部清爽。
+    const [connectorsVisible, setConnectorsVisible] = useState(false);
     const panelLayout = useAgentPanelLayout(dock);
     const lastSeqRef = useRef(0);
     const replayCursorRef = useRef({ runId: "", seq: 0 });

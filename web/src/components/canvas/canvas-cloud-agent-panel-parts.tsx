@@ -219,8 +219,6 @@ export function AgentHeader({
     docked = false,
     onToggleDock,
     onCollapse,
-    onExport,
-    exporting,
 }: {
     theme: CanvasTheme;
     hasMessages: boolean;
@@ -240,48 +238,33 @@ export function AgentHeader({
 }) {
     const appearance = useAppearanceStore((state) => state.appearance.canvas) || DEFAULT_CANVAS_APPEARANCE;
     return (
-        <header data-agent-drag-handle className="agent-panel-header flex shrink-0 items-center gap-3">
-            <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="agent-panel-title">
-                        {agentCopy(appearance.panelTitle, appearance.agentName)}
-                        {hasMessages ? "" : " · 新对话"}
-                    </span>
-                    <span className="agent-panel-status flex items-center gap-1" style={{ color: statusColor }}>
-                        <CircleDot className="size-3" />
-                        {statusLabel}
-                    </span>
-                </div>
-                <div className="agent-panel-context">
-                    {appearance.agentName} · {nodeCount === null ? "未在画布中，可对话；进入画布后自动关联" : `当前画布 ${nodeCount} 个节点`}
-                </div>
+        <header data-agent-drag-handle className="agent-panel-header flex shrink-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+                <span className="agent-panel-title truncate whitespace-nowrap">
+                    {agentCopy(appearance.panelTitle, appearance.agentName)}
+                </span>
+                <span className="agent-panel-status inline-flex shrink-0 items-center gap-1 whitespace-nowrap" style={{ color: statusColor }} title={nodeCount === null ? statusLabel : `${statusLabel} · 当前画布 ${nodeCount} 个节点`}>
+                    <CircleDot className="size-3" />
+                    {statusLabel}
+                </span>
             </div>
-            <div className="agent-header-actions flex items-center gap-0.5" style={{ color: theme.node.muted }}>
+            <div className="agent-header-actions flex shrink-0 items-center gap-0.5" style={{ color: theme.node.muted }}>
                 {onToggleDock ? (
                     <Button
                         type="text"
                         shape="circle"
+                        size="small"
                         icon={docked ? <PictureInPicture2 className="size-4" /> : <PanelRight className="size-4" />}
                         onClick={onToggleDock}
                         aria-pressed={docked}
                         aria-label={docked ? "改为浮动窗口" : "停靠到画布右侧"}
-                        title={docked ? "改为浮动窗口" : "停靠到画布右侧，画布让出位置不被遮挡"}
+                        title={docked ? "改为浮动窗口" : "停靠到画布右侧"}
                     />
                 ) : null}
-                <Button
-                    type="text"
-                    shape="circle"
-                    icon={<RotateCcw className="size-4" />}
-                    onClick={onResetLayout}
-                    aria-label={docked ? "恢复 Agent 默认宽度" : "恢复 Agent 紧凑窗口"}
-                    title={docked ? "恢复默认宽度" : "恢复默认窗口大小和位置"}
-                    className="hidden sm:inline-flex"
-                />
-                <Button type="text" shape="circle" icon={<Download className="size-4" />} loading={exporting} onClick={onExport} aria-label="导出 Agent 调试记录" title="导出对话、工具参数、审批和错误（分享前请检查隐私）" />
-                <Button type="text" shape="circle" icon={<MessageSquarePlus className="size-4" />} onClick={onNew} aria-label="新建对话" title="新建对话" />
-                <Button type="text" shape="circle" icon={<History className="size-4" />} onClick={onHistory} aria-label="历史对话" title="历史对话" />
-                <Button type="text" shape="circle" icon={<Settings2 className="size-4" />} onClick={onSettings} aria-label="Agent 设置" title="Agent 设置" />
-                <Button type="text" shape="circle" icon={<X className="size-4" />} onClick={onCollapse} aria-label="收起 Agent" title="收起" />
+                <Button type="text" shape="circle" size="small" icon={<MessageSquarePlus className="size-4" />} onClick={onNew} aria-label="新建对话" title="新建对话" />
+                <Button type="text" shape="circle" size="small" icon={<History className="size-4" />} onClick={onHistory} aria-label="历史对话" title="历史对话" />
+                <Button type="text" shape="circle" size="small" icon={<Settings2 className="size-4" />} onClick={onSettings} aria-label="Agent 设置" title="Agent 设置" />
+                <Button type="text" shape="circle" size="small" icon={<X className="size-4" />} onClick={onCollapse} aria-label="收起 Agent" title="收起" />
             </div>
         </header>
     );

@@ -36,6 +36,7 @@ import { attachCreationTaskContexts, completedCreationGenerationTask, conversati
 import { CreationComposer, CreationHistoryDrawer, CreationMessageView, CreationModeDropdown, CreationWorkspaceToolbar, creationAssetCategoryLabels } from "./creation-workspace";
 import { CreationRecentCanvases } from "./creation-recent-canvases";
 import { CreationAgentEntry } from "./creation-agent-entry";
+import TextType from "@/components/ui/text-type";
 import { createCreationSubmitGate } from "./creation-submit-gate";
 import { creationVideoConfig } from "./creation-generation-config";
 import { configForRunningHubModel, defaultRunningHubModelValue, runningHubWorkflowForModel, withRunningHubModels } from "@/lib/runninghub-model-adapter";
@@ -1305,7 +1306,20 @@ export default function CreatePage() {
                 <main ref={threadScrollRef} onScroll={handleThreadScroll} className="creation-home-scroll creation-scrollbar">
                 <section ref={launchpadRef} className="creation-launchpad" aria-label="开始创作">
                     <header className="creation-start-heading mt-12 pb-6">
-                        <span className="creation-start-heading-text text-3xl font-bold">今天，你想创作什么</span>
+                        <TextType
+                            as="span"
+                            className="creation-start-heading-text text-3xl font-bold"
+                            text={["今天，你想创作什么", "把灵感，变成画面", "从一句话，拍一部短片"]}
+                            typingSpeed={75}
+                            pauseDuration={1500}
+                            deletingSpeed={50}
+                            deleteMode="backspace"
+                            typeEffect="fade"
+                            mistakes={0.2}
+                            cursorStyle="bar"
+                            cursorGlide
+                            showCursor
+                        />
                     </header>
                     <div className={cn("creation-composer-stage is-home-mode", agentMode && "is-agent-mode")}>
                         {agentMode ? <div className="creation-agent-mode-shell">

@@ -1098,22 +1098,25 @@
     width: 60px;
     padding: 12px 6px 10px;
     border-radius: 22px;
-    border: 1px solid rgba(125, 211, 252, 0.14);
-    background: linear-gradient(180deg, rgba(16, 30, 48, 0.56) 0%, rgba(9, 17, 30, 0.50) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.16);
+    background:
+        radial-gradient(ellipse 130% 190px at 50% -10px, rgba(56, 189, 248, 0.26) 0%, rgba(99, 102, 241, 0.11) 46%, transparent 88%),
+        linear-gradient(180deg, rgba(18, 34, 54, 0.62) 0%, rgba(9, 17, 30, 0.50) 100%);
     backdrop-filter: blur(22px) saturate(135%);
     -webkit-backdrop-filter: blur(22px) saturate(135%);
     box-shadow:
         0 8px 24px -12px rgba(2, 6, 14, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        inset 0 1px 0 rgba(186, 230, 253, 0.22);
 }
 
 .dark .app-user-workspace .workspace-dock-rail::before {
     content: "";
     position: absolute;
-    inset: 0 12px auto 12px;
+    inset: 0 10px auto 10px;
     height: 1px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(129, 140, 248, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.88), rgba(129, 140, 248, 0.58), transparent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
     pointer-events: none;
 }
 
@@ -1262,21 +1265,23 @@
 .dark .app-user-workspace .creation-empty-suggest .suggest-card {
     position: relative;
     overflow: hidden;
-    background: rgba(12, 18, 28, 0.56) !important;
-    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    background: rgba(12, 18, 28, 0.54) !important;
+    border: 1px solid rgba(148, 197, 255, 0.10) !important;
     backdrop-filter: blur(18px) saturate(120%);
     -webkit-backdrop-filter: blur(18px) saturate(120%);
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     box-shadow:
         0 8px 24px -14px rgba(2, 6, 14, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer:focus-within {
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    background: rgba(14, 21, 32, 0.64) !important;
+    border-color: rgba(56, 189, 248, 0.48) !important;
+    background: rgba(14, 22, 34, 0.62) !important;
     box-shadow:
+        0 0 22px -10px rgba(56, 189, 248, 0.30),
         0 10px 28px -14px rgba(2, 6, 14, 0.46),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+        inset 0 1px 0 rgba(186, 230, 253, 0.10) !important;
 }
 
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-writing-surface,
@@ -1307,8 +1312,35 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail,
-.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail.is-create,
+.dark .app-user-workspace .creation-canvas-tile.is-create {
+    background:
+        radial-gradient(circle at 38px 50%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+        rgba(10, 22, 38, 0.34) !important;
+    border: 1px dashed rgba(56, 189, 248, 0.42) !important;
+    box-shadow: none;
+}
+
+.dark .app-user-workspace .creation-canvas-tile.is-create:hover,
+.dark .app-user-workspace .creation-canvas-tile.is-create:focus-visible {
+    background:
+        radial-gradient(circle at 38px 50%, rgba(56, 189, 248, 0.22) 0%, transparent 64%),
+        rgba(14, 30, 50, 0.50) !important;
+    border-color: rgba(125, 211, 252, 0.72) !important;
+    box-shadow: 0 0 22px -12px rgba(56, 189, 248, 0.42);
+}
+
+.dark .app-user-workspace .creation-canvas-tile.is-create .creation-canvas-copy strong {
+    color: #e0f2fe !important;
+}
+
+.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail.is-create {
+    border-radius: 999px !important;
+    background: rgba(14, 116, 178, 0.26) !important;
+    border: 1px solid rgba(56, 189, 248, 0.46) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace .creation-canvas-tile .creation-canvas-thumbnail:not(.is-create),
 .dark .app-user-workspace .creation-canvas-tile .canvas-project-empty {
     background: rgba(148, 197, 255, 0.06) !important;
     border: 1px solid rgba(148, 197, 255, 0.11);
@@ -1532,6 +1564,122 @@
 .dark .app-user-workspace .creation-home-heading h1 {
     color: #f1f6ff !important;
     text-shadow: none;
+}
+
+/* ==========================================================================
+   设置页（/settings）统一深海蓝磨砂玻璃与冷调边框层级
+   ========================================================================== */
+.dark .app-user-workspace.settings-page,
+.dark .app-user-workspace .settings-page,
+.dark .app-user-workspace .settings-page .settings-content {
+    background: transparent !important;
+}
+
+.dark .app-user-workspace.settings-page .settings-library-frame,
+.dark .app-user-workspace .settings-page .settings-library-frame {
+    background: linear-gradient(180deg, rgba(12, 21, 34, 0.62) 0%, rgba(8, 15, 26, 0.56) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    box-shadow:
+        0 20px 56px -24px rgba(2, 6, 14, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .app-user-workspace.settings-page .settings-nav-panel,
+.dark .app-user-workspace .settings-page .settings-nav-panel {
+    background: rgba(6, 13, 24, 0.28) !important;
+    border-right: 1px solid rgba(148, 197, 255, 0.10) !important;
+    overflow-x: hidden !important;
+}
+
+.dark .app-user-workspace.settings-page .settings-nav-item,
+.dark .app-user-workspace .settings-page .settings-nav-item {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    color: rgba(203, 222, 244, 0.66) !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dark .app-user-workspace.settings-page .settings-nav-item:hover,
+.dark .app-user-workspace .settings-page .settings-nav-item:hover {
+    background: rgba(148, 197, 255, 0.08) !important;
+    color: #f0f7ff !important;
+}
+
+.dark .app-user-workspace.settings-page .settings-nav-item.is-active,
+.dark .app-user-workspace .settings-page .settings-nav-item.is-active {
+    background: rgba(14, 116, 178, 0.24) !important;
+    border: 1px solid rgba(56, 189, 248, 0.44) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace.settings-page :is(.profile-overview, .profile-security-card, .settings-channel, .settings-preference-block),
+.dark .app-user-workspace .settings-page :is(.profile-overview, .profile-security-card, .settings-channel, .settings-preference-block) {
+    background: linear-gradient(180deg, rgba(14, 25, 40, 0.54) 0%, rgba(9, 17, 28, 0.48) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.dark .app-user-workspace.settings-page .profile-card-icon,
+.dark .app-user-workspace .settings-page .profile-card-icon {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace.settings-page :where(.ant-input, .ant-input-affix-wrapper, .ant-select-selector, .ant-input-number),
+.dark .app-user-workspace .settings-page :where(.ant-input, .ant-input-affix-wrapper, .ant-select-selector, .ant-input-number) {
+    background: rgba(6, 13, 24, 0.54) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    border-radius: 10px !important;
+    color: #eef5ff !important;
+}
+
+.dark .app-user-workspace.settings-page .ant-input-affix-wrapper > .ant-input,
+.dark .app-user-workspace .settings-page .ant-input-affix-wrapper > .ant-input {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.dark .app-user-workspace.settings-page :where(.ant-input:focus, .ant-input-affix-wrapper-focused, .ant-select-focused .ant-select-selector),
+.dark .app-user-workspace .settings-page :where(.ant-input:focus, .ant-input-affix-wrapper-focused, .ant-select-focused .ant-select-selector) {
+    border-color: rgba(56, 189, 248, 0.52) !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16) !important;
+}
+
+.dark .app-user-workspace.settings-page .ant-btn:not(.ant-btn-primary):not(.ant-btn-text),
+.dark .app-user-workspace .settings-page .ant-btn:not(.ant-btn-primary):not(.ant-btn-text) {
+    background: rgba(14, 25, 40, 0.56) !important;
+    border: 1px solid rgba(148, 197, 255, 0.16) !important;
+    color: rgba(226, 238, 255, 0.88) !important;
+}
+
+.dark .app-user-workspace.settings-page .ant-btn-primary,
+.dark .app-user-workspace .settings-page .ant-btn-primary {
+    background: #ffffff !important;
+    border: 0 !important;
+    color: #0b1220 !important;
+    font-weight: 600 !important;
+}
+
+.dark .app-user-workspace.settings-page .ant-btn-primary:not(:disabled):hover,
+.dark .app-user-workspace .settings-page .ant-btn-primary:not(:disabled):hover {
+    background: #e2efff !important;
+    color: #0b1220 !important;
+}
+
+.dark .app-user-workspace.settings-page .profile-avatar-preview,
+.dark .app-user-workspace .settings-page .profile-avatar-preview {
+    background: rgba(14, 25, 40, 0.72) !important;
+    border: 1px solid rgba(148, 197, 255, 0.16) !important;
 }
 
 /* ==========================================================================

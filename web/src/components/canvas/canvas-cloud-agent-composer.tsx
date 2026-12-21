@@ -168,7 +168,6 @@ export function AgentSceneCapsules({
                     })
                 )}
             </div>
-            <p className="agent-scene-capsules-note">仅本会话生效 · 缺失技能将加入技能库 · Agent 按任务调用</p>
         </div>
     );
 }
