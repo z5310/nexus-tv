@@ -354,21 +354,21 @@
 }
 
 .auth-scene {
-    background: var(--auth-page-bg);
-    color: var(--foreground);
+    background: #060d18;
+    color: #eef5ff;
 }
 
 .auth-scene-hero {
-    background: var(--auth-panel-bg);
-    color: var(--foreground);
+    background: transparent;
+    color: #eef5ff;
 }
 
 .auth-scene-hero-overlay {
     background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--auth-panel-bg) 40%, transparent),
-        transparent 42%,
-        color-mix(in srgb, var(--auth-panel-bg) 76%, transparent)
+        rgba(6, 13, 24, 0.36),
+        transparent 38%,
+        rgba(6, 13, 24, 0.62)
     );
     pointer-events: none;
 }
@@ -397,36 +397,41 @@
 }
 
 .auth-scene-form-pane {
-    background: var(--auth-panel-bg);
+    background: transparent;
 }
 
 .auth-scene-video-blend {
-    background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--auth-panel-bg) 68%, transparent) 58%, var(--auth-panel-bg) 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(6, 13, 24, 0.56) 58%, rgba(6, 13, 24, 0.92) 100%);
 }
 
 .auth-scene-card {
-    background: var(--auth-card-bg);
-    box-shadow: var(--elevation-card-hover);
+    background: linear-gradient(180deg, rgba(14, 24, 38, 0.72) 0%, rgba(8, 16, 28, 0.66) 100%);
+    border: 1px solid rgba(148, 197, 255, 0.16);
+    box-shadow:
+        0 24px 64px -20px rgba(2, 6, 14, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
 }
 
 .auth-scene-eyebrow {
-    color: var(--auth-accent);
+    color: #7dd3fc;
 }
 
 .auth-scene-muted {
-    color: var(--auth-muted);
+    color: rgba(203, 222, 244, 0.64);
 }
 
 .auth-scene-label {
-    color: color-mix(in srgb, var(--foreground) 72%, transparent);
+    color: rgba(226, 238, 255, 0.80);
 }
 
 .auth-scene-icon {
-    color: var(--auth-muted);
+    color: rgba(148, 197, 255, 0.58);
 }
 
 .auth-scene-link {
-    color: var(--auth-accent);
+    color: #7dd3fc;
 }
 
 .auth-scene-link:hover {
@@ -459,15 +464,15 @@
 }
 
 .auth-scene-return {
-    border: var(--control-border-width) solid var(--border);
-    background: color-mix(in srgb, var(--foreground) 4%, transparent);
-    color: var(--auth-muted);
+    border: 1px solid rgba(148, 197, 255, 0.16);
+    background: rgba(10, 19, 32, 0.56);
+    color: rgba(214, 230, 246, 0.82);
 }
 
 .auth-scene-return:hover {
-    border-color: var(--input);
-    background: color-mix(in srgb, var(--foreground) 8%, transparent);
-    color: var(--foreground);
+    border-color: rgba(125, 211, 252, 0.36);
+    background: rgba(18, 32, 50, 0.72);
+    color: #f0f7ff;
 }
 
 /* --- 注册页协议同意行 ---------------------------------------------------------
