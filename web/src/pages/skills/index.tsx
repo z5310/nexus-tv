@@ -415,7 +415,7 @@ export default function SkillsPage() {
 
     return (
         <>
-            <WorkspacePage className="library-page skills-library-page" grid>
+            <WorkspacePage className="library-page skills-library-page" grid scroll={false}>
                 <PageHeader title="技能库" description="把提示词、角色设定和创作方法，变成随时可用的能力。" />
 
                 <div className="skills-browser">
@@ -492,8 +492,10 @@ export default function SkillsPage() {
                                 <Select aria-label="技能排序" className="w-28" value={sort} options={sortOptions} onChange={(value) => { setSort(value); setPage(1); }} />
                             </CollectionToolbar>
                         </div>
-                        {skillContent}
-                        <PaginationBar current={page} pageSize={pageSize} total={total} itemLabel="个" pageSizeOptions={[20, 40, 80]} onChange={(nextPage, nextPageSize) => { setPage(nextPageSize !== pageSize ? 1 : nextPage); setPageSize(nextPageSize); }} />
+                        <div className="skills-results-scroll">
+                            {skillContent}
+                        </div>
+                        <PaginationBar className="skills-pagination-centered" showTotal={false} current={page} pageSize={pageSize} total={total} itemLabel="个" pageSizeOptions={[20, 40, 80]} onChange={(nextPage, nextPageSize) => { setPage(nextPageSize !== pageSize ? 1 : nextPage); setPageSize(nextPageSize); }} />
                     </section>
                 </div>
             </WorkspacePage>

@@ -108,6 +108,7 @@ export function PaginationBar({
     pageSizeOptions = [20, 50, 100],
     alwaysShow = false,
     itemLabel = "条",
+    showTotal = true,
     className,
 }: {
     current: number;
@@ -117,6 +118,7 @@ export function PaginationBar({
     pageSizeOptions?: number[];
     alwaysShow?: boolean;
     itemLabel?: string;
+    showTotal?: boolean;
     className?: string;
 }) {
     const [jump, setJump] = useState("");
@@ -133,9 +135,11 @@ export function PaginationBar({
     };
     return (
         <nav className={cn("app-pagination-bar", className)} aria-label="分页">
-            <span className="app-pagination-total">
-                {total === 0 ? <>共 <b>0</b> {itemLabel}</> : <>第 <b>{start}–{end}</b> {itemLabel}，共 <b>{total.toLocaleString("zh-CN")}</b> {itemLabel}</>}
-            </span>
+            {showTotal ? (
+                <span className="app-pagination-total">
+                    {total === 0 ? <>共 <b>0</b> {itemLabel}</> : <>第 <b>{start}–{end}</b> {itemLabel}，共 <b>{total.toLocaleString("zh-CN")}</b> {itemLabel}</>}
+                </span>
+            ) : null}
             <div className="app-pagination-controls">
                 <div className="app-pagination-pages">
                     <button type="button" className="app-pagination-btn app-pagination-prev" disabled={current <= 1} aria-label="上一页" onClick={() => go(current - 1)}>

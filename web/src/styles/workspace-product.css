@@ -1740,34 +1740,205 @@
     color: #0b1220 !important;
 }
 
+html.dark .app-user-workspace .product-collection-card.skill-tile,
 .dark .app-user-workspace .skill-tile {
-    background: linear-gradient(180deg, rgba(14, 25, 40, 0.62) 0%, rgba(9, 17, 28, 0.56) 100%) !important;
-    border: 1px solid rgba(148, 197, 255, 0.12) !important;
-    border-radius: 14px !important;
-    backdrop-filter: blur(16px) saturate(125%);
-    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    position: relative;
+    overflow: hidden;
+    gap: 12px !important;
+    padding: 16px !important;
+    background: linear-gradient(165deg, rgba(16, 30, 48, 0.68) 0%, rgba(9, 18, 30, 0.58) 100%) !important;
+    background-image: linear-gradient(165deg, rgba(16, 30, 48, 0.68) 0%, rgba(9, 18, 30, 0.58) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.13) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
     box-shadow:
-        0 6px 18px -12px rgba(2, 6, 14, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+        0 8px 24px -14px rgba(2, 6, 14, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
 }
 
+html.dark .app-user-workspace .product-collection-card.skill-tile::before,
+.dark .app-user-workspace .skill-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0 20% auto 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), transparent);
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+}
+
+html.dark .app-user-workspace .product-collection-card.skill-tile:hover,
 .dark .app-user-workspace .skill-tile:hover {
-    border-color: rgba(125, 211, 252, 0.28) !important;
-    background: linear-gradient(180deg, rgba(18, 33, 52, 0.72) 0%, rgba(11, 21, 35, 0.64) 100%) !important;
+    transform: translateY(-2px);
+    border-color: rgba(125, 211, 252, 0.34) !important;
+    background: linear-gradient(165deg, rgba(20, 38, 60, 0.78) 0%, rgba(11, 22, 36, 0.68) 100%) !important;
+    background-image: linear-gradient(165deg, rgba(20, 38, 60, 0.78) 0%, rgba(11, 22, 36, 0.68) 100%) !important;
     box-shadow:
-        0 8px 22px -12px rgba(2, 6, 14, 0.48),
-        inset 0 1px 0 rgba(186, 230, 253, 0.09) !important;
+        0 14px 32px -14px rgba(2, 6, 14, 0.64),
+        0 0 24px -14px rgba(56, 189, 248, 0.28),
+        inset 0 1px 0 rgba(186, 230, 253, 0.14) !important;
+}
+
+html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
+.dark .app-user-workspace .skill-tile:hover::before {
+    opacity: 1;
+}
+
+.dark .app-user-workspace .skill-tile-glyph {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    font-size: 15px !important;
+    background: color-mix(in srgb, var(--category-accent, #7dd3fc) 18%, rgba(12, 24, 40, 0.72)) !important;
+    border: 1px solid color-mix(in srgb, var(--category-accent, #7dd3fc) 30%, rgba(148, 197, 255, 0.14)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .app-user-workspace .skill-tile-name {
+    color: #f1f6ff !important;
+    font-size: 14.5px !important;
+    letter-spacing: -0.01em;
+}
+
+.dark .app-user-workspace .skill-tile-author {
+    color: rgba(148, 184, 218, 0.72) !important;
 }
 
 .dark .app-user-workspace .skill-tile-chip {
     background: rgba(148, 197, 255, 0.08) !important;
-    border: 1px solid rgba(148, 197, 255, 0.12) !important;
-    color: rgba(203, 222, 244, 0.80) !important;
+    border: 1px solid rgba(148, 197, 255, 0.13) !important;
+    border-radius: 999px !important;
+    color: rgba(203, 222, 244, 0.84) !important;
+    padding: 0 8px !important;
 }
 
-.dark .app-user-workspace .skill-tile-glyph {
+.dark .app-user-workspace .skill-tile-description {
+    color: rgba(203, 222, 244, 0.72) !important;
+    line-height: 1.6 !important;
+    min-height: 40px !important;
+}
+
+.dark .app-user-workspace .skill-tile-footer {
+    height: auto !important;
+    margin-top: auto !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(148, 197, 255, 0.09) !important;
+    color: rgba(148, 184, 218, 0.72) !important;
+}
+
+.dark .app-user-workspace .skill-tile-corner button,
+.dark .app-user-workspace .skill-tile-corner .ant-btn {
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    height: 26px !important;
+    padding: 0 10px !important;
+    background: rgba(14, 116, 178, 0.20) !important;
+    border: 1px solid rgba(56, 189, 248, 0.34) !important;
+    color: #bae6fd !important;
+}
+
+.dark .app-user-workspace .skill-tile-corner button[aria-pressed="true"],
+.dark .app-user-workspace .skill-tile-corner .is-installed,
+.dark .app-user-workspace .skill-tile-corner .is-joined {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(52, 211, 153, 0.28) !important;
+    color: #6ee7b7 !important;
+}
+
+/* 技能库独立内容滚动区 + 底部居中分页（避开右下角 Live2D 角色） */
+.skills-library-page {
+    display: flex !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.skills-library-page > div {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.skills-library-page .skills-browser {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+.skills-library-page .skills-rail {
+    position: static;
+    max-height: 100%;
+    overflow-y: auto;
+    padding-bottom: 16px;
+}
+
+.skills-library-page .skills-results {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.skills-results-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    padding-bottom: 12px;
+}
+
+.skills-results-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.skills-results-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.skills-results-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(148, 197, 255, 0.18);
+}
+
+.skills-results-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(125, 211, 252, 0.42);
+}
+
+.skills-pagination-centered {
+    flex-shrink: 0;
+    justify-content: center !important;
+    margin-top: 8px !important;
+    padding-top: 10px !important;
+    padding-bottom: 4px !important;
+    border-top: 1px solid rgba(148, 197, 255, 0.08);
+}
+
+.skills-pagination-centered .app-pagination-controls {
+    margin-left: 0 !important;
+    margin-inline: auto !important;
+    justify-content: center !important;
+}
+
+.dark .app-user-workspace .skills-pagination-centered .app-pagination-pages {
+    background: rgba(12, 22, 36, 0.62) !important;
     border: 1px solid rgba(148, 197, 255, 0.14) !important;
+}
+
+.dark .app-user-workspace .skills-pagination-centered .app-pagination-btn.is-active,
+.dark .app-user-workspace .skills-pagination-centered .app-pagination-btn[aria-current="page"] {
+    background: rgba(14, 116, 178, 0.28) !important;
+    border: 1px solid rgba(56, 189, 248, 0.48) !important;
+    color: #e0f2fe !important;
 }
 
 .dark .app-user-workspace .creation-home-heading h1 {
