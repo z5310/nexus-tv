@@ -250,7 +250,16 @@
 .app-user-workspace .creation-launchpad .creation-model-picker .canvas-model-picker-trigger-icon {
     background: transparent !important;
 }
-.dark .app-user-workspace .creation-launchpad .creation-mode-dropdown-trigger { color: #55aaff; }
+.dark .app-user-workspace .creation-launchpad .creation-mode-dropdown-trigger {
+    border: 1px solid transparent;
+    color: #55aaff;
+}
+.dark .app-user-workspace .creation-launchpad .creation-mode-dropdown-trigger:hover,
+.dark .app-user-workspace .creation-launchpad .creation-mode-dropdown-trigger[aria-expanded="true"] {
+    background: rgba(14, 116, 178, 0.22);
+    border-color: rgba(56, 189, 248, 0.34);
+    color: #7dd3fc;
+}
 .app-product-workspace .creation-home .creation-chat-composer.is-empty .creation-submit.ant-btn .creation-submit-action {
     width: 40px;
     padding: 0;

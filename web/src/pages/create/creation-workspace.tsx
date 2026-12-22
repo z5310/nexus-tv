@@ -1,3 +1,4 @@
+import { FrostedPopover } from "@/components/ui/frosted-popover";
 import { ImageSizePicker } from "@/components/image-size-picker";
 import { ImageParameterFields } from "@/components/image-parameter-fields";
 import { imageResolutionUsesQuality, imageSizePresets } from "@/lib/image-size-presets";
@@ -477,13 +478,11 @@ export function CreationModeDropdown({ mode, onModeChange, agentActive = false, 
         if (key === "agent") onAgentSelect?.();
         else onModeChange(key);
     };
-    return <Popover
+    return <FrostedPopover
         open={open}
         onOpenChange={setOpen}
-        trigger="click"
         placement="bottomLeft"
-        arrow={false}
-        classNames={{ root: "creation-control-popover creation-mode-dropdown-overlay", container: "creation-control-popover-surface", content: "creation-control-popover-content" }}
+        className="creation-control-popover creation-mode-dropdown-overlay"
         content={<div className="creation-mode-dropdown-menu" role="menu" aria-label="创作类型">
             <span className="creation-mode-dropdown-label">创作类型</span>
             {items.map((item) => <button key={item.key} type="button" role="menuitemradio" aria-checked={activeKey === item.key} onClick={() => choose(item.key)}>
@@ -494,7 +493,7 @@ export function CreationModeDropdown({ mode, onModeChange, agentActive = false, 
         <button type="button" className="creation-mode-dropdown-trigger" aria-haspopup="menu" aria-expanded={open}>
             {activeItem.icon}<span>{activeItem.label}</span><ChevronDown className={open ? "is-open" : ""} aria-hidden="true" />
         </button>
-    </Popover>;
+    </FrostedPopover>;
 }
 
 function ModePicker({ mode, onModeChange }: { mode: CreationMode; onModeChange: (mode: CreationMode) => void }) {
@@ -540,27 +539,16 @@ function GenerationSettingsMenu(props: ComposerProps) {
         </>}
     </div>;
     return (
-        <Popover
+        <FrostedPopover
             open={open}
             onOpenChange={setOpen}
-            trigger="click"
             placement="bottom"
-            arrow={false}
-            classNames={{ root: "creation-control-popover", container: "creation-control-popover-surface", content: "creation-control-popover-content" }}
-            styles={{
-                container: {
-                    background: "linear-gradient(165deg, rgba(19, 36, 56, 0.78) 0%, rgba(10, 21, 35, 0.74) 55%, rgba(7, 16, 28, 0.82) 100%)",
-                    border: "1px solid rgba(125, 211, 252, 0.28)",
-                    borderRadius: 16,
-                    backdropFilter: "blur(24px) saturate(145%)",
-                    WebkitBackdropFilter: "blur(24px) saturate(145%)",
-                    boxShadow: "0 12px 32px -12px rgba(2, 6, 14, 0.56), inset 0 1px 0 rgba(186, 230, 253, 0.22)",
-                },
-            }}
+            className="creation-control-popover"
+            contentClassName="creation-control-popover-content"
             content={panel}
         >
             <button type="button" className="creation-chat-control" aria-label={`生成设置：${summary}`}><SlidersHorizontal /><span>{summary}</span><ChevronDown className={open ? "is-open" : ""} /></button>
-        </Popover>
+        </FrostedPopover>
     );
 }
 
@@ -581,9 +569,9 @@ function DurationMenu({ profile, seconds, onChange }: { profile: VideoCapability
         <div className="flex justify-between px-0.5 text-[var(--fs-tiny)] text-[var(--creation-muted)]"><span>{min}s</span><span>{max}s</span></div>
         <label className="creation-custom-value is-duration"><span>自定义时长</span><span className="creation-duration-custom-field"><input type="number" min={min} max={max} step={step} inputMode="numeric" value={seconds} onFocus={(event) => event.currentTarget.select()} onBlur={() => onChange(String(value))} onChange={(event) => onChange(event.target.value)} aria-label="自定义视频时长，单位秒" /><em>秒</em></span></label>
     </> : <div className="creation-duration-choices">{presets.map((item) => <button key={item} type="button" className={item === value ? "is-selected" : ""} onClick={() => onChange(String(item))}>{item}s</button>)}</div>;
-    return <Popover open={open} onOpenChange={setOpen} trigger="click" placement="bottom" arrow={false} classNames={{ root: "creation-control-popover", container: "creation-control-popover-surface", content: "creation-control-popover-content" }} content={<div className="creation-duration-menu"><div className="creation-duration-heading"><span>时长</span><strong>{value} 秒</strong></div>{durationControl}</div>}>
+    return <FrostedPopover open={open} onOpenChange={setOpen} placement="bottom" className="creation-control-popover" contentClassName="creation-control-popover-content" content={<div className="creation-duration-menu"><div className="creation-duration-heading"><span>时长</span><strong>{value} 秒</strong></div>{durationControl}</div>}>
         <button type="button" className="creation-chat-control is-duration" aria-label={`视频时长：${value}秒`}><Clock3 /><span>{value}s</span><ChevronDown className={open ? "is-open" : ""} /></button>
-    </Popover>;
+    </FrostedPopover>;
 }
 
 function ratioPreviewStyle(value: string) {

@@ -59,7 +59,12 @@
     }
 
     .dark body .creation-model-picker-popover .creation-model-picker-surface.canvas-composer-popover-surface {
-        box-shadow: 0 0 0 1px var(--model-picker-edge, var(--user-border, var(--border))), 0 1px 2px rgb(0 0 0 / .4), 0 18px 44px rgb(0 0 0 / .44) !important;
+        border: 1px solid rgba(148, 197, 255, 0.16) !important;
+        border-radius: 18px !important;
+        background: linear-gradient(180deg, rgba(12, 22, 36, 0.86) 0%, rgba(8, 15, 26, 0.82) 100%) !important;
+        backdrop-filter: blur(22px) saturate(135%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+        box-shadow: 0 24px 64px -20px rgba(2, 6, 14, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
     }
 
     .creation-model-picker-surface .ant-popover-inner-content {

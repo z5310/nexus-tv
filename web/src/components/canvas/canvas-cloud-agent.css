@@ -780,12 +780,16 @@
 
 .agent-composer-surface {
     padding: var(--space-3) var(--space-3) var(--space-2);
+    border: 1px solid rgba(148, 197, 255, 0.14);
     border-radius: var(--agent-radius-surface, var(--radius-xl));
-    background: var(--agent-surface-raised, var(--background));
+    background: rgba(6, 14, 26, 0.56);
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .agent-composer-surface:focus-within {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--agent-accent, var(--foreground)) 35%, transparent);
+    border-color: rgba(56, 189, 248, 0.48);
+    background: rgba(9, 19, 34, 0.68);
+    box-shadow: 0 0 18px -8px rgba(56, 189, 248, 0.28);
 }
 
 /* 底部托盘：外壳与输入卡片同为一张卡，输入卡片嵌在上方，底部条直接落在托盘里；无分隔线、无间距。 */
