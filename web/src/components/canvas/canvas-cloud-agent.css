@@ -1076,56 +1076,37 @@
 .agent-scene-capsules-heading svg {
     width: var(--space-4);
     height: var(--space-4);
-    color: var(--palette-node-skill);
+    color: rgba(148, 197, 255, 0.72);
 }
 
 .agent-scene-capsule {
-    --scene-color: var(--palette-node-config);
     display: inline-flex;
-    min-height: 36px;
+    min-height: 32px;
     max-width: 100%;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid color-mix(in srgb, var(--scene-color) 58%, var(--agent-ink));
+    gap: 6px;
+    padding: 0 12px;
+    border: 1px solid rgba(148, 197, 255, 0.14);
     border-radius: var(--r-full);
-    background: transparent;
-    color: color-mix(in srgb, var(--scene-color) 45%, var(--agent-ink));
+    background: rgba(148, 197, 255, 0.05);
+    color: rgba(214, 230, 246, 0.84);
     font-size: var(--fs-caption);
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     transition:
         border-color 160ms ease,
+        background-color 160ms ease,
         color 160ms ease,
         opacity 160ms ease;
 }
 
-.agent-scene-capsule[data-scene="frequent"] {
-    --scene-color: var(--palette-node-skill);
-}
-.agent-scene-capsule[data-scene="drama"] {
-    --scene-color: var(--palette-node-script);
-}
-.agent-scene-capsule[data-scene="ecommerce"] {
-    --scene-color: var(--palette-node-image);
-}
-.agent-scene-capsule[data-scene="creative"] {
-    --scene-color: var(--palette-node-frame);
-}
-.agent-scene-capsule[data-scene="social"] {
-    --scene-color: var(--palette-node-audio);
-}
-.agent-scene-capsule[data-scene="back"] {
-    --scene-color: var(--agent-ink);
-}
-
 .agent-scene-capsule svg {
-    width: var(--space-4);
-    height: var(--space-4);
+    width: 14px;
+    height: 14px;
     flex: 0 0 auto;
-    stroke-width: 1.8;
-    color: color-mix(in srgb, var(--scene-color) 75%, var(--agent-ink));
+    stroke-width: 1.75;
+    color: rgba(148, 197, 255, 0.68);
 }
 
 .agent-scene-capsule-label {
@@ -1133,19 +1114,24 @@
     max-width: 10rem;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .agent-scene-capsule-meta {
     flex: 0 0 auto;
-    color: var(--agent-caption);
+    color: rgba(148, 184, 218, 0.62);
     font-size: var(--fs-label);
     font-variant-numeric: tabular-nums;
 }
 
 .agent-scene-capsule:hover:not(:disabled) {
-    border-color: color-mix(in srgb, var(--scene-color) 82%, var(--agent-ink));
-    color: color-mix(in srgb, var(--scene-color) 70%, var(--agent-ink));
+    border-color: rgba(125, 211, 252, 0.36);
+    background: rgba(14, 116, 178, 0.18);
+    color: #f0f7ff;
+}
+
+.agent-scene-capsule:hover:not(:disabled) svg {
+    color: #7dd3fc;
 }
 
 .agent-scene-capsule:focus-visible {

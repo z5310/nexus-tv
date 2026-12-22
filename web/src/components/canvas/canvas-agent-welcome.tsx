@@ -1,4 +1,5 @@
 import { ArrowUpRight, Clapperboard, Layers3, Orbit, Sparkles } from "lucide-react";
+import Orb from "@/components/ui/orb";
 import { agentCopy, type CanvasAppearance } from "@/lib/canvas/agent-appearance";
 
 /** 已安装技能少于这个数时，欢迎页主动提示按行业安装推荐技能。 */
@@ -20,7 +21,15 @@ export function AgentWelcome({ appearance, nodeCount, installedSkillCount = null
     return (
         <section className="agent-welcome" aria-label="开始 Agent 创作">
             <div className="agent-welcome-intro">
-                <span className="agent-welcome-orb" aria-hidden="true" />
+                <span className="agent-welcome-orb" aria-hidden="true" style={{ background: "transparent", boxShadow: "none", width: 88, height: 88, position: "relative" }}>
+                    <Orb
+                        colors={["#9c43fe", "#4cc2e9", "#101499"]}
+                        hoverIntensity={1}
+                        trail={1}
+                        rotateOnHover
+                        followCursor
+                    />
+                </span>
                 <h2>{agentCopy(appearance.welcomeTitle, appearance.agentName)}</h2>
                 <p>{agentCopy(appearance.welcomeDescription, appearance.agentName)}</p>
             </div>

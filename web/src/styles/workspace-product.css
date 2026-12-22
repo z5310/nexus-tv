@@ -1559,6 +1559,213 @@
 
 .dark .app-user-workspace .plugins-page .plugin-card-actions {
     border-top-color: rgba(148, 197, 255, 0.10) !important;
+    padding-top: 10px !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-meta {
+    display: none !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-labels {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-labels > * {
+    flex: 0 0 auto !important;
+    padding: 1px 6px !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-main {
+    gap: 10px !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-description {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    min-height: 36px !important;
+    line-height: 1.55 !important;
+    color: rgba(203, 222, 244, 0.72) !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-tags {
+    gap: 5px !important;
+}
+
+.dark .app-user-workspace .plugins-page .plugin-card-tags > span {
+    padding: 1px 7px !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+}
+
+/* ==========================================================================
+   素材库（/assets）统一深海蓝磨砂玻璃与天蓝高亮选中态
+   ========================================================================== */
+.dark .app-user-workspace :is(.assets-library-page, .assets-page) .collection-header :is(.collection-count, .ant-tag, span[class*="badge"]) {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(214, 230, 246, 0.84) !important;
+}
+
+.dark .app-user-workspace .assets-filter-item {
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    color: rgba(203, 222, 244, 0.68) !important;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dark .app-user-workspace .assets-filter-item:hover {
+    background: rgba(148, 197, 255, 0.08) !important;
+    color: #f0f7ff !important;
+}
+
+.dark .app-user-workspace .assets-filter-item.is-active {
+    background: rgba(14, 116, 178, 0.24) !important;
+    border: 1px solid rgba(56, 189, 248, 0.44) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace .assets-filter-item.is-active .assets-filter-count {
+    background: rgba(56, 189, 248, 0.18) !important;
+    color: #e0f2fe !important;
+}
+
+.dark .app-user-workspace .assets-filter-count {
+    background: rgba(148, 197, 255, 0.08) !important;
+    color: rgba(203, 222, 244, 0.72) !important;
+}
+
+.dark .app-user-workspace :is(.assets-library-page, .assets-page) .collection-toolbar :where(.ant-input-affix-wrapper, .ant-select-selector, .ant-btn:not(.ant-btn-primary)) {
+    background: rgba(12, 20, 32, 0.56) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(226, 238, 255, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .app-user-workspace :is(.assets-library-page, .assets-page) .collection-toolbar .ant-input-affix-wrapper > .ant-input {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.dark .app-user-workspace .asset-library-card {
+    background: linear-gradient(180deg, rgba(14, 25, 40, 0.62) 0%, rgba(9, 17, 28, 0.56) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(16px) saturate(125%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    box-shadow:
+        0 6px 18px -12px rgba(2, 6, 14, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+.dark .app-user-workspace .asset-library-card:hover {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+    background: linear-gradient(180deg, rgba(18, 33, 52, 0.72) 0%, rgba(11, 21, 35, 0.64) 100%) !important;
+    box-shadow:
+        0 8px 22px -12px rgba(2, 6, 14, 0.48),
+        inset 0 1px 0 rgba(186, 230, 253, 0.09) !important;
+}
+
+.dark .app-user-workspace .asset-library-card.is-selected {
+    border-color: rgba(56, 189, 248, 0.58) !important;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24), 0 8px 24px -12px rgba(2, 6, 14, 0.52) !important;
+}
+
+/* ==========================================================================
+   技能库（/skills）统一深海蓝磨砂玻璃与天蓝高亮选中态
+   ========================================================================== */
+.dark .app-user-workspace .skills-rail-item {
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    color: rgba(203, 222, 244, 0.68) !important;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dark .app-user-workspace .skills-rail-item:hover {
+    background: rgba(148, 197, 255, 0.08) !important;
+    color: #f0f7ff !important;
+}
+
+.dark .app-user-workspace .skills-rail-item[aria-pressed="true"] {
+    background: rgba(14, 116, 178, 0.24) !important;
+    border: 1px solid rgba(56, 189, 248, 0.44) !important;
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace .skills-rail-item[aria-pressed="true"] svg,
+.dark .app-user-workspace .skills-rail-item[aria-pressed="true"] .skills-rail-count {
+    color: #7dd3fc !important;
+}
+
+.dark .app-user-workspace .skills-results-title > span,
+.dark .app-user-workspace .skills-results-title .collection-count {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(214, 230, 246, 0.84) !important;
+}
+
+.dark .app-user-workspace .skills-results-header :where(.ant-input-affix-wrapper, .ant-select-selector, .ant-btn:not(.ant-btn-primary)) {
+    background: rgba(12, 20, 32, 0.56) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    color: rgba(226, 238, 255, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .app-user-workspace .skills-results-header .ant-input-affix-wrapper > .ant-input {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.dark .app-user-workspace .skills-results-header .ant-btn-primary {
+    background: #ffffff !important;
+    border: 0 !important;
+    color: #0b1220 !important;
+    font-weight: 600 !important;
+}
+
+.dark .app-user-workspace .skills-results-header .ant-btn-primary:not(:disabled):hover {
+    background: #e2efff !important;
+    color: #0b1220 !important;
+}
+
+.dark .app-user-workspace .skill-tile {
+    background: linear-gradient(180deg, rgba(14, 25, 40, 0.62) 0%, rgba(9, 17, 28, 0.56) 100%) !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(16px) saturate(125%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    box-shadow:
+        0 6px 18px -12px rgba(2, 6, 14, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+.dark .app-user-workspace .skill-tile:hover {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+    background: linear-gradient(180deg, rgba(18, 33, 52, 0.72) 0%, rgba(11, 21, 35, 0.64) 100%) !important;
+    box-shadow:
+        0 8px 22px -12px rgba(2, 6, 14, 0.48),
+        inset 0 1px 0 rgba(186, 230, 253, 0.09) !important;
+}
+
+.dark .app-user-workspace .skill-tile-chip {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    color: rgba(203, 222, 244, 0.80) !important;
+}
+
+.dark .app-user-workspace .skill-tile-glyph {
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
 }
 
 .dark .app-user-workspace .creation-home-heading h1 {

@@ -11,8 +11,9 @@ export function installLive2DLoader(loader: typeof Loader) {
     loader.middlewares.unshift(async (context) => {
         const base = new URL(`${apiBaseURL.replace(/\/$/, "")}/`, window.location.href);
         const url = new URL(context.settings ? context.settings.resolveURL(context.url) : context.url, window.location.href);
-        const allowed = ["public", "admin/settings"].some((prefix) => url.pathname.startsWith(`${base.pathname}${prefix}/appearance/live2d/`));
-        if (url.origin !== base.origin || !allowed) throw new Error("Live2D 资源必须来自本站模型接口");
+        const apiAllowed = ["public", "admin/settings"].some((prefix) => url.pathname.startsWith(`${base.pathname}${prefix}/appearance/live2d/`));
+        const builtinAllowed = url.pathname.startsWith(`${import.meta.env.BASE_URL}live2d/`);
+        if (url.origin !== base.origin || (!apiAllowed && !builtinAllowed)) throw new Error("Live2D 资源必须来自本站模型接口");
         const controller = new AbortController();
         const abort = () => controller.abort();
         const deadline = setTimeout(abort, 20000);

@@ -208,6 +208,18 @@ export const CanvasCloudAgentPanel = memo(function CanvasCloudAgentPanel() {
     // 连接器条默认收起，保持输入框底部清爽。
     const [connectorsVisible, setConnectorsVisible] = useState(false);
     const panelLayout = useAgentPanelLayout(dock);
+    useEffect(() => {
+        if (!open || dock.active) return;
+        const onPointerDown = (event: PointerEvent) => {
+            const target = event.target as Element | null;
+            if (!target) return;
+            // 点击面板自身、启动器或由面板打开的浮层/弹窗时不收起
+            if (target.closest(".canvas-agent-panel, .canvas-agent-launcher, .ant-modal-root, .ant-popover, .ant-dropdown, .ant-select-dropdown, .ant-drawer, .agent-context-popover, .creation-control-popover")) return;
+            onCollapse();
+        };
+        document.addEventListener("pointerdown", onPointerDown, true);
+        return () => document.removeEventListener("pointerdown", onPointerDown, true);
+    }, [open, dock.active, onCollapse]);
     const lastSeqRef = useRef(0);
     const replayCursorRef = useRef({ runId: "", seq: 0 });
     const canvasSyncRef = useRef<ReturnType<typeof createAgentCanvasSync> | null>(null);

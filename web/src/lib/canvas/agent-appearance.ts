@@ -88,9 +88,9 @@ export const DEFAULT_CANVAS_APPEARANCE: CanvasAppearance = {
     welcomeTitle: "在这里，和{agentName}让灵感，慢慢成形",
     welcomeDescription: "从一个想法开始，和{agentName}一起创作。",
     inputPlaceholder: "输入指令，@ 引用节点，/ 调用技能",
-    avatarType: "bundle",
+    avatarType: "live2d",
     live2dResourceId: "",
-    live2dEntry: "",
+    live2dEntry: "/live2d/whale-girl/c_0120.model3.json",
     avatarBundleResourceId: "",
     avatarClipStates: {
         idle: "idle",

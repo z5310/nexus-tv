@@ -61,7 +61,16 @@ export const AgentLauncher = memo(function AgentLauncher({
     const appearance = useAppearanceStore((state) => state.appearance.canvas) || DEFAULT_CANVAS_APPEARANCE;
     const appearanceResolved = useAppearanceStore((state) => state.resolved);
     const appearanceRevision = useAppearanceStore((state) => state.appearance.revision);
-    const live = appearance.avatarType === "live2d" && Boolean(appearance.live2dResourceId && appearance.live2dEntry);
+    const useBuiltinLive2D = !appearance.live2dResourceId && !appearance.avatarBundleResourceId;
+    const builtinLive2DURL = "/live2d/whale-girl/c_0120.model3.json";
+    const resolvedLive2DURL = appearance.live2dResourceId && appearance.live2dEntry
+        ? live2DModelURL(appearance.live2dResourceId, appearance.live2dEntry)
+        : appearance.live2dEntry.startsWith("/live2d/")
+            ? appearance.live2dEntry
+            : useBuiltinLive2D
+                ? builtinLive2DURL
+                : "";
+    const live = Boolean(resolvedLive2DURL && (appearance.avatarType === "live2d" || (appearance.avatarType === "bundle" && useBuiltinLive2D)));
     const avatarState = agentAvatarStateForRunStatus(status);
     const bundleManifestURL = appearance.avatarBundleResourceId ? agentAvatarBundleFileURL(appearance.avatarBundleResourceId, "avatar.json", false, appearanceRevision) : "/doll/avatar.json";
     const [bundleManifestState, setBundleManifestState] = useState<{ url: string; manifest: AgentAvatarBundleManifest | null } | null>(null);
@@ -146,7 +155,7 @@ export const AgentLauncher = memo(function AgentLauncher({
                     <FluidOrb size={30} color="#7164f6" />
                 ) : live ? (
                     <Live2DAvatar
-                        url={live2DModelURL(appearance.live2dResourceId, appearance.live2dEntry)}
+                        url={resolvedLive2DURL}
                         width={width}
                         height={height}
                         reducedMotion={reducedMotion}
