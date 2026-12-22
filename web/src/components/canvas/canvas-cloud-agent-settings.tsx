@@ -83,10 +83,10 @@ export function CanvasCloudAgentSettings(props: AgentSettingsProps) {
     const goHome = () => setSection("home");
 
     return (
-        <div className="canvas-agent-settings flex min-h-0 min-w-0 flex-1 flex-col" style={{ background: theme.node.panel }}>
+        <div className="canvas-agent-settings flex min-h-0 min-w-0 flex-1 flex-col bg-transparent">
             <header data-agent-drag-handle className="agent-panel-header flex shrink-0 items-center gap-2">
                 <Button type="text" shape="circle" icon={<ArrowLeft className="size-4" />} onClick={section === "home" ? props.onBack : goHome} aria-label={section === "home" ? "返回对话" : "返回设置"} />
-                <div className="min-w-0 flex-1"><div className="text-sm font-semibold">{title}</div><div className="mt-0.5 text-[var(--fs-label)] opacity-40">{section === "home" ? "只影响下一次新运行" : sectionSubtitle(section)}</div></div>
+                <div className="min-w-0 flex-1"><div className="text-sm font-semibold">{title}</div>{section !== "home" ? <div className="mt-0.5 text-[var(--fs-label)]" style={{ color: "rgba(203, 222, 244, 0.68)" }}>{sectionSubtitle(section)}</div> : null}</div>
                 {section !== "home" ? <span className="rounded-full px-2 py-1 text-[var(--fs-label)] opacity-50" style={{ background: theme.node.fill }}>{section === "skills" ? `${props.selectedSkillIds.length} 已固定` : "当前 Agent"}</span> : null}
             </header>
 
@@ -106,12 +106,15 @@ function SettingsHome({ props, theme, onOpen }: { props: AgentSettingsProps; the
         <div className="canvas-agent-settings-scroll thin-scrollbar min-h-0 flex-1 space-y-6 overflow-y-auto p-4">
             <section>
                 <SettingLabel label="推理模式" hint="新运行生效" />
-                <div className="grid grid-cols-3 gap-2">{reasoningOptions.map((option) => <button key={option.value} type="button" aria-pressed={props.reasoningMode === option.value} onClick={() => props.onReasoningModeChange(option.value)} className="rounded-xl p-3 text-left" style={{ background: props.reasoningMode === option.value ? theme.toolbar.itemHover : theme.node.fill, border: `1px solid ${props.reasoningMode === option.value ? theme.accent.primary : 'transparent'}` }}><div className="text-xs font-semibold">{option.label}</div><div className="mt-1 text-[var(--fs-label)] opacity-50">{option.description}</div></button>)}</div>
-                <p className="mt-2 text-xs leading-5" style={{ color: theme.node.muted }}>推理只用于目标拆解、缺口判断和下一步工具选择，不会把内部思考过程展示给用户。</p>
+                <div className="grid grid-cols-3 gap-2">{reasoningOptions.map((option) => {
+                    const active = props.reasoningMode === option.value;
+                    return <button key={option.value} type="button" aria-pressed={active} onClick={() => props.onReasoningModeChange(option.value)} className="rounded-xl p-3 text-left transition-colors" style={{ background: active ? "rgba(14, 116, 178, 0.24)" : "rgba(148, 197, 255, 0.05)", border: `1px solid ${active ? "rgba(56, 189, 248, 0.48)" : "rgba(148, 197, 255, 0.12)"}`, color: active ? "#e0f2fe" : "#eef5ff" }}><div className="text-xs font-semibold">{option.label}</div><div className="mt-1 text-[var(--fs-label)]" style={{ color: "rgba(203, 222, 244, 0.72)" }}>{option.description}</div></button>;
+                })}</div>
+                <p className="mt-2 text-xs leading-5" style={{ color: "rgba(203, 222, 244, 0.72)" }}>推理只用于目标拆解、缺口判断和下一步工具选择，不会把内部思考过程展示给用户。</p>
             </section>
             <section>
                 <SettingLabel label="对话模型" hint="新运行生效" />
-                <div className="min-w-0 rounded-xl px-2 py-2" style={{ background: theme.node.fill }}>
+                <div className="min-w-0 rounded-xl px-2 py-2" style={{ background: "rgba(6, 14, 26, 0.56)", border: "1px solid rgba(148, 197, 255, 0.14)" }}>
                     <ModelPicker config={props.config} value={props.selectedModel} capability="text" onChange={props.onModelChange} variant="creation" fullWidth showSelectedPrice showOptionPrices placeholder="选择文本模型" className="!border-0 !bg-transparent !shadow-none" popoverClassName="agent-model-picker-popover" />
                 </div>
             </section>
@@ -122,14 +125,14 @@ function SettingsHome({ props, theme, onOpen }: { props: AgentSettingsProps; the
                         const Icon = option.icon;
                         const active = option.value === props.permissionMode;
                         return (
-                            <button key={option.value} type="button" className="flex min-w-0 flex-col gap-2 rounded-xl p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/30" style={{ background: theme.node.fill, color: theme.node.text, boxShadow: active ? `inset 0 0 0 1px ${theme.node.muted}` : "none" }} onClick={() => props.onPermissionChange(option.value)} aria-pressed={active}>
-                                <span className="flex w-full items-center gap-2 text-xs font-medium"><Icon className="size-3.5 shrink-0" style={{ color: option.color }} /><span>{option.label}</span>{active ? <Check className="ml-auto size-3 shrink-0" /> : null}</span>
-                                <span className="text-[var(--fs-label)] leading-4" style={{ color: theme.node.muted }}>{option.description}</span>
+                            <button key={option.value} type="button" className="flex min-w-0 flex-col gap-2 rounded-xl p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/30" style={{ background: active ? "rgba(14, 116, 178, 0.24)" : "rgba(148, 197, 255, 0.05)", border: `1px solid ${active ? "rgba(56, 189, 248, 0.48)" : "rgba(148, 197, 255, 0.12)"}`, color: active ? "#e0f2fe" : "#eef5ff" }} onClick={() => props.onPermissionChange(option.value)} aria-pressed={active}>
+                                <span className="flex w-full items-center gap-1.5 whitespace-nowrap text-xs font-medium"><Icon className="size-3.5 shrink-0" style={{ color: option.color }} /><span>{option.label}</span></span>
+                                <span className="text-[var(--fs-label)] leading-4" style={{ color: "rgba(203, 222, 244, 0.72)" }}>{option.description}</span>
                             </button>
                         );
                     })}
                 </div>
-                <p className="mt-2 text-xs leading-5" style={{ color: theme.node.muted }}>默认逐项审批。自动模式可修改已授权的画布内容；图片、视频始终先创建草稿，再经独立审批才提交生成任务。</p>
+                <p className="mt-2 text-xs leading-5" style={{ color: "rgba(203, 222, 244, 0.72)" }}>默认逐项审批。自动模式可修改已授权的画布内容；图片、视频始终先创建草稿，再经独立审批才提交生成任务。</p>
             </section>
             <section>
                 <SettingLabel label="能力与范围" />
@@ -388,7 +391,7 @@ function BudgetWorkspace({ props, theme }: { props: AgentSettingsProps; theme: C
     return <div className="thin-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5"><div className="rounded-xl p-4" style={{ background: theme.node.fill }}><div className="text-sm font-semibold">本轮累计预算</div><p className="mt-2 text-xs opacity-60">积分预算用于费用保护；生成任务和视频秒数填 0 表示不设该项上限。模型循环由预算和运行状态控制，不再用固定次数截断。</p></div><BudgetInput label="积分上限" hint="必填且大于 0；所有步骤累计" value={props.maxCredits} onChange={props.onMaxCreditsChange} theme={theme} /><BudgetInput label="生成任务上限" hint="0 表示不限；只读模式不执行生成" value={props.maxGenerationTasks} onChange={props.onMaxGenerationTasksChange} theme={theme} /><BudgetInput label="视频秒数上限" hint="0 表示不限；按请求时长累计" value={props.maxVideoSeconds} onChange={props.onMaxVideoSecondsChange} theme={theme} /></div>;
 }
 
-function SettingRow({ theme, icon, title, summary, onClick }: { theme: CanvasTheme; icon: ReactNode; title: string; summary: string; onClick: () => void }) { return <button type="button" className="canvas-agent-setting-row flex w-full min-w-0 items-center gap-3 rounded-xl p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2" onClick={onClick}><span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: theme.node.fill, color: theme.node.muted }}>{icon}</span><span className="min-w-0 flex-1"><span className="block text-[var(--fs-ui)] font-medium">{title}</span><span className="mt-1 block text-xs leading-5" style={{ color: theme.node.muted }}>{summary}</span></span><ChevronRight className="size-4 shrink-0" style={{ color: theme.node.muted }} /></button>; }
+function SettingRow({ theme: _theme, icon, title, summary, onClick }: { theme: CanvasTheme; icon: ReactNode; title: string; summary: string; onClick: () => void }) { return <button type="button" className="canvas-agent-setting-row flex w-full min-w-0 items-center gap-3 rounded-xl border border-transparent p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2" onClick={onClick}><span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: "rgba(148, 197, 255, 0.08)", border: "1px solid rgba(148, 197, 255, 0.14)", color: "#7dd3fc" }}>{icon}</span><span className="min-w-0 flex-1"><span className="block text-[var(--fs-ui)] font-medium text-[#eef5ff]">{title}</span><span className="mt-1 block text-xs leading-5" style={{ color: "rgba(203, 222, 244, 0.72)" }}>{summary}</span></span><ChevronRight className="size-4 shrink-0" style={{ color: "rgba(148, 197, 255, 0.56)" }} /></button>; }
 function TabButton({ active, label, onClick, theme }: { active: boolean; label: string; onClick: () => void; theme: CanvasTheme }) { return <button type="button" aria-pressed={active} className="min-w-0 flex-1 rounded-lg px-2 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2" style={{ background: active ? theme.toolbar.itemHover : "transparent", color: active ? theme.node.text : theme.node.muted }} onClick={onClick}>{label}</button>; }
 function SettingLabel({ label, hint }: { label: string; hint?: string }) { return <div className="mb-2 flex items-center justify-between text-xs font-semibold"><span>{label}</span>{hint ? <span className="text-[var(--fs-label)] font-normal opacity-40">{hint}</span> : null}</div>; }
 function BudgetInput({ label, hint, value, onChange, theme }: { label: string; hint: string; value: string; onChange: (value: string) => void; theme: CanvasTheme }) { return <label className="block"><span className="flex items-center justify-between text-xs font-medium"><span>{label}</span><span className="text-[var(--fs-label)] opacity-40">{hint}</span></span><Input size="large" value={value} onChange={(event) => onChange(event.target.value.replace(/[^0-9]/g, ""))} inputMode="numeric" className="mt-2 !rounded-lg" style={{ background: theme.node.fill }} /></label>; }

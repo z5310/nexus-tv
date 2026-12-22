@@ -1275,7 +1275,8 @@
 
 .canvas-agent-setting-row:hover,
 .canvas-agent-skill-row:hover {
-    background: var(--library-surface-hover);
+    background: rgba(148, 197, 255, 0.08);
+    border-color: rgba(148, 197, 255, 0.14);
 }
 
 .canvas-agent-panel [data-agent-drag-handle] {
