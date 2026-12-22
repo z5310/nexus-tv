@@ -1060,6 +1060,8 @@
    ========================================================================== */
 .dark .app-user-workspace .app-workspace-shell,
 .dark .app-user-workspace .app-workspace-shell.is-creation-workspace {
+    --user-surface-muted: rgba(148, 197, 255, 0.06);
+    --user-surface-hover: rgba(148, 197, 255, 0.10);
     background:
         radial-gradient(ellipse 68% 58% at 82% 88%, rgba(16, 78, 128, 0.34), transparent 68%),
         radial-gradient(ellipse 52% 44% at 18% 12%, rgba(28, 52, 98, 0.30), transparent 70%),
