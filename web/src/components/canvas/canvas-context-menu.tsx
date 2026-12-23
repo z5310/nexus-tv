@@ -1,6 +1,8 @@
 import { AnimatePresence } from "motion/react";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeft, AtSign, Check, ChevronRight, CircleCheckBig, Clapperboard, Clipboard, CloudUpload, Copy, Download, FolderOpen, FolderPlus, Group, History, Image as ImageIcon, Layers3, LayoutTemplate, Link2, Maximize2, PanelTop, Pencil, Plus, Redo2, Tags, Trash2, Undo2, Upload, UserRound } from "lucide-react";
+import { ArrowLeft, AtSign, Check, ChevronRight, CircleCheckBig, Clapperboard, Clipboard, CloudUpload, Copy, Download, FolderOpen, FolderPlus, Group, History, Image as ImageIcon, Layers3, LayoutTemplate, Link2, Maximize2, PanelTop, Pencil, Pipette, Plus, Redo2, Shuffle, Tags, Trash2, Undo2, Ungroup, Upload, UserRound } from "lucide-react";
+
+const GROUP_COLOR_SWATCHES = ["#f43f5e", "#22c55e", "#38bdf8", "#8b5cf6", "#f59e0b", "#06b6d4", "#6366f1", "#f97316"];
 
 import { CanvasCreateMenu, type CanvasCreateCommand } from "@/components/canvas/canvas-create-menu";
 import { ASSET_CATEGORY_OPTIONS } from "@/lib/asset-category";
@@ -55,6 +57,8 @@ type CanvasNodeContextMenuProps = {
     onUploadToArkPrivateAsset: () => void;
     onSetAssetCategory: (category: CanvasAssetCategory) => void;
     onToggleFrame: () => void;
+    onUngroup?: () => void;
+    onSetGroupColor?: (color: string) => void;
     onGroupSelection?: () => void;
     onSpreadSelection?: () => void;
     onCopySelection?: () => void;
@@ -104,6 +108,8 @@ export function CanvasNodeContextMenu({
     onUploadToArkPrivateAsset,
     onSetAssetCategory,
     onToggleFrame,
+    onUngroup,
+    onSetGroupColor,
     onGroupSelection,
     onSpreadSelection,
     onCopySelection,
@@ -280,6 +286,57 @@ export function CanvasNodeContextMenu({
                                     <MenuHeader title={node?.title || nodeTypeLabel(node)} />
                                     <MenuSection label="节点操作" />
                                     {isFrame ? <MenuButton icon={isFolder ? <FolderOpen /> : <PanelTop />} label={node?.metadata?.frame?.collapsed ? `展开${isFolder ? "文件夹" : "背板"}` : `折叠${isFolder ? "文件夹" : "背板"}`} onClick={() => runAction(onToggleFrame)} /> : <MenuButton icon={<FolderPlus />} label="保存到我的素材" disabled={!canSaveAsset} onClick={() => runAction(onSaveAsset)} />}
+                                    {isFrame && !isFolder && onUngroup ? <MenuButton icon={<Ungroup />} label="解散分组" onClick={() => runAction(onUngroup)} /> : null}
+                                    {isFrame && !isFolder && onSetGroupColor ? (
+                                        <div className="my-1 rounded-lg bg-white/[0.04] px-2 py-2">
+                                            <div className="mb-1.5 flex items-center justify-between text-[11px] opacity-60">
+                                                <span>分组颜色</span>
+                                                <button
+                                                    type="button"
+                                                    className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-[10px] text-sky-400 transition-colors hover:bg-white/10"
+                                                    onClick={() => {
+                                                        const current = node?.metadata?.frame?.groupColor;
+                                                        const pool = GROUP_COLOR_SWATCHES.filter((color) => color !== current);
+                                                        const next = pool[Math.floor(Math.random() * pool.length)] || GROUP_COLOR_SWATCHES[0]!;
+                                                        onSetGroupColor(next);
+                                                    }}
+                                                >
+                                                    <Shuffle className="size-2.5" />
+                                                    随机
+                                                </button>
+                                            </div>
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                {GROUP_COLOR_SWATCHES.map((swatch) => {
+                                                    const activeSwatch = node?.metadata?.frame?.groupColor?.toLowerCase() === swatch.toLowerCase();
+                                                    return (
+                                                        <button
+                                                            key={swatch}
+                                                            type="button"
+                                                            aria-label={`设为 ${swatch}`}
+                                                            className="size-4 rounded-full transition-transform hover:scale-110"
+                                                            style={{
+                                                                background: swatch,
+                                                                boxShadow: activeSwatch ? "0 0 0 2px #17191d, 0 0 0 3.5px #ffffff" : undefined,
+                                                            }}
+                                                            onClick={() => onSetGroupColor(swatch)}
+                                                        />
+                                                    );
+                                                })}
+                                                <label
+                                                    title="自定义颜色"
+                                                    className="grid size-4 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/10 text-white/80 transition-colors hover:bg-white/20"
+                                                >
+                                                    <Pipette className="size-2.5" />
+                                                    <input
+                                                        type="color"
+                                                        className="sr-only"
+                                                        value={node?.metadata?.frame?.groupColor || "#38bdf8"}
+                                                        onChange={(event) => onSetGroupColor(event.target.value)}
+                                                    />
+                                                </label>
+                                            </div>
+                                        </div>
+                                    ) : null}
                                     {isText ? <MenuButton icon={<Maximize2 />} label="放大编辑" onClick={() => runAction(onEditText)} /> : null}
                                     {isDrawing ? <MenuButton icon={<Pencil />} label="打开绘图" onClick={() => runAction(onOpenDrawing)} /> : null}
                                     {isAudio ? versionMenuButton : null}

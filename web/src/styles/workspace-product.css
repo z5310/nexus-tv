@@ -2320,3 +2320,8 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
         0 12px 32px -12px rgba(2, 6, 14, 0.72),
         inset 0 1px 0 rgba(186, 230, 253, 0.10) !important;
 }
+
+/* 移除分组/背板对角白光斜纹，保持纯净通透的色值底色 */
+.dark .canvas-frame-shell.aceternity-comet-card::after {
+    background: none !important;
+}

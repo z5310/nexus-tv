@@ -40,6 +40,8 @@ type CanvasProjectContextMenuProps = {
     onUploadToArkPrivateAsset: (node: CanvasNodeData) => void;
     onSetAssetCategory: (nodeId: string, category: CanvasAssetCategory) => void;
     onToggleFrame: (node: CanvasNodeData) => void;
+    onUngroup?: (nodeId: string) => void;
+    onSetGroupColor?: (nodeId: string, color: string) => void;
     onGroupSelection: () => void;
     onSpreadSelection: () => void;
     onCopySelection: () => void;
@@ -124,6 +126,8 @@ export function CanvasProjectContextMenu({ menu, node, screenToCanvas, ...props 
             onToggleFrame={() => {
                 if (node?.type === CanvasNodeType.Frame) props.onToggleFrame(node);
             }}
+            onUngroup={props.onUngroup && node?.type === CanvasNodeType.Frame ? () => props.onUngroup?.(node.id) : undefined}
+            onSetGroupColor={props.onSetGroupColor && node?.type === CanvasNodeType.Frame ? (color) => props.onSetGroupColor?.(node.id, color) : undefined}
             onGroupSelection={props.onGroupSelection}
             onSpreadSelection={props.onSpreadSelection}
             onCopySelection={props.onCopySelection}

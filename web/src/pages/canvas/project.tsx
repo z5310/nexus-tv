@@ -1040,6 +1040,9 @@ function CanvasViewportPage() {
         arrangeSelectedNodes,
         spreadSelectedNodes,
         groupSelectedNodes,
+        ungroupNode,
+        setGroupColor,
+        removeNodeFromGroup,
         copyNodesToClipboard,
         copySelectedNodes,
         createFolder,
@@ -2780,6 +2783,14 @@ function CanvasViewportPage() {
                         onAssets={() => openCanvasAssetLibrary()}
                         onProjectAssets={currentProject?.projectId ? () => openProjectAssets() : undefined}
                         onCancelTask={cancelCanvasTask}
+                        onRenameNode={handleNodeTitleChange}
+                        onToggleLock={toggleNodeLocked}
+                        onToggleFrame={toggleFrameCollapsed}
+                        onSetGroupColor={setGroupColor}
+                        onUngroup={ungroupNode}
+                        onRemoveFromGroup={removeNodeFromGroup}
+                        onCopyNode={(nodeId) => copyNodesToClipboard(new Set([nodeId]))}
+                        onDeleteNode={(nodeId) => deleteNodes(new Set([nodeId]))}
                         onFocus={(nodeId) => {
                             if (canvasView === "assets") changeCanvasView("canvas");
                             const target = nodeById.get(nodeId);
@@ -3322,6 +3333,8 @@ function CanvasViewportPage() {
                                 onUploadToArkPrivateAsset={confirmUploadNodeImageToArkPrivateAsset}
                                 onSetAssetCategory={(nodeId, assetCategory) => handleConfigNodeChange(nodeId, { assetCategory })}
                                 onToggleFrame={(node) => handleFrameToggle(node.id)}
+                                onUngroup={ungroupNode}
+                                onSetGroupColor={setGroupColor}
                                 onGroupSelection={groupSelectedNodes}
                                 onSpreadSelection={spreadSelectedNodes}
                                 onCopySelection={copySelectedNodes}

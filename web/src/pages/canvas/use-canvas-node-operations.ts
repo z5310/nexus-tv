@@ -303,13 +303,16 @@ export function useCanvasNodeOperations({
         const bottom = Math.max(...targets.map((node) => node.position.y + node.height));
         const frameWidth = right - left + padding * 2;
         const frameHeight = bottom - top + padding * 2;
-        const existingGroupCount = nodesRef.current.filter((node) => node.type === CanvasNodeType.Frame && Boolean(node.metadata?.frame?.groupColor)).length;
-        const groupColor = GROUP_COLORS[Math.floor(Math.random() * GROUP_COLORS.length)]!;
+        const existingGroups = nodesRef.current.filter((node) => node.type === CanvasNodeType.Frame && Boolean(node.metadata?.frame?.groupColor));
+        const usedColors = new Set(existingGroups.map((node) => node.metadata?.frame?.groupColor));
+        const unusedColors = GROUP_COLORS.filter((color) => !usedColors.has(color));
+        const pool = unusedColors.length ? unusedColors : GROUP_COLORS;
+        const groupColor = pool[Math.floor(Math.random() * pool.length)]!;
         const frame = createCanvasNode(CanvasNodeType.Frame, { x: left - padding, y: top - padding }, {
             workflowTitle: "编组",
             frame: { collapsed: false, expandedWidth: frameWidth, expandedHeight: frameHeight, groupColor },
         });
-        frame.title = `分组 ${existingGroupCount + 1}`;
+        frame.title = `分组 ${existingGroups.length + 1}`;
         frame.position = { x: left - padding, y: top - padding };
         frame.width = frameWidth;
         frame.height = frameHeight;
@@ -322,6 +325,52 @@ export function useCanvasNodeOperations({
         selectNodes(new Set([frame.id]));
         message.success(`已创建${frame.title}`);
     }, [commitNodes, message, nodesRef, selectNodes, selectedNodeIdsRef]);
+
+    const ungroupNode = useCallback((frameId: string) => {
+        const frame = nodesRef.current.find((node) => node.id === frameId && node.type === CanvasNodeType.Frame);
+        if (!frame) return;
+        const childIds = new Set<string>();
+        const nextNodes = nodesRef.current
+            .filter((node) => node.id !== frameId)
+            .map((node) => {
+                if (node.parentId === frameId) {
+                    childIds.add(node.id);
+                    return { ...node, parentId: undefined };
+                }
+                return node;
+            });
+        commitNodes(nextNodes);
+        selectNodes(childIds);
+        message.success(`已解散${frame.title || "分组"}`);
+    }, [commitNodes, message, nodesRef, selectNodes]);
+
+    const setGroupColor = useCallback((frameId: string, groupColor: string) => {
+        const nextNodes = nodesRef.current.map((node) => {
+            if (node.id !== frameId || node.type !== CanvasNodeType.Frame) return node;
+            return {
+                ...node,
+                metadata: {
+                    ...node.metadata,
+                    frame: {
+                        collapsed: false,
+                        expandedWidth: node.width,
+                        expandedHeight: node.height,
+                        ...node.metadata?.frame,
+                        groupColor,
+                    },
+                },
+            };
+        });
+        commitNodes(nextNodes);
+    }, [commitNodes, nodesRef]);
+
+    const removeNodeFromGroup = useCallback((nodeId: string) => {
+        const target = nodesRef.current.find((node) => node.id === nodeId);
+        if (!target?.parentId) return;
+        const nextNodes = nodesRef.current.map((node) => (node.id === nodeId ? { ...node, parentId: undefined } : node));
+        commitNodes(nextNodes);
+        message.success("已移出分组");
+    }, [commitNodes, message, nodesRef]);
 
     const createReferenceGroup = useCallback(() => {
         const media = nodesRef.current
@@ -667,6 +716,9 @@ export function useCanvasNodeOperations({
         createFolder,
         createNode,
         groupSelectedNodes,
+        ungroupNode,
+        setGroupColor,
+        removeNodeFromGroup,
         createReferenceGroup,
         createStoryboardGroup,
         deleteConnection,

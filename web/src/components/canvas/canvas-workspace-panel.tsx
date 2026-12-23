@@ -27,6 +27,14 @@ export function CanvasWorkspacePanel({
     onOpen,
     onInsertAssets,
     onFocus,
+    onRenameNode,
+    onToggleLock,
+    onToggleFrame,
+    onSetGroupColor,
+    onUngroup,
+    onRemoveFromGroup,
+    onCopyNode,
+    onDeleteNode,
     onAssets,
     onProjectAssets,
     onCancelTask,
@@ -39,6 +47,14 @@ export function CanvasWorkspacePanel({
     onOpen: () => void;
     onInsertAssets: (payloads: InsertAssetPayload[]) => Promise<unknown>;
     onFocus: (id: string) => void;
+    onRenameNode?: (id: string, title: string) => void;
+    onToggleLock?: (id: string) => void;
+    onToggleFrame?: (id: string) => void;
+    onSetGroupColor?: (id: string, color: string) => void;
+    onUngroup?: (id: string) => void;
+    onRemoveFromGroup?: (id: string) => void;
+    onCopyNode?: (id: string) => void;
+    onDeleteNode?: (id: string) => void;
     onAssets: () => void;
     onProjectAssets?: () => void;
     onCancelTask: (task: GenerationTask) => void;
@@ -63,7 +79,24 @@ export function CanvasWorkspacePanel({
                 <X className="size-4" />
             </button>
             {tab === "nodes" && (
-                <CanvasWorkspaceNodeListPanel nodes={nodes} config={config} results={searchCanvasNodes(nodes, deferredQuery, nodes.length, config)} query={query} deferredQuery={deferredQuery} selectedNodeIds={selectedNodeIds} onQueryChange={setQuery} onFocus={onFocus} />
+                <CanvasWorkspaceNodeListPanel
+                    nodes={nodes}
+                    config={config}
+                    results={searchCanvasNodes(nodes, deferredQuery, nodes.length, config)}
+                    query={query}
+                    deferredQuery={deferredQuery}
+                    selectedNodeIds={selectedNodeIds}
+                    onQueryChange={setQuery}
+                    onFocus={onFocus}
+                    onRenameNode={onRenameNode}
+                    onToggleLock={onToggleLock}
+                    onToggleFrame={onToggleFrame}
+                    onSetGroupColor={onSetGroupColor}
+                    onUngroup={onUngroup}
+                    onRemoveFromGroup={onRemoveFromGroup}
+                    onCopyNode={onCopyNode}
+                    onDeleteNode={onDeleteNode}
+                />
             )}
             {tab === "assets" && <CanvasWorkspaceAssetPanel onInsert={onInsertAssets} onManage={onAssets} onProjectAssets={onProjectAssets} />}
             {(tab === "tasks" || history) && (

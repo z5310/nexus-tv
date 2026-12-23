@@ -135,6 +135,7 @@ export function applyFrameDrop(nodes: CanvasNodeData[], draggedNodeIds: Set<stri
                   metadata: {
                       ...node.metadata,
                       frame: {
+                          ...node.metadata?.frame,
                           collapsed: false,
                           expandedWidth: right - left,
                           expandedHeight: bottom - top,
@@ -164,7 +165,7 @@ function layoutCollapsedFolderChildren(nodes: CanvasNodeData[], folder: CanvasNo
                 ...node,
                 metadata: {
                     ...node.metadata,
-                    frame: { collapsed: true, expandedWidth, expandedHeight },
+                    frame: { ...node.metadata?.frame, collapsed: true, expandedWidth, expandedHeight },
                 },
             };
         }
