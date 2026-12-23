@@ -81,7 +81,7 @@ export const canvasThemes = {
             beam: "#e5e5e5",
         },
         canvas: {
-            background: "#000000",
+            background: "#020204",
             dot: "rgba(255,255,255,.32)",
             line: "rgba(255,255,255,.32)",
             selectionFill: "rgba(255,255,255,.12)",
