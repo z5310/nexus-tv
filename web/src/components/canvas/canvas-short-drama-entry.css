@@ -15,6 +15,20 @@
     pointer-events: none;
 }
 
+.canvas-entry-stage::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 680px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 44%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 178, 0.08) 38%, transparent 72%);
+    filter: blur(28px);
+    transform: translate(-50%, -52%);
+    pointer-events: none;
+}
+
 /* ---------- 背景涟漪 ---------- */
 .canvas-entry-ripple {
     position: absolute;
@@ -82,6 +96,7 @@
 /* ---------- 卡片 ---------- */
 .canvas-entry-shell {
     position: relative;
+    z-index: 1;
     display: flex;
     width: min(100%, 600px);
     max-height: 100%;
@@ -97,6 +112,15 @@
 }
 
 .canvas-entry-shell::-webkit-scrollbar { display: none; }
+
+.canvas-entry-shell.is-minimal {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.canvas-entry-shell.is-minimal .canvas-entry-paths button {
+    pointer-events: auto;
+}
 
 .canvas-entry-shell button {
     font: inherit;
@@ -129,25 +153,39 @@
 
 .canvas-entry-eyebrow svg { width: 12px; height: 12px; }
 
-.canvas-entry-title {
-    margin: var(--space-4) 0 0;
-    color: var(--canvas-entry-muted);
-    font-size: var(--typ-display-md);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.25;
+.canvas-entry-badge {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    place-items: center;
+    border: 1px solid rgba(148, 197, 255, 0.14);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 28, 46, 0.72) 0%, rgba(10, 18, 30, 0.64) 100%);
+    color: #38bdf8;
+    box-shadow: 0 0 36px -6px rgba(56, 189, 248, 0.28), 0 12px 32px -14px rgba(2, 6, 14, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.12);
 }
 
-.canvas-entry-title strong {
-    color: var(--canvas-entry-text);
+.canvas-entry-badge svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.8;
+}
+
+.canvas-entry-title {
+    margin: 0;
+    color: #f1f6ff;
+    font-size: 24px;
     font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
 }
 
 .canvas-entry-subtitle {
-    margin: var(--space-2) 0 0;
-    color: var(--canvas-entry-muted);
-    font-size: var(--fs-caption);
-    line-height: 1.7;
+    margin: 10px 0 0;
+    color: rgba(186, 208, 234, 0.62);
+    font-size: 13px;
+    line-height: 1.65;
     text-wrap: balance;
 }
 
@@ -265,47 +303,57 @@
 
 .canvas-entry-suggestions button:hover { background: var(--canvas-entry-chip-hover); color: var(--canvas-entry-text); }
 
-/* ---------- 其他起点 ---------- */
+/* ---------- 快捷胶囊按钮（常态克制，悬浮泛蓝光） ---------- */
 .canvas-entry-paths {
     display: flex;
     width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-2);
-    margin-top: var(--space-5);
+    gap: 10px;
+    margin-top: 22px;
 }
 
 .canvas-entry-paths button {
     display: inline-flex;
     min-width: 0;
-    height: 36px;
+    height: 38px;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--canvas-entry-hairline);
-    border-radius: var(--r-full);
-    background: color-mix(in srgb, var(--canvas-entry-surface) 52%, transparent);
-    color: var(--canvas-entry-muted);
+    gap: 8px;
+    padding: 0 18px;
+    border: 1px solid rgba(148, 197, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(14, 24, 38, 0.56);
+    color: rgba(214, 230, 246, 0.86);
+    font-size: 13px;
+    font-weight: 500;
     text-align: center;
-    transition: background-color var(--motion-state) ease, border-color var(--motion-state) ease, color var(--motion-state) ease;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .canvas-entry-paths button:hover {
-    border-color: color-mix(in srgb, var(--canvas-entry-text) 24%, transparent);
-    background: var(--canvas-entry-surface);
-    color: var(--canvas-entry-text);
+    border-color: rgba(56, 189, 248, 0.56);
+    background: rgba(14, 116, 178, 0.22);
+    color: #e0f2fe;
+    box-shadow: 0 0 22px -4px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.16);
 }
 
 .canvas-entry-paths svg {
     width: 15px;
     height: 15px;
     flex-shrink: 0;
-    color: currentColor;
-    stroke-width: 1.75;
+    color: #60a5fa;
+    stroke-width: 1.8;
+    transition: color 180ms ease;
 }
 
-.canvas-entry-paths strong { font-size: var(--fs-caption); font-weight: 500; white-space: nowrap; }
+.canvas-entry-paths button:hover svg {
+    color: #7dd3fc;
+}
+
+.canvas-entry-paths span { white-space: nowrap; }
 
 @media (max-width: 640px) {
     .canvas-entry-stage { padding-inline: var(--space-4); }

@@ -557,7 +557,7 @@ export function CanvasGrid({ appearance, mode, viewport }: { appearance?: Canvas
                 backgroundImage,
                 backgroundSize: `${spacing}px ${spacing}px`,
                 transform: `translate3d(${offsetX}px, ${offsetY}px, 0)`,
-                opacity: mode === "dots" ? 0.62 : 0.4,
+                opacity: mode === "dots" ? 0.34 : 0.26,
             }}
         />
     );

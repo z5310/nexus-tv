@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Popover } from "antd";
 import { Link } from "react-router";
-import { AlignLeft, ArrowUp, Check, ChevronUp, Clapperboard, FolderKanban, Images, LayoutGrid, Palette, Pencil, Plus, Type, Upload, Workflow, X } from "lucide-react";
+import { AlignLeft, Check, ChevronUp, Clapperboard, FolderKanban, ImagePlus, Images, LayoutGrid, MousePointer2, Palette, Pencil, Plus, Type, Workflow, X } from "lucide-react";
 
 import { canvasThemes } from "@/lib/canvas-theme";
 import { CanvasCreateMenu, type CanvasCreateCommand } from "@/components/canvas/canvas-create-menu";
@@ -64,7 +64,7 @@ export function CanvasDramaEmptyState({ dramaName, studioPath, episodeLabel, onP
     );
 }
 
-export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, onStartFreeform, onUpload, onAddText, onAddScript }: {
+export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt: _onSubmitPrompt, onStartFreeform: _onStartFreeform, onUpload, onAddText, onAddScript }: {
     onCreatePipeline: () => void;
     /** 空字符串表示只打开 Agent，不自动提交。 */
     onSubmitPrompt: (prompt: string) => void;
@@ -74,7 +74,6 @@ export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, o
     onAddScript: () => void;
 }) {
     const theme = canvasThemes[useActiveTheme()];
-    const [prompt, setPrompt] = useState("");
     const stageRef = useRef<HTMLDivElement>(null);
     const entryStyle = {
         "--canvas-entry-text": theme.node.text,
@@ -85,48 +84,20 @@ export function CanvasShortDramaEmptyState({ onCreatePipeline, onSubmitPrompt, o
         "--canvas-entry-border": theme.toolbar.border,
         "--canvas-entry-shadow": theme.spatial.shadow,
     } as CSSProperties;
-    const submit = () => {
-        const value = prompt.trim();
-        if (!value) return;
-        onSubmitPrompt(value);
-        setPrompt("");
-    };
     useCanvasEntryClickRipple(stageRef);
     return (
         <div ref={stageRef} className="canvas-entry-stage" style={entryStyle}>
-            <div className="canvas-entry-shell" data-canvas-no-zoom data-canvas-wheel-scroll>
-                <h2 className="canvas-entry-title">让灵感，<strong>开始成片。</strong></h2>
-                <p className="canvas-entry-subtitle">写下一句故事，Agent 帮你拆剧本、定角色、出分镜和视频。</p>
-                <form
-                    className="canvas-entry-composer"
-                    onSubmit={(event) => {
-                        event.preventDefault();
-                        submit();
-                    }}
-                >
-                    <textarea
-                        value={prompt}
-                        rows={2}
-                        placeholder="描述你想拍的故事…"
-                        aria-label="描述你想拍的故事"
-                        onChange={(event) => setPrompt(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                                event.preventDefault();
-                                submit();
-                            }
-                        }}
-                    />
-                    <div className="canvas-entry-composer-bar">
-                        <button type="button" className="canvas-entry-ghost" onClick={onUpload}><Upload aria-hidden="true" />导入素材</button>
-                        <button type="submit" className="canvas-entry-send" disabled={!prompt.trim()} aria-label="交给 Agent"><ArrowUp aria-hidden="true" /></button>
-                    </div>
-                </form>
+            <div className="canvas-entry-shell is-minimal">
+                <span className="canvas-entry-badge" aria-hidden="true">
+                    <MousePointer2 />
+                </span>
+                <h2 className="canvas-entry-title">鼠标右键画布，自由生成节点</h2>
+                <p className="canvas-entry-subtitle">拖入或粘贴参考图即可创作，也可从下方快捷入口直接开始</p>
                 <div className="canvas-entry-paths">
-                    <button type="button" onClick={onCreatePipeline}><Workflow aria-hidden="true" /><strong>自己创作</strong></button>
-                    <button type="button" onClick={onAddScript}><Clapperboard aria-hidden="true" /><strong>空白分镜</strong></button>
-                    <button type="button" onClick={onAddText}><Type aria-hidden="true" /><strong>新建文本</strong></button>
-                    <button type="button" onClick={onStartFreeform}><LayoutGrid aria-hidden="true" /><strong>空白画布</strong></button>
+                    <button type="button" onClick={onAddText}><Type aria-hidden="true" /><span>新建文本</span></button>
+                    <button type="button" onClick={onUpload}><ImagePlus aria-hidden="true" /><span>导入素材</span></button>
+                    <button type="button" onClick={onAddScript}><Clapperboard aria-hidden="true" /><span>空白分镜</span></button>
+                    <button type="button" onClick={onCreatePipeline}><Workflow aria-hidden="true" /><span>短剧流程</span></button>
                 </div>
             </div>
         </div>
