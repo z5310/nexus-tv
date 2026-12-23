@@ -1848,8 +1848,10 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
     color: #6ee7b7 !important;
 }
 
-/* 技能库独立内容滚动区 + 底部居中分页（避开右下角 Live2D 角色） */
-.skills-library-page {
+/* 技能库 / 素材库 / 创作历史独立内容滚动区 + 底部居中分页（避开右下角 Live2D 角色） */
+.skills-library-page,
+.assets-library-page,
+.task-library-page {
     display: flex !important;
     height: 100% !important;
     min-height: 0 !important;
@@ -1857,7 +1859,9 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
     overflow: hidden !important;
 }
 
-.skills-library-page > div {
+.skills-library-page > div,
+.assets-library-page > div,
+.task-library-page > div {
     display: flex !important;
     flex: 1 1 auto !important;
     height: 100% !important;
@@ -1866,21 +1870,40 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
     overflow: hidden !important;
 }
 
-.skills-library-page .skills-browser {
+.assets-library-page .studio-band,
+.task-library-page .studio-band {
+    flex: 0 0 auto !important;
+    height: auto !important;
+}
+
+.assets-library-page .assets-collection-content,
+.task-library-page .task-collection-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.skills-library-page .skills-browser,
+.assets-library-page .assets-collection-layout {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow: hidden !important;
     align-items: stretch !important;
 }
 
-.skills-library-page .skills-rail {
+.skills-library-page .skills-rail,
+.assets-library-page .assets-collection-filters {
     position: static;
+    height: 100%;
     max-height: 100%;
     overflow-y: auto;
     padding-bottom: 16px;
 }
 
-.skills-library-page .skills-results {
+.skills-library-page .skills-results,
+.assets-library-page .assets-collection-results {
     display: flex !important;
     flex-direction: column !important;
     height: 100% !important;
@@ -1888,7 +1911,9 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
     overflow: hidden !important;
 }
 
-.skills-results-scroll {
+.skills-results-scroll,
+.assets-results-scroll,
+.task-results-scroll {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow-y: auto !important;
@@ -1897,20 +1922,28 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
     padding-bottom: 12px;
 }
 
-.skills-results-scroll::-webkit-scrollbar {
+.skills-results-scroll::-webkit-scrollbar,
+.assets-results-scroll::-webkit-scrollbar,
+.task-results-scroll::-webkit-scrollbar {
     width: 4px;
 }
 
-.skills-results-scroll::-webkit-scrollbar-track {
+.skills-results-scroll::-webkit-scrollbar-track,
+.assets-results-scroll::-webkit-scrollbar-track,
+.task-results-scroll::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.skills-results-scroll::-webkit-scrollbar-thumb {
+.skills-results-scroll::-webkit-scrollbar-thumb,
+.assets-results-scroll::-webkit-scrollbar-thumb,
+.task-results-scroll::-webkit-scrollbar-thumb {
     border-radius: 999px;
     background: rgba(148, 197, 255, 0.18);
 }
 
-.skills-results-scroll::-webkit-scrollbar-thumb:hover {
+.skills-results-scroll::-webkit-scrollbar-thumb:hover,
+.assets-results-scroll::-webkit-scrollbar-thumb:hover,
+.task-results-scroll::-webkit-scrollbar-thumb:hover {
     background: rgba(125, 211, 252, 0.42);
 }
 
@@ -2324,4 +2357,237 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
 /* 移除分组/背板对角白光斜纹，保持纯净通透的色值底色 */
 .dark .canvas-frame-shell.aceternity-comet-card::after {
     background: none !important;
+}
+
+/* 创作历史页统一按钮与卡片磨砂风格（高优先级覆盖全局暗黑实色块） */
+.dark .app-user-workspace .task-library-page .ant-btn-primary,
+.dark .app-user-workspace .plugins-page .ant-btn-primary {
+    border: 1px solid rgba(56, 189, 248, 0.48) !important;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.28) 0%, rgba(14, 116, 178, 0.20) 100%) !important;
+    color: #e0f2fe !important;
+    box-shadow: 0 4px 16px -6px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(224, 242, 254, 0.16) !important;
+}
+
+.dark .app-user-workspace .task-library-page .ant-btn-primary:hover,
+.dark .app-user-workspace .plugins-page .ant-btn-primary:hover {
+    border-color: rgba(56, 189, 248, 0.72) !important;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.40) 0%, rgba(14, 116, 178, 0.30) 100%) !important;
+    color: #ffffff !important;
+}
+
+.dark .app-user-workspace .task-library-page .task-record-row,
+.dark .app-user-workspace .task-library-page .task-grid-card,
+.dark .app-user-workspace .plugins-page .plugin-card {
+    position: relative;
+    border: 1px solid rgba(148, 197, 255, 0.13) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(180deg, rgba(16, 28, 46, 0.44) 0%, rgba(9, 17, 30, 0.36) 100%) !important;
+    backdrop-filter: blur(18px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+    box-shadow: 0 8px 24px -14px rgba(2, 6, 14, 0.65), inset 0 1px 0 rgba(186, 230, 253, 0.08) !important;
+    transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease !important;
+}
+
+.dark .app-user-workspace .task-library-page .task-record-row:hover,
+.dark .app-user-workspace .task-library-page .task-grid-card:hover,
+.dark .app-user-workspace .plugins-page .plugin-card:hover {
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    background: linear-gradient(180deg, rgba(20, 38, 62, 0.56) 0%, rgba(11, 22, 38, 0.46) 100%) !important;
+    box-shadow: 0 12px 28px -12px rgba(2, 6, 14, 0.72), 0 0 20px -8px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(186, 230, 253, 0.16) !important;
+}
+
+.dark .app-user-workspace .task-library-page .task-record-thumb {
+    border: 1px solid rgba(148, 197, 255, 0.12) !important;
+    background: rgba(148, 197, 255, 0.05) !important;
+}
+
+/* 短剧页空态拖入引导重设计（深蓝磨砂玻璃 + 顶部高光 + 天蓝主按钮） */
+.dark .app-user-workspace .drama-drop {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    gap: 18px;
+    padding: 56px 32px;
+    border: 1px dashed rgba(148, 197, 255, 0.22) !important;
+    border-radius: 24px !important;
+    background:
+        radial-gradient(ellipse 56% 240px at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.06) 48%, transparent 78%),
+        linear-gradient(180deg, rgba(13, 24, 40, 0.56) 0%, rgba(8, 15, 26, 0.44) 100%) !important;
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    box-shadow:
+        0 24px 60px -24px rgba(2, 6, 14, 0.72),
+        inset 0 1px 0 rgba(186, 230, 253, 0.14) !important;
+    transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.dark .app-user-workspace .drama-drop::before {
+    content: "";
+    position: absolute;
+    inset: 0 18% auto 18%;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.80), rgba(129, 140, 248, 0.45), transparent);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.40);
+    pointer-events: none;
+}
+
+.dark .app-user-workspace .drama-drop.is-over {
+    border-color: rgba(56, 189, 248, 0.64) !important;
+    background:
+        radial-gradient(ellipse 62% 280px at 50% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 78%),
+        rgba(14, 44, 72, 0.52) !important;
+    box-shadow: 0 0 36px -8px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(186, 230, 253, 0.24) !important;
+}
+
+.dark .app-user-workspace .drama-drop-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    border: 1px solid rgba(148, 197, 255, 0.18);
+    background: linear-gradient(180deg, rgba(18, 34, 56, 0.82) 0%, rgba(10, 18, 32, 0.72) 100%);
+    color: #38bdf8;
+    box-shadow: 0 0 36px -6px rgba(56, 189, 248, 0.32), 0 14px 32px -14px rgba(2, 6, 14, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+}
+
+.dark .app-user-workspace .drama-drop h2 {
+    margin: 2px 0 0;
+    color: #f1f6ff;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.dark .app-user-workspace .drama-drop p {
+    margin: 0;
+    max-width: 520px;
+    color: rgba(186, 208, 234, 0.68);
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+
+.dark .app-user-workspace .drama-drop .ant-btn-lg {
+    height: 40px !important;
+    padding-inline: 22px !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+.dark .app-user-workspace .drama-drop .ant-btn-primary {
+    border: 1px solid rgba(56, 189, 248, 0.56) !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 24px -8px rgba(14, 165, 233, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.dark .app-user-workspace .drama-drop .ant-btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 28px -8px rgba(56, 189, 248, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.dark .app-user-workspace .drama-drop .ant-btn-default {
+    border: 1px solid rgba(148, 197, 255, 0.18) !important;
+    background: rgba(14, 24, 38, 0.56) !important;
+    color: #dbeafe !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .app-user-workspace .drama-drop .ant-btn-default:hover {
+    border-color: rgba(56, 189, 248, 0.46) !important;
+    background: rgba(14, 116, 178, 0.22) !important;
+    color: #f0f9ff !important;
+    box-shadow: 0 0 20px -6px rgba(56, 189, 248, 0.38) !important;
+}
+
+.dark .app-user-workspace .drama-drop-steps {
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.dark .app-user-workspace .drama-drop-steps span {
+    height: 34px;
+    padding: 0 14px 0 8px;
+    border: 1px solid rgba(148, 197, 255, 0.12);
+    background: rgba(12, 22, 36, 0.52);
+    color: rgba(203, 222, 244, 0.78);
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 160ms ease, color 160ms ease;
+}
+
+.dark .app-user-workspace .drama-drop-steps span:hover {
+    border-color: rgba(56, 189, 248, 0.36);
+    color: #e0f2fe;
+}
+
+.dark .app-user-workspace .drama-drop-steps b {
+    width: 20px;
+    height: 20px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    font-weight: 600;
+}
+
+/* 插件中心内容区独立滚动 + 主按钮风格统一 */
+.plugins-page > .app-workspace-scroll {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.plugins-page .plugins-page-layout {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 20px 28px 0 !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.plugins-page .plugins-sidebar {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+}
+
+.plugins-page .plugins-page-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.plugins-page .plugins-sections {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    padding-bottom: 16px;
+}
+
+.plugins-page .plugins-sections::-webkit-scrollbar {
+    width: 4px;
+}
+
+.plugins-page .plugins-sections::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.plugins-page .plugins-sections::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(148, 197, 255, 0.18);
+}
+
+.plugins-page .plugins-sections::-webkit-scrollbar-thumb:hover {
+    background: rgba(125, 211, 252, 0.42);
 }

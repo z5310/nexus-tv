@@ -386,7 +386,7 @@ export default function TasksPage() {
 
     return (
         <>
-            <WorkspacePage grid className="library-page task-library-page">
+            <WorkspacePage grid scroll={false} className="library-page task-library-page">
                 <div className="studio-band">
                     <PageHeader
                         title="创作历史"
@@ -433,37 +433,39 @@ export default function TasksPage() {
                 </div>
 
                 <div className="collection-content task-collection-content">
-                    {loading && !tasks.length ? <div className="library-loading-grid" aria-label="正在加载任务">{Array.from({ length: 8 }, (_, index) => <div key={index} className="library-skeleton" />)}</div> : null}
-                    {!loading || tasks.length ? (
-                        visibleTasks.length ? (
-                            viewMode === "grid" ? (
-                                <div className="task-grid-view">
-                                    {visibleTasks.map(renderTaskGridCard)}
-                                </div>
-                            ) : groupingActive ? (
-                                <div className="task-group-list">
-                                    {visibleTaskGroups.map((group) => (
-                                        <section key={group.key} className="task-group">
-                                            <TaskGroupHeader group={group} retrying={retryingGroup === group.key} onRetryFailed={() => void retryGroupTasks(group.key, group.tasks)} />
-                                            <div className="task-record-list">
-                                                {group.tasks.map(renderTaskRow)}
-                                            </div>
-                                        </section>
-                                    ))}
-                                </div>
+                    <div className="task-results-scroll">
+                        {loading && !tasks.length ? <div className="library-loading-grid" aria-label="正在加载任务">{Array.from({ length: 8 }, (_, index) => <div key={index} className="library-skeleton" />)}</div> : null}
+                        {!loading || tasks.length ? (
+                            visibleTasks.length ? (
+                                viewMode === "grid" ? (
+                                    <div className="task-grid-view">
+                                        {visibleTasks.map(renderTaskGridCard)}
+                                    </div>
+                                ) : groupingActive ? (
+                                    <div className="task-group-list">
+                                        {visibleTaskGroups.map((group) => (
+                                            <section key={group.key} className="task-group">
+                                                <TaskGroupHeader group={group} retrying={retryingGroup === group.key} onRetryFailed={() => void retryGroupTasks(group.key, group.tasks)} />
+                                                <div className="task-record-list">
+                                                    {group.tasks.map(renderTaskRow)}
+                                                </div>
+                                            </section>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="task-record-list">{visibleTasks.map(renderTaskRow)}</div>
+                                )
                             ) : (
-                                <div className="task-record-list">{visibleTasks.map(renderTaskRow)}</div>
+                                <WorkspaceState
+                                    compact
+                                    title={taskEmptyState(statusFilter).title}
+                                    description={taskEmptyState(statusFilter).description}
+                                    action={<Button className="library-primary-action" type="primary" icon={<Plus className="size-3.5" />} onClick={() => setCreateOpen(true)}>新建任务</Button>}
+                                />
                             )
-                        ) : (
-                            <WorkspaceState
-                                compact
-                                title={taskEmptyState(statusFilter).title}
-                                description={taskEmptyState(statusFilter).description}
-                                action={<Button className="library-primary-action" type="primary" icon={<Plus className="size-3.5" />} onClick={() => setCreateOpen(true)}>新建任务</Button>}
-                            />
-                        )
-                    ) : null}
-                    {!groupingActive ? <PaginationBar current={page} pageSize={pageSize} total={filteredTasks.length} pageSizeOptions={[20, 50, 100]} onChange={(nextPage, nextPageSize) => { setPage(nextPageSize !== pageSize ? 1 : nextPage); setPageSize(nextPageSize); }} /> : null}
+                        ) : null}
+                    </div>
+                    {!groupingActive ? <PaginationBar className="skills-pagination-centered" showTotal={false} current={page} pageSize={pageSize} total={filteredTasks.length} pageSizeOptions={[20, 50, 100]} onChange={(nextPage, nextPageSize) => { setPage(nextPageSize !== pageSize ? 1 : nextPage); setPageSize(nextPageSize); }} /> : null}
                 </div>
             </WorkspacePage>
             <Modal className="library-modal" title="新建异步生成任务" open={createOpen} onCancel={() => setCreateOpen(false)} onOk={submitTask} confirmLoading={creating} okText="创建任务">

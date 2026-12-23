@@ -538,7 +538,7 @@ export default function AssetsPage() {
 
     return (
         <>
-            <WorkspacePage grid className="library-page assets-library-page canvas-library-page">
+            <WorkspacePage grid scroll={false} className="library-page assets-library-page canvas-library-page">
                 <div className="studio-band">
                     <PageHeader
                         title={viewMode === "trash" ? "素材库 / 回收站" : "素材库"}
@@ -710,7 +710,7 @@ export default function AssetsPage() {
                                 </button>
                             </div>
                         </aside>
-                        <section className="min-w-0">
+                        <section className="assets-collection-results min-w-0">
                             {viewMode === "trash" ? (
                                 <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-600 dark:text-amber-300">
                                     <div className="flex items-center gap-2">
@@ -742,45 +742,49 @@ export default function AssetsPage() {
                                 )
                             ) : (
                                 <>
-                                    {visibleAssets.length === 0 ? (
-                                        <WorkspaceNoResultsState
-                                            icon="assets"
-                                            compact
-                                            query={keyword}
-                                            description="调整关键词或左侧分类，或清除筛选后查看全部。"
-                                            onClear={() => {
-                                                setKeyword("");
-                                                setKindFilter("all");
-                                                setCategoryFilter("all");
-                                                setFolderFilter("all");
-                                                setPage(1);
-                                            }}
-                                        />
-                                    ) : (
-                                        <CollectionGrid className="library-grid assets-library-grid" style={{ "--collection-grid-min-width": `${assetGridCardMinWidth[gridDensity]}px` } as React.CSSProperties}>
-                                            {visibleAssets.map((asset) => (
-                                                <AssetCard
-                                                    key={asset.id}
-                                                    asset={asset}
-                                                    selected={selectedIds.includes(asset.id)}
-                                                    selectionMode={selectionMode}
-                                                    isTrash={viewMode === "trash"}
-                                                    retentionDays={retentionDays}
-                                                    onSelect={(selected, range) => selectAsset(asset.id, selected, range)}
-                                                    onOpen={() => setPreviewAsset(asset)}
-                                                    onEdit={() => void openEdit(asset)}
-                                                    onCopy={copyAssetText}
-                                                    onDownload={downloadImage}
-                                                    onRestore={() => void changeAssetStatus([asset.id], "confirmed")}
-                                                    onArchive={() => setArchivingAsset(asset)}
-                                                    onDelete={() => setDeletingAsset(asset)}
-                                                    folderOptions={folderSelectOptions}
-                                                    onMoveToFolder={(folderId) => void moveAssetsToFolder([asset.id], folderId)}
-                                                />
-                                            ))}
-                                        </CollectionGrid>
-                                    )}
+                                    <div className="assets-results-scroll">
+                                        {visibleAssets.length === 0 ? (
+                                            <WorkspaceNoResultsState
+                                                icon="assets"
+                                                compact
+                                                query={keyword}
+                                                description="调整关键词或左侧分类，或清除筛选后查看全部。"
+                                                onClear={() => {
+                                                    setKeyword("");
+                                                    setKindFilter("all");
+                                                    setCategoryFilter("all");
+                                                    setFolderFilter("all");
+                                                    setPage(1);
+                                                }}
+                                            />
+                                        ) : (
+                                            <CollectionGrid className="library-grid assets-library-grid" style={{ "--collection-grid-min-width": `${assetGridCardMinWidth[gridDensity]}px` } as React.CSSProperties}>
+                                                {visibleAssets.map((asset) => (
+                                                    <AssetCard
+                                                        key={asset.id}
+                                                        asset={asset}
+                                                        selected={selectedIds.includes(asset.id)}
+                                                        selectionMode={selectionMode}
+                                                        isTrash={viewMode === "trash"}
+                                                        retentionDays={retentionDays}
+                                                        onSelect={(selected, range) => selectAsset(asset.id, selected, range)}
+                                                        onOpen={() => setPreviewAsset(asset)}
+                                                        onEdit={() => void openEdit(asset)}
+                                                        onCopy={copyAssetText}
+                                                        onDownload={downloadImage}
+                                                        onRestore={() => void changeAssetStatus([asset.id], "confirmed")}
+                                                        onArchive={() => setArchivingAsset(asset)}
+                                                        onDelete={() => setDeletingAsset(asset)}
+                                                        folderOptions={folderSelectOptions}
+                                                        onMoveToFolder={(folderId) => void moveAssetsToFolder([asset.id], folderId)}
+                                                    />
+                                                ))}
+                                            </CollectionGrid>
+                                        )}
+                                    </div>
                                     <PaginationBar
+                                        className="skills-pagination-centered"
+                                        showTotal={false}
                                         current={page}
                                         pageSize={pageSize}
                                         total={totalAssets}
