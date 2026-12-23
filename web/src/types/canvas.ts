@@ -597,6 +597,7 @@ export type CanvasNodeMetadata = {
         collapsed: boolean;
         expandedWidth: number;
         expandedHeight: number;
+        groupColor?: string;
     };
     folder?: {
         style: CanvasFolderStyle;

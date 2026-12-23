@@ -289,6 +289,40 @@ export function useCanvasNodeOperations({
         message.success(`已创建 ${images.length} 镜分镜组`);
     }, [commitNodes, message, nodesRef, selectNodes, selectedNodeIdsRef]);
 
+    const groupSelectedNodes = useCallback(() => {
+        const GROUP_COLORS = ["#f43f5e", "#22c55e", "#38bdf8", "#8b5cf6", "#f59e0b", "#06b6d4", "#6366f1", "#f97316"];
+        const targets = nodesRef.current.filter((node) => selectedNodeIdsRef.current.has(node.id) && node.type !== CanvasNodeType.Frame && !node.metadata?.locked);
+        if (targets.length < 2) {
+            message.warning("请至少选择两个非分组节点");
+            return;
+        }
+        const padding = 28;
+        const left = Math.min(...targets.map((node) => node.position.x));
+        const top = Math.min(...targets.map((node) => node.position.y));
+        const right = Math.max(...targets.map((node) => node.position.x + node.width));
+        const bottom = Math.max(...targets.map((node) => node.position.y + node.height));
+        const frameWidth = right - left + padding * 2;
+        const frameHeight = bottom - top + padding * 2;
+        const existingGroupCount = nodesRef.current.filter((node) => node.type === CanvasNodeType.Frame && Boolean(node.metadata?.frame?.groupColor)).length;
+        const groupColor = GROUP_COLORS[Math.floor(Math.random() * GROUP_COLORS.length)]!;
+        const frame = createCanvasNode(CanvasNodeType.Frame, { x: left - padding, y: top - padding }, {
+            workflowTitle: "编组",
+            frame: { collapsed: false, expandedWidth: frameWidth, expandedHeight: frameHeight, groupColor },
+        });
+        frame.title = `分组 ${existingGroupCount + 1}`;
+        frame.position = { x: left - padding, y: top - padding };
+        frame.width = frameWidth;
+        frame.height = frameHeight;
+        const targetIds = new Set(targets.map((node) => node.id));
+        const nextNodes: CanvasNodeData[] = [
+            ...nodesRef.current.map((node) => (targetIds.has(node.id) ? { ...node, parentId: frame.id } : node)),
+            frame,
+        ];
+        commitNodes(nextNodes);
+        selectNodes(new Set([frame.id]));
+        message.success(`已创建${frame.title}`);
+    }, [commitNodes, message, nodesRef, selectNodes, selectedNodeIdsRef]);
+
     const createReferenceGroup = useCallback(() => {
         const media = nodesRef.current
             .filter((node) => selectedNodeIdsRef.current.has(node.id) && !node.metadata?.locked && (node.type === CanvasNodeType.Image || node.type === CanvasNodeType.Video) && Boolean(node.metadata?.content))
@@ -632,6 +666,7 @@ export function useCanvasNodeOperations({
         copySelectedNodes,
         createFolder,
         createNode,
+        groupSelectedNodes,
         createReferenceGroup,
         createStoryboardGroup,
         deleteConnection,

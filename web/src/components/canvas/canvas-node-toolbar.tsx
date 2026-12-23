@@ -271,6 +271,7 @@ export function CanvasNodeToolbar({
     const isImage = node.type === CanvasNodeType.Image;
     const isVideo = node.type === CanvasNodeType.Video;
     const isAudio = node.type === CanvasNodeType.Audio;
+    const isText = node.type === CanvasNodeType.Text;
     const hasImage = isImage && Boolean(node.metadata?.content);
     const copyImagePrompt = (target: CanvasNodeData) => {
         const prompt = nodeGenerationPrompt(target).trim();
@@ -341,15 +342,26 @@ export function CanvasNodeToolbar({
     const narrow = layoutLevel >= 2;
     const inGroup = (group: NodeToolbarGroup) => allTools.filter((tool) => tool.group === group).sort(compareToolbarTools);
     const primary = inGroup("primary");
-    const primaryTools = narrow ? primary.filter((tool, index) => index === 0 || tool.id === "rotateClockwise" || tool.id === "rotateCounterclockwise") : primary;
+    const collapseTextToolbar = isText && !simpleMode;
+    const primaryTools = collapseTextToolbar
+        ? primary.slice(0, 1)
+        : narrow
+            ? primary.filter((tool, index) => index === 0 || tool.id === "rotateClockwise" || tool.id === "rotateCounterclockwise")
+            : primary;
     // 紧凑档把画面调整、镜头、宫格与设定并入同一个「工具」菜单，按 section 分组，不丢入口。
-    const adjustTools = compact ? [] : inGroup("adjust");
-    const cameraTools = compact ? [] : inGroup("camera");
-    const sheetTools = compact ? [] : inGroup("sheet");
-    const processTools = compact ? [...inGroup("adjust"), ...inGroup("camera"), ...inGroup("sheet"), ...inGroup("process")] : inGroup("process");
-    const workspaceTools = narrow ? [] : inGroup("workspace");
-    const utilityTools = narrow ? [] : inGroup("utility");
-    const moreTools = [...(narrow ? [...primary.filter(tool => !primaryTools.includes(tool)), ...inGroup("workspace"), ...inGroup("utility")] : []), ...inGroup("more")];
+    const adjustTools = compact || collapseTextToolbar ? [] : inGroup("adjust");
+    const cameraTools = compact || collapseTextToolbar ? [] : inGroup("camera");
+    const sheetTools = compact || collapseTextToolbar ? [] : inGroup("sheet");
+    const processTools = collapseTextToolbar
+        ? []
+        : compact
+            ? [...inGroup("adjust"), ...inGroup("camera"), ...inGroup("sheet"), ...inGroup("process")]
+            : inGroup("process");
+    const workspaceTools = narrow || collapseTextToolbar ? [] : inGroup("workspace");
+    const utilityTools = narrow || collapseTextToolbar ? [] : inGroup("utility");
+    const moreTools = collapseTextToolbar
+        ? [...primary.slice(1), ...inGroup("adjust"), ...inGroup("camera"), ...inGroup("sheet"), ...inGroup("process"), ...inGroup("workspace"), ...inGroup("utility"), ...inGroup("more")]
+        : [...(narrow ? [...primary.filter(tool => !primaryTools.includes(tool)), ...inGroup("workspace"), ...inGroup("utility")] : []), ...inGroup("more")];
     const processMenuLabel = compact ? "工具" : isVideo ? "视频工具" : isImage ? "图片工具" : isAudio ? "音频处理" : "文本调整";
     const handleMenuOpenChange = (menuId: string, open: boolean) => {
         setOpenMenuId((current) => open ? menuId : current === menuId ? null : current);

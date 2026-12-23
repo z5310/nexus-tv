@@ -1039,6 +1039,7 @@ function CanvasViewportPage() {
         autoArrangeCanvasNodes,
         arrangeSelectedNodes,
         spreadSelectedNodes,
+        groupSelectedNodes,
         copyNodesToClipboard,
         copySelectedNodes,
         createFolder,
@@ -3321,6 +3322,7 @@ function CanvasViewportPage() {
                                 onUploadToArkPrivateAsset={confirmUploadNodeImageToArkPrivateAsset}
                                 onSetAssetCategory={(nodeId, assetCategory) => handleConfigNodeChange(nodeId, { assetCategory })}
                                 onToggleFrame={(node) => handleFrameToggle(node.id)}
+                                onGroupSelection={groupSelectedNodes}
                                 onSpreadSelection={spreadSelectedNodes}
                                 onCopySelection={copySelectedNodes}
                                 onDeleteSelection={() => deleteNodes(selectedNodeIds)}

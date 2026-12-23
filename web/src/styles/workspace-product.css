@@ -2122,3 +2122,201 @@ html.dark .app-user-workspace .product-collection-card.skill-tile:hover::before,
         padding: 8px;
     }
 }
+
+/* ==========================================================================
+   画布节点生成弹框（参考图2配色：深灰炭外壳 + 略浅灰输入区 + 天蓝点缀）
+   ========================================================================== */
+.dark .canvas-node-composer {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 18px !important;
+    padding: 12px 14px !important;
+    background:
+        radial-gradient(ellipse 68% 90px at 50% -20px, rgba(56, 189, 248, 0.14) 0%, rgba(129, 140, 248, 0.06) 45%, transparent 80%),
+        #17191d !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 20px 50px -16px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(186, 230, 253, 0.16) !important;
+}
+
+.dark .canvas-node-composer::before {
+    content: "";
+    position: absolute;
+    inset: 0 28px auto 28px;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.78), rgba(129, 140, 248, 0.42), transparent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.36);
+    pointer-events: none;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-mode {
+    height: 26px;
+    padding-inline: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #24272c;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-mode-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: transparent !important;
+    color: #38bdf8 !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-mode-title {
+    color: #f3f4f6;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-reference-heading {
+    height: 22px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(229, 231, 235, 0.72);
+    font-size: 11px;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-header-action {
+    color: rgba(229, 231, 235, 0.72);
+}
+
+.dark .canvas-node-composer .canvas-node-composer-header-action:hover,
+.dark .canvas-node-composer .canvas-node-composer-header-action[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #f9fafb;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-editor {
+    margin-top: 8px;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: #23262b;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-editor:focus-within {
+    border-color: rgba(56, 189, 248, 0.38);
+    background: #26292f;
+}
+
+.dark .canvas-node-composer .canvas-node-reference-chip {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.dark .canvas-node-composer .canvas-node-reference-chip:hover,
+.dark .canvas-node-composer .canvas-node-reference-chip:focus-within {
+    border-color: rgba(56, 189, 248, 0.42);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.dark .canvas-node-composer .canvas-node-reference-order {
+    background: rgba(30, 167, 245, 0.92);
+    color: #ffffff;
+}
+
+.dark .canvas-node-composer .canvas-node-reference-label {
+    color: rgba(243, 244, 246, 0.90);
+}
+
+.dark .canvas-node-composer .canvas-node-reference-remove {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    background: #1f2227 !important;
+    color: #f3f4f6 !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-footer {
+    margin-top: 6px;
+    padding-top: 6px;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-footer .canvas-node-composer-model-trigger {
+    border: 1px solid rgba(56, 189, 248, 0.32) !important;
+    border-radius: 999px !important;
+    background: rgba(30, 167, 245, 0.10) !important;
+    padding-inline: 12px !important;
+    color: #7dd3fc !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-footer .canvas-node-composer-model-trigger:hover {
+    border-color: rgba(56, 189, 248, 0.50) !important;
+    background: rgba(30, 167, 245, 0.18) !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-submit,
+.dark .canvas-node-composer .canvas-node-composer-submit.canvas-node-composer-submit-canvas {
+    height: 32px !important;
+    min-width: 72px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-submit.has-cost,
+.dark .canvas-node-composer .canvas-node-composer-submit.canvas-node-composer-submit-canvas.has-cost {
+    padding-left: 10px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-submit-action {
+    display: inline-flex;
+    width: auto;
+    min-width: 72px;
+    height: 32px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #38bdf8 0%, #1ea7f5 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 18px -6px rgba(30, 167, 245, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: filter 160ms ease, box-shadow 160ms ease;
+}
+
+.dark .canvas-node-composer .canvas-node-composer-submit:not(:disabled):hover .canvas-node-composer-submit-action {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.dark .canvas-node-composer .canvas-node-composer-submit:disabled .canvas-node-composer-submit-action {
+    background: #2a2e35;
+    color: rgba(229, 231, 235, 0.42);
+    box-shadow: none;
+}
+
+/* 画布节点选中/激活态天蓝发光边框（参考图1） */
+.dark .canvas-node-shell[data-node-selected="true"],
+.dark .canvas-node-shell[data-state="active"] {
+    border-color: rgba(56, 189, 248, 0.72) !important;
+    box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.36),
+        0 0 28px -4px rgba(56, 189, 248, 0.44),
+        0 18px 40px -16px rgba(2, 6, 14, 0.80) !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* 节点悬浮工具条统一深蓝磨砂玻璃质感 */
+.dark .canvas-node-toolbar-dock {
+    border-color: rgba(148, 197, 255, 0.14) !important;
+    background: rgba(12, 22, 36, 0.80) !important;
+    box-shadow:
+        0 12px 32px -12px rgba(2, 6, 14, 0.72),
+        inset 0 1px 0 rgba(186, 230, 253, 0.10) !important;
+}

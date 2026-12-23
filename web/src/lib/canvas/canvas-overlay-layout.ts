@@ -88,16 +88,11 @@ export function avoidCanvasNodePanels(anchor: { left: number; top: number }, siz
 
 export function placeCanvasNodePanel(node: CanvasNodeData, viewport: ViewportTransform, bounds: CanvasOverlayBounds, size: Size, dragOffset?: Position | null) {
     const width = Math.min(size.width, Math.max(0, bounds.right - bounds.left));
-    const height = Math.min(size.height, Math.max(0, bounds.bottom - bounds.top));
     const center = viewport.x + (node.position.x + (dragOffset?.x || 0) + node.width / 2) * viewport.k;
-    const nodeTop = viewport.y + (node.position.y + (dragOffset?.y || 0)) * viewport.k;
-    const nodeBottom = nodeTop + node.height * viewport.k;
-    const below = nodeBottom + 10;
-    const above = nodeTop - height - 10;
-    const placement = below + height > bounds.bottom && above >= bounds.top ? "above" : "below";
+    const nodeBottom = viewport.y + (node.position.y + (dragOffset?.y || 0) + node.height) * viewport.k;
     return {
-        left: Math.min(Math.max(center - width / 2, bounds.left), bounds.right - width),
-        top: Math.min(Math.max(placement === "above" ? above : below, bounds.top), bounds.bottom - height),
-        placement,
+        left: center - width / 2,
+        top: nodeBottom + 12,
+        placement: "below" as const,
     };
 }

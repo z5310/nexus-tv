@@ -152,6 +152,7 @@ export const CanvasFrameNode = React.memo(function CanvasFrameNode({
 
     const active = isSelected || isDropTarget;
     const linkedFolder = Boolean(data.metadata?.folder?.assetFolderId);
+    const groupColor = !folder ? data.metadata?.frame?.groupColor : undefined;
     const fullDetail = renderLOD === "full" || hovered || editing;
 
     return (
@@ -179,6 +180,49 @@ export const CanvasFrameNode = React.memo(function CanvasFrameNode({
             onMouseEnter={() => { setHovered(true); onHoverStart?.(data.id); }}
             onMouseLeave={() => { setHovered(false); onHoverEnd?.(data.id); }}
         >
+            {groupColor && fullDetail ? (
+                <div
+                    className="pointer-events-auto absolute left-0 z-10 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white shadow-md"
+                    style={{
+                        top: -32,
+                        background: groupColor,
+                        boxShadow: `0 4px 14px -4px ${groupColor}aa`,
+                    }}
+                    onMouseDown={(event) => event.stopPropagation()}
+                >
+                    {editing ? (
+                        <input
+                            autoFocus
+                            className="h-4 w-24 rounded bg-black/20 px-1 text-xs font-semibold text-white outline-none"
+                            value={title}
+                            onChange={(event) => setTitle(event.target.value)}
+                            onBlur={commitTitle}
+                            onMouseDown={(event) => event.stopPropagation()}
+                            onKeyDown={(event) => {
+                                if (event.key === "Enter") commitTitle();
+                                if (event.key === "Escape") {
+                                    setTitle(data.title);
+                                    setEditing(false);
+                                }
+                            }}
+                        />
+                    ) : (
+                        <button
+                            type="button"
+                            className="max-w-[160px] truncate text-left leading-none text-white"
+                            title={data.title}
+                            onDoubleClick={(event) => {
+                                event.stopPropagation();
+                                if (readOnly) return;
+                                setEditing(true);
+                            }}
+                        >
+                            {data.title}
+                        </button>
+                    )}
+                    <span className="text-[10px] font-medium leading-none opacity-80 tabular-nums">{childNodes.length}</span>
+                </div>
+            ) : null}
             {/* 帧节点同样禁用指针跟随 3D 位移，hover 使用 CSS 静态抬升 */}
             <CometCard
                 containerClassName="h-full w-full"
@@ -186,10 +230,10 @@ export const CanvasFrameNode = React.memo(function CanvasFrameNode({
                 disabled
                 data-canvas-frame-hover-locked={!collapsed || editing || Boolean(dragOffset) || scale < 0.32 ? "true" : "false"}
                 style={{
-                    background: folder && collapsed ? "transparent" : active ? theme.frame.activeFill : theme.frame.fill,
-                    borderColor: folder && collapsed ? "transparent" : active ? theme.frame.activeStroke : theme.frame.stroke,
+                    background: folder && collapsed ? "transparent" : groupColor ? `${groupColor}${active ? "1f" : "12"}` : active ? theme.frame.activeFill : theme.frame.fill,
+                    borderColor: folder && collapsed ? "transparent" : groupColor ? `${groupColor}${active ? "cc" : "66"}` : active ? theme.frame.activeStroke : theme.frame.stroke,
                     borderWidth: folder && collapsed ? 0 : 1 / Math.max(scale, 0.05),
-                    boxShadow: !fullDetail || (folder && collapsed) ? "none" : isSelected ? `0 0 0 ${1 / Math.max(scale, 0.05)}px ${theme.frame.activeStroke}33, 0 24px 72px ${theme.spatial.shadow}` : `0 18px 54px ${theme.spatial.shadow}`,
+                    boxShadow: !fullDetail || (folder && collapsed) ? "none" : isSelected ? `0 0 0 ${1 / Math.max(scale, 0.05)}px ${groupColor || theme.frame.activeStroke}44, 0 0 26px -6px ${groupColor || theme.frame.activeStroke}55, 0 24px 72px ${theme.spatial.shadow}` : `0 18px 54px ${theme.spatial.shadow}`,
                 }}
             >
                 {!fullDetail ? (
@@ -211,6 +255,7 @@ export const CanvasFrameNode = React.memo(function CanvasFrameNode({
                     />
                 ) : (
                     <>
+                {groupColor && fullDetail ? null : (
                 <div className="pointer-events-auto absolute inset-x-0 top-0 z-10 flex items-center gap-2 px-2" style={{ height: FRAME_HEADER_HEIGHT, color: theme.node.text }}>
                     <button
                         type="button"
@@ -260,6 +305,7 @@ export const CanvasFrameNode = React.memo(function CanvasFrameNode({
                         {childNodes.length}
                     </span>
                 </div>
+                )}
 
                 {collapsed ? <FramePreview nodes={childNodes} frame={data} theme={theme} /> : null}
                     </>
