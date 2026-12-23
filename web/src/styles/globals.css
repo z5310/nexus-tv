@@ -443,13 +443,28 @@
 }
 
 .auth-scene-card {
-    background: linear-gradient(180deg, rgba(14, 24, 38, 0.72) 0%, rgba(8, 16, 28, 0.66) 100%);
+    position: relative;
+    background:
+        radial-gradient(ellipse 72% 110px at 50% -24px, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.06) 46%, transparent 80%),
+        linear-gradient(180deg, rgba(14, 24, 38, 0.72) 0%, rgba(8, 16, 28, 0.66) 100%);
     border: 1px solid rgba(148, 197, 255, 0.16);
     box-shadow:
         0 24px 64px -20px rgba(2, 6, 14, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        inset 0 1px 0 rgba(186, 230, 253, 0.16);
     -webkit-backdrop-filter: blur(22px) saturate(135%);
     backdrop-filter: blur(22px) saturate(135%);
+}
+
+.auth-scene-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 32px auto 32px;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.88), rgba(129, 140, 248, 0.48), transparent);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.48);
+    pointer-events: none;
+    z-index: 5;
 }
 
 .auth-scene-eyebrow {

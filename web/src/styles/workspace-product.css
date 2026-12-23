@@ -1111,6 +1111,24 @@
         inset 0 1px 0 rgba(186, 230, 253, 0.22);
 }
 
+.dark .app-user-workspace .app-workspace-brand-mark {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: 0 0 0 1.5px rgba(125, 211, 252, 0.34), 0 4px 16px -4px rgba(56, 189, 248, 0.42) !important;
+    overflow: hidden !important;
+}
+
+.dark .app-user-workspace .app-workspace-brand-mark > img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 999px !important;
+    object-fit: cover !important;
+}
+
 .dark .app-user-workspace .workspace-dock-rail::before {
     content: "";
     position: absolute;

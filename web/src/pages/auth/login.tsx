@@ -1,6 +1,5 @@
 import { type FormEvent, useEffect, useState, type ReactNode } from "react";
 import { App, Button, Divider, Input, Segmented } from "antd";
-import { ArrowRight } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { getAuthSession, getAuthSettings, linuxDOLoginURL, login } from "@/services/api/auth";
@@ -94,7 +93,7 @@ export default function LoginPage() {
                 />
             </AuthField>
             </>}
-            <Button type="primary" htmlType="submit" size="large" block loading={submitting} icon={<ArrowRight className="size-4" />} iconPlacement="end">
+            <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
                 登录
             </Button>
             {linuxdoEnabled ? (

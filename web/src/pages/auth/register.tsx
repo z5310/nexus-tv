@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { App, Button, Checkbox, Divider, Input, Modal, Segmented } from "antd";
-import { ArrowRight, FileText, Info, LockKeyhole, TriangleAlert } from "lucide-react";
+import { FileText, Info, LockKeyhole, TriangleAlert } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { getAuthSession, getAuthSettings, linuxDOLoginURL, register } from "@/services/api/auth";
@@ -38,7 +38,7 @@ export default function RegisterPage() {
     // 且只在确认拿到设置（settings 非空）后回退；接口失败时不猜标题，避免展示
     // 与后台真实配置不符的协议名。
     // 标题统一去掉书号后由页面补《》，避免后台已填《》时出现双书名号。
-    const agreementTitle = ((settings?.agreementTitle || "").trim() || `${brandName}服务协议`).replace(/^《|》$/g, "");
+    const agreementTitle = ((settings?.agreementTitle || "").trim() || `${brandName}服务协议`).replace(/^《|》$/g, "").replaceAll("影策", "鲸幕");
     const agreementContent = (settings?.agreementContent || "").trim();
     const agreementParagraphs = agreementContent ? agreementContent.split(/\n\s*\n/) : [];
 
@@ -189,7 +189,7 @@ export default function RegisterPage() {
                 </div>
             ) : null}
 
-            <Button type="primary" htmlType="submit" size="large" block loading={submitting} disabled={disabled || registerCountdown > 0 || !agreementAccepted} icon={<ArrowRight className="size-4" />} iconPlacement="end">
+            <Button type="primary" htmlType="submit" size="large" block loading={submitting} disabled={disabled || registerCountdown > 0 || !agreementAccepted}>
                 {registerCountdown > 0 ? `${registerCountdown} 秒后可重试` : "创建账号"}
             </Button>
             {settings?.linuxdoEnabled && !settings.smsAndEmailRegistration ? (

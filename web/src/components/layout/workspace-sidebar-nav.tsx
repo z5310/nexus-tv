@@ -106,8 +106,8 @@ function WorkspaceSwitcher({ onNavigate }: { onNavigate: () => void }) {
         <div className="app-workspace-sidebar-brand-row relative shrink-0 flex items-center justify-center">
             <Link to="/" onClick={onNavigate} className="app-workspace-sidebar-brand-button group" aria-label={`${appearance.brandName}首页`} title={appearance.brandName}>
                 <BrandLogoFrame
-                    className="app-workspace-brand-mark grid size-9 shrink-0 place-items-center rounded-xl shadow-sm"
-                    logoClassName="size-5 object-contain"
+                    className="app-workspace-brand-mark grid size-11 shrink-0 place-items-center overflow-hidden rounded-full"
+                    logoClassName="size-11 rounded-full object-cover"
                     alt=""
                     fallback={<InfinityIcon className="size-4" strokeWidth={2.2} />}
                 />

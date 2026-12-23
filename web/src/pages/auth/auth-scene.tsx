@@ -55,12 +55,34 @@ export function AuthScene() {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [failedPosterURL, setFailedPosterURL] = useState("");
     const [failedVideoURL, setFailedVideoURL] = useState("");
+    const [coveringEyes, setCoveringEyes] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
     const recovery = location.pathname === "/forgot-password";
     const activeTab = location.pathname === "/register" ? "register" : "login";
     const copy = recovery ? authCopy.recovery : activeTab === "register" ? authCopy.register : authCopy.login;
     const resolvedVideoUrl = appearance.authVideoConfigured && appearance.authVideoUrl ? appearance.authVideoUrl : "/auth/login-bg.mp4";
     const resolvedPosterUrl = appearance.authVideoPosterConfigured ? appearance.authVideoPosterUrl : "";
     const hasVideo = Boolean(resolvedVideoUrl && failedVideoURL !== resolvedVideoUrl);
+
+    useEffect(() => {
+        const card = cardRef.current;
+        if (!card) return;
+        const isPasswordField = (target: EventTarget | null) =>
+            target instanceof HTMLInputElement && (target.type === "password" || target.id.toLowerCase().includes("password") || target.autocomplete.includes("password"));
+        const onFocusIn = (event: FocusEvent) => {
+            if (isPasswordField(event.target)) setCoveringEyes(true);
+        };
+        const onFocusOut = (event: FocusEvent) => {
+            if (isPasswordField(event.relatedTarget)) return;
+            setCoveringEyes(false);
+        };
+        card.addEventListener("focusin", onFocusIn);
+        card.addEventListener("focusout", onFocusOut);
+        return () => {
+            card.removeEventListener("focusin", onFocusIn);
+            card.removeEventListener("focusout", onFocusOut);
+        };
+    }, [activeTab, recovery]);
 
     useEffect(() => {
         if (!hasVideo) return;
@@ -100,9 +122,9 @@ export function AuthScene() {
                     <div aria-hidden className="auth-scene-hero-overlay absolute inset-0" />
                     <div aria-hidden className="auth-scene-video-blend absolute inset-y-0 right-0 hidden w-[clamp(140px,16vw,260px)] lg:block" />
                     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5 sm:p-7 lg:p-9">
-                        <Link to="/" className="auth-scene-brand inline-flex items-center gap-2.5 text-sm font-semibold drop-shadow-sm transition-opacity hover:opacity-80">
-                            <BrandLogo theme={theme} className="size-7" alt="" fallback={<span className="size-7 bg-current" style={{ mask: "url(/logo.svg) center / contain no-repeat", WebkitMask: "url(/logo.svg) center / contain no-repeat" }} />} />
-                            {appearance.brandName}
+                        <Link to="/" className="auth-scene-brand inline-flex items-center gap-3 text-base font-semibold tracking-wide text-slate-50 drop-shadow-sm transition-opacity hover:opacity-85">
+                            <BrandLogo theme={theme} className="size-11 shrink-0 rounded-full object-cover ring-1 ring-sky-300/35 shadow-[0_4px_16px_-4px_rgba(56,189,248,0.45)]" alt="" fallback={<span className="size-11 bg-current" style={{ mask: "url(/logo.svg) center / contain no-repeat", WebkitMask: "url(/logo.svg) center / contain no-repeat" }} />} />
+                            <span>{appearance.brandName}</span>
                         </Link>
                     </div>
                 </section>
@@ -113,9 +135,10 @@ export function AuthScene() {
                         返回首页
                     </Link>
 
-                    <div className="flex w-full flex-1 items-center justify-center" style={{ perspective: "1400px" }}>
+                    <div className="flex w-full flex-1 items-center justify-center pt-16" style={{ perspective: "1400px" }}>
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.div
+                                ref={cardRef}
                                 key={recovery ? "recovery" : activeTab}
                                 initial={reducedMotion ? false : { rotateY: activeTab === "register" ? 90 : -90, scale: 0.95 }}
                                 animate={{
@@ -132,10 +155,26 @@ export function AuthScene() {
                                               transition: { duration: 0.18, ease: [0.4, 0.0, 1, 1] },
                                           }
                                 }
-                                className="my-auto w-full max-w-[440px]"
+                                className="relative my-auto w-full max-w-[440px]"
                                 style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden", willChange: "transform" }}
                             >
-                                <div className="auth-scene-card h-auto overflow-hidden rounded-2xl backdrop-blur-2xl">
+                                {!recovery ? (
+                                    <div className="pointer-events-none absolute left-1/2 top-0 z-20 h-[112px] w-[156px] -translate-x-1/2 -translate-y-[84%] select-none" aria-hidden="true">
+                                        <img
+                                            src="/brand/whale-peek.png"
+                                            alt=""
+                                            draggable={false}
+                                            className={`absolute inset-x-0 bottom-0 w-full object-contain transition-all duration-200 ease-out motion-reduce:transition-none ${coveringEyes ? "translate-y-3 scale-95 opacity-0" : "translate-y-0 scale-100 opacity-100"}`}
+                                        />
+                                        <img
+                                            src="/brand/whale-cover.png"
+                                            alt=""
+                                            draggable={false}
+                                            className={`absolute inset-x-0 bottom-0 w-full object-contain transition-all duration-200 ease-out motion-reduce:transition-none ${coveringEyes ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"}`}
+                                        />
+                                    </div>
+                                ) : null}
+                                <div className="auth-scene-card relative z-10 h-auto overflow-hidden rounded-2xl backdrop-blur-2xl">
                                     <section aria-label={copy.title} className={`flex flex-col ${recovery ? "min-h-[520px]" : "min-h-[420px]"}`}>
                                         {recovery ? (
                                             <header className="px-7 pb-5 pt-7 sm:px-8 sm:pt-8">

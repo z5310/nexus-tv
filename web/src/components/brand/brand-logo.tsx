@@ -17,19 +17,19 @@ export function BrandLogo({ className, fallback, alt = "", theme = "auto" }: Bra
     const currentTheme = useActiveTheme();
     const source = appearanceLogoURL(appearance, theme === "auto" ? currentTheme : theme);
     const [failedSource, setFailedSource] = useState<string | null>(null);
-    if (!appearance.logoConfigured) return <>{fallback}</>;
+    const effectiveSource = appearance.logoConfigured ? source : "/brand/whale-logo.png";
     // A configured custom logo must never fall through to the built-in brand
     // when its file becomes unavailable. Keep its footprint neutral instead.
-    if (failedSource === source) return <span className={cn("block", className)} aria-hidden="true" />;
+    if (failedSource === effectiveSource) return appearance.logoConfigured ? <span className={cn("block", className)} aria-hidden="true" /> : <>{fallback}</>;
     return (
         <img
-            src={source}
+            src={effectiveSource}
             alt={alt}
-            className={cn("block object-contain", className)}
+            className={cn("block rounded-xl object-cover", className)}
             draggable={false}
             onError={(event) => {
                 event.currentTarget.style.visibility = "hidden";
-                setFailedSource(source);
+                setFailedSource(effectiveSource);
             }}
         />
     );
