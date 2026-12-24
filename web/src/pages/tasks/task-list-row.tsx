@@ -1,3 +1,4 @@
+import { FrostedCard } from "@/components/ui/frosted-card";
 import { Button } from "antd";
 import { IconButton } from "@/components/ui/base/buttons";
 import { Tooltip } from "@/components/ui/base/tooltip";
@@ -41,7 +42,7 @@ export function TaskListRow({
     const stageLabel = generationTaskStageLabel(task);
     const showsProgress = generationTaskShowsProgress(task);
     return (
-        <article className={`product-collection-card task-record-row group${isFailed ? " is-attention" : ""}`}>
+        <FrostedCard as="article" className={`product-collection-card task-record-row group${isFailed ? " is-attention" : ""}`}>
             <TaskPreviewThumbnail task={task} onOpen={onPreview} />
             <div className="task-record-main">
                 <div className="task-record-heading">
@@ -100,7 +101,7 @@ export function TaskListRow({
                     </Tooltip>
                 ) : null}
             </div>
-        </article>
+        </FrostedCard>
     );
 }
 

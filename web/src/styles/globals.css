@@ -3022,21 +3022,23 @@
         background: var(--control-switch-off-handle) !important;
     }
 
-    /* 自研 Switch（data-state on/off）上下文语义覆盖：插件开关保持绿/中性双态。 */
+    /* 自研 Switch（data-state on/off）上下文语义覆盖：与工作区天蓝磨砂风格保持一致。 */
     :where([data-slot="switch"].plugin-state-switch[data-state="on"]) {
-        background: var(--plugin-switch-checked-bg) !important;
+        background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important;
+        border-color: rgba(56, 189, 248, 0.62) !important;
     }
 
     :where([data-slot="switch"].plugin-state-switch[data-state="on"]:not(:disabled)):hover {
-        background: var(--plugin-switch-checked-hover-bg) !important;
+        background: linear-gradient(135deg, #56c8fb 0%, #1eaef0 100%) !important;
     }
 
     :where([data-slot="switch"].plugin-state-switch[data-state="off"]) {
-        background: var(--plugin-switch-off-bg) !important;
+        background: rgba(148, 197, 255, 0.14) !important;
+        border-color: rgba(148, 197, 255, 0.28) !important;
     }
 
     :where([data-slot="switch"].plugin-state-switch[data-state="off"]:not(:disabled)):hover {
-        background: var(--plugin-switch-off-hover-bg) !important;
+        background: rgba(148, 197, 255, 0.22) !important;
     }
 
     :where(.ant-switch):focus-visible {

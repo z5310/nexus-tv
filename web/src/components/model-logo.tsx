@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { Button, Input, Tooltip, type InputRef } from "antd";
 import { AudioLines, Check, Cpu, Film, Grid2X2, Image, Layers3, MessageSquare, Search, X } from "lucide-react";
 
@@ -52,7 +52,7 @@ function loadIcon(icon?: string) {
     return promise;
 }
 
-export function ModelLogo({ icon: rawIcon, size = 18, className }: { icon?: string; size?: number; className?: string }) {
+export function ModelLogo({ icon: rawIcon, size = 18, className, fallback }: { icon?: string; size?: number; className?: string; fallback?: ReactNode }) {
     const icon = resolveIconId(rawIcon);
     const [Icon, setIcon] = useState<LobeIconComponent | undefined>(() => (icon ? iconRegistry.get(icon) : undefined));
     useEffect(() => {
@@ -69,7 +69,7 @@ export function ModelLogo({ icon: rawIcon, size = 18, className }: { icon?: stri
             cancelled = true;
         };
     }, [icon]);
-    if (!Icon) return <Cpu className={cn("shrink-0 text-foreground/45", className)} size={size} aria-hidden />;
+    if (!Icon) return fallback ?? <Cpu className={cn("shrink-0 text-foreground/45", className)} size={size} aria-hidden />;
     return <Icon size={size} className={cn("shrink-0", className)} aria-hidden />;
 }
 

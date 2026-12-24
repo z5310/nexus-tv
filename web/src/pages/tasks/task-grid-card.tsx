@@ -1,3 +1,4 @@
+import { FrostedCard } from "@/components/ui/frosted-card";
 import { Button } from "antd";
 import { IconButton } from "@/components/ui/base/buttons";
 import { Tooltip } from "@/components/ui/base/tooltip";
@@ -22,7 +23,7 @@ export function TaskGridCard({ task, actingId, onOpen, onRetry }: { task: Genera
     const showsProgress = generationTaskShowsProgress(task);
     const Icon = fallbackVideo ? Video : task.type.includes("image") ? ImageIcon : FileText;
     return (
-        <article className={`product-collection-card task-grid-card${isFailed ? " is-attention" : ""}`}>
+        <FrostedCard as="article" className={`product-collection-card task-grid-card${isFailed ? " is-attention" : ""}`}>
             <div className="task-grid-thumb">
                 {thumbnailUrl ? (
                     <MediaPreview src={thumbnailUrl} kind="image" loading="lazy" className="h-full w-full object-cover" />
@@ -72,6 +73,6 @@ export function TaskGridCard({ task, actingId, onOpen, onRetry }: { task: Genera
                 ) : null}
                 {isFailed ? <p className="task-grid-error" title={task.error || undefined}>{taskAttentionReason(task)}</p> : null}
             </div>
-        </article>
+        </FrostedCard>
     );
 }

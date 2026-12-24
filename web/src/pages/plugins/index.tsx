@@ -1,5 +1,6 @@
 import { CollectionToolbar } from "@/components/layout/collection-toolbar";
 import { App, Button, Input, Modal, Typography } from "antd";
+import { FrostedCard } from "@/components/ui/frosted-card";
 import { Switch } from "@/components/ui/base/switch";
 import { AudioLines, CalendarDays, CheckCircle2, Clock3, ExternalLink, Film, FolderOpen, Image as ImageIcon, MessageSquareText, PlugZap, RefreshCw, Search, Settings2, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -12,6 +13,8 @@ import "@/lib/plugins/builtin";
 import { EAGLE_PLUGIN_ID } from "@/lib/plugins/builtin/eagle";
 import { PROMPT_OPTIMIZER_PLUGIN_ID } from "@/lib/plugins/builtin/prompt-optimizer";
 import { RUNNINGHUB_PLUGIN_ID } from "@/lib/plugins/builtin/workflows";
+import { ModelLogo } from "@/components/model-logo";
+import { resolvePluginLogoId } from "@/lib/plugins/plugin-icon";
 import { isOfficialApplicationPluginId } from "@/lib/plugins/official-applications";
 import type { PluginManifest, PluginManifestV2, RegisteredPlugin } from "@/lib/plugins/plugin-types";
 import { getEagleLibrary, type EagleFolder } from "@/services/api/eagle";
@@ -354,7 +357,7 @@ export default function PluginsPage() {
                                                         const sourceLabel = pluginSourceLabel(plugin, state);
                                                         const canConfigure = canConfigurePlugin(plugin);
                                                         return (
-                                                            <section key={plugin.manifest.id} className={`product-collection-card plugin-card library-card-surface${trusted ? " is-trusted" : ""}`}>
+                                                            <FrostedCard as="section" key={plugin.manifest.id} className={`product-collection-card plugin-card library-card-surface${trusted ? " is-trusted" : ""}`}>
                                                                 <button
                                                                     type="button"
                                                                     className="plugin-card-main"
@@ -368,7 +371,7 @@ export default function PluginsPage() {
                                                                 >
                                                                     <div className="plugin-card-heading">
                                                                         <span className={`plugin-icon-tile${trusted ? " is-trusted" : ""}`} aria-hidden="true">
-                                                                            <SectionIcon className="size-5" />
+                                                                            <ModelLogo icon={resolvePluginLogoId(plugin.manifest)} size={22} fallback={<SectionIcon className="size-5" />} />
                                                                         </span>
                                                                         <div className="min-w-0 flex-1">
                                                                             <div className="plugin-card-title-row">
@@ -423,6 +426,7 @@ export default function PluginsPage() {
                                                                         {!state?.platformAvailable && state?.blockedReason ? state.blockedReason : enabled ? "已启用" : "已停用"}
                                                                     </span>
                                                                     <Switch
+                                                                        size="sm"
                                                                         className="plugin-state-switch"
                                                                         disabled={!state?.canToggle}
                                                                         checked={enabled}
@@ -448,7 +452,7 @@ export default function PluginsPage() {
                                                                         {installation?.lastError || remote?.error}
                                                                     </Typography.Text>
                                                                 ) : null}
-                                                            </section>
+                                                            </FrostedCard>
                                                         );
                                                     })}
                                                 </div>

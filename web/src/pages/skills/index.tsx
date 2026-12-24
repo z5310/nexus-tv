@@ -1,4 +1,5 @@
 import { CollectionToolbar } from "@/components/layout/collection-toolbar";
+import { FrostedCard } from "@/components/ui/frosted-card";
 import { AppModal } from "@/components/ui/product/app-modal";
 import { App, Button, Dropdown, Input } from "antd";
 import { Tooltip } from "@/components/ui/base/tooltip";
@@ -584,7 +585,7 @@ function SkillCard({ skill, accentKey, categoryLabel, libraryCategories, canCate
             : [{ key: "toggle-added", label: skill.isAdded ? "从我的技能移除" : "加入我的技能", disabled: loading }]),
     ];
     return (
-        <article className={cn("product-collection-card skill-tile", skill.isAdded && "is-added")} data-accent={skillAccent(accentKey)}>
+        <FrostedCard as="article" className={cn("product-collection-card skill-tile", skill.isAdded && "is-added")} data-accent={skillAccent(accentKey)}>
             <div className="skill-tile-head">
                 <span className="skill-tile-glyph" aria-hidden="true">{skillGlyph(skill.skillName)}</span>
                 <div className="skill-tile-heading">
@@ -672,7 +673,7 @@ function SkillCard({ skill, accentKey, categoryLabel, libraryCategories, canCate
                     </Tooltip>
                 </div>
             )}
-        </article>
+        </FrostedCard>
     );
 }
 

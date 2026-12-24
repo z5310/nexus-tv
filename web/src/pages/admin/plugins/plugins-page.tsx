@@ -8,6 +8,8 @@ import { PaginationBar } from "@/pages/admin/components/admin-ui";
 import "@/lib/plugins/builtin";
 import { EAGLE_PLUGIN_ID } from "@/lib/plugins/builtin/eagle";
 import { RUNNINGHUB_PLUGIN_ID } from "@/lib/plugins/builtin/workflows";
+import { ModelLogo } from "@/components/model-logo";
+import { resolvePluginLogoId } from "@/lib/plugins/plugin-icon";
 import { isOfficialApplicationPluginId } from "@/lib/plugins/official-applications";
 import { listRegisteredPlugins } from "@/lib/plugins/plugin-registry";
 import type { PluginManifest, PluginManifestV2 } from "@/lib/plugins/plugin-types";
@@ -131,7 +133,7 @@ export default function AdminPluginsPage() {
             width: 410,
             render: (_, item) => (
                 <div className="flex min-w-0 items-center gap-3">
-                    <PluginBrandIcon pluginId={item.manifest.id} />
+                    <PluginBrandIcon pluginId={item.manifest.id} pluginName={item.manifest.name} />
                     <div className="min-w-0">
                         <div className="flex min-w-0 items-baseline gap-2">
                             <span className="truncate font-medium text-foreground">{item.manifest.name}</span>
@@ -332,10 +334,10 @@ function OverviewItem({ label, value, tone = "default" }: { label: string; value
     );
 }
 
-function PluginBrandIcon({ pluginId: _pluginId }: { pluginId: string }) {
+function PluginBrandIcon({ pluginId, pluginName }: { pluginId: string; pluginName: string }) {
     return (
         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-foreground/65">
-            <PlugZap className="size-4" aria-hidden="true" />
+            <ModelLogo icon={resolvePluginLogoId({ id: pluginId, name: pluginName })} size={20} fallback={<PlugZap className="size-4" aria-hidden="true" />} />
         </span>
     );
 }
