@@ -1314,9 +1314,10 @@ export default function CreatePage() {
                             pauseDuration={1500}
                             deletingSpeed={50}
                             deleteMode="backspace"
-                            typeEffect="fade"
+                            typeEffect="none"
                             mistakes={0.2}
                             cursorStyle="bar"
+                            cursorColor="#38bdf8"
                             cursorGlide
                             showCursor
                         />
