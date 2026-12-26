@@ -57,6 +57,18 @@ func finishProtocolResult(ctx context.Context, config providerConfig, mode strin
 	if len(references) == 0 {
 		return nil, errors.New("声明式协议已完成但没有返回媒体地址")
 	}
+	if strings.TrimSpace(config.BaseURL) != "" {
+		if base, err := url.Parse(strings.TrimSpace(config.BaseURL)); err == nil {
+			for i := range references {
+				raw := strings.TrimSpace(references[i].URL)
+				if strings.HasPrefix(raw, "/") {
+					if rel, err := url.Parse(raw); err == nil {
+						references[i].URL = base.ResolveReference(rel).String()
+					}
+				}
+			}
+		}
+	}
 	if output, handled, err := recoverProtocolMedia(ctx, config, mode, references); handled {
 		if err == nil {
 			attachProtocolUsage(output, mode, result)

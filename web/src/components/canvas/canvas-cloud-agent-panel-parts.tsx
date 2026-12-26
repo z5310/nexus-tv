@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { Live2DAvatar } from "./live2d-avatar";
 import { agentAvatarBundleFileURL, live2DModelURL } from "@/services/api/appearance";
 import { AgentAvatarVideo } from "@/components/canvas/agent-avatar-video";
-import { FluidOrb } from "@/components/ui/fluid-orb";
+import Orb from "@/components/ui/orb";
 import { ArrowLeft, Check, CircleDot, Clock3, Download, History, LoaderCircle, Maximize2, MessageSquarePlus, Minus, PanelRight, PictureInPicture2, RotateCcw, Settings2, ShieldCheck, Trash2, X, Blocks } from "lucide-react";
 import { Button, Input, Popover } from "antd";
 import { CanvasAnchoredDropdown as Dropdown } from "./canvas-anchored-dropdown";
@@ -152,14 +152,20 @@ export const AgentLauncher = memo(function AgentLauncher({
                 transition={{ duration: reducedMotion ? 0 : 0.18 }}
             >
                 {collapsed ? (
-                    <FluidOrb size={30} color="#7164f6" />
+                    <span className="pointer-events-none relative block size-[34px]" aria-hidden="true">
+                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                    </span>
                 ) : live ? (
                     <Live2DAvatar
                         url={resolvedLive2DURL}
                         width={width}
                         height={height}
                         reducedMotion={reducedMotion}
-                        fallback={<FluidOrb size={60} color="#7164f6" />}
+                        fallback={
+                            <span className="pointer-events-none relative block size-[60px]" aria-hidden="true">
+                                <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                            </span>
+                        }
                         onReady={() => setLive2DError("")}
                         onError={setLive2DError}
                     />
@@ -171,7 +177,9 @@ export const AgentLauncher = memo(function AgentLauncher({
                         <span className="sr-only">正在加载助手形象</span>
                     </span>
                 ) : (
-                    <FluidOrb size={60} color="#7164f6" />
+                    <span className="pointer-events-none relative block size-[60px]" aria-hidden="true">
+                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                    </span>
                 )}
                 {appearance.launcherLabel && !collapsed ? <span className="canvas-agent-launcher-label">{appearance.launcherLabel}</span> : null}
                 {live && live2DError ? (

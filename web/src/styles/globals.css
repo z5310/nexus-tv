@@ -16313,28 +16313,30 @@ html:not(.dark) .creation-home .creation-user-message-copy-wrap { box-shadow: 0 
 .creation-home .creation-message-state.is-error { background: color-mix(in srgb, var(--status-error) 12%, transparent); color: var(--status-error); }
 .creation-rail-row-state.is-sync { color: var(--palette-status-warning); }
 
-/* 生成中卡片：按最终画面比例占位（竖图按最大高度收窄），背景只有缓慢漂移的光晕和一条扫过的光带。 */
+/* 生成中卡片：ChatGPT / Gemini 风格柔光极光磨砂画布，缓慢呼吸漂移并带细腻扫光。 */
 .creation-home .creation-media-pending {
-    --creation-pending-accent: var(--status-loading);
-    --gen-steps-ink: var(--creation-text);
-    --gen-steps-muted: var(--creation-muted);
-    --gen-steps-track: color-mix(in srgb, var(--creation-text) 12%, transparent);
-    --gen-steps-accent: var(--creation-pending-accent);
+    --creation-pending-accent: #38bdf8;
+    --gen-steps-ink: rgba(240, 249, 255, 0.92);
+    --gen-steps-muted: rgba(186, 230, 253, 0.56);
+    --gen-steps-track: rgba(148, 197, 255, 0.14);
+    --gen-steps-accent: #38bdf8;
     position: relative;
     display: grid;
     width: min(var(--creation-media-pending-max-width), calc(100% - var(--space-8)), calc(var(--creation-media-pending-max-height) * var(--creation-media-ratio, 1)));
-    min-height: 168px;
+    min-height: 200px;
     grid-template-rows: auto minmax(0, 1fr) auto;
     align-items: stretch;
     gap: var(--space-2);
     isolation: isolate;
     overflow: hidden;
     margin: var(--space-3) 0 0 var(--space-8);
-    border: 0;
-    border-radius: var(--r-lg);
-    background: var(--creation-surface-muted);
-    box-shadow: inset 0 0 0 1px var(--creation-border);
-    padding: var(--space-3);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    border-radius: 18px;
+    background: #0a1220;
+    box-shadow:
+        0 14px 36px -18px rgba(2, 8, 22, 0.72),
+        inset 0 1px 0 rgba(224, 242, 254, 0.14);
+    padding: 14px;
 }
 .creation-home .creation-media-pending[data-sync="interrupted"],
 .creation-home .creation-media-pending[data-saving="retrying"] { --creation-pending-accent: var(--status-warning); }
@@ -16342,24 +16344,47 @@ html:not(.dark) .creation-home .creation-user-message-copy-wrap { box-shadow: 0 
 .creation-home .creation-media-pending-surface {
     position: absolute;
     z-index: -1;
-    inset: 0;
+    inset: -24%;
     overflow: hidden;
+    filter: blur(28px) saturate(135%);
     background:
-        radial-gradient(120% 90% at 16% 0%, color-mix(in srgb, var(--creation-pending-accent) 20%, transparent), transparent 62%),
-        radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--creation-text) 8%, transparent), transparent 64%);
-    animation: creation-pending-drift 6s ease-in-out infinite alternate;
+        radial-gradient(48% 48% at 24% 26%, rgba(56, 189, 248, 0.48), transparent 72%),
+        radial-gradient(52% 46% at 78% 22%, rgba(99, 102, 241, 0.40), transparent 70%),
+        radial-gradient(48% 52% at 62% 82%, rgba(34, 211, 238, 0.34), transparent 72%),
+        radial-gradient(44% 44% at 18% 78%, rgba(186, 230, 253, 0.22), transparent 68%),
+        #0a1220;
+    animation: creation-pending-aurora 9s ease-in-out infinite alternate;
 }
 .creation-home .creation-media-pending-surface::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 34%, color-mix(in srgb, var(--creation-text) 8%, transparent) 50%, transparent 66%);
+    background: linear-gradient(
+        112deg,
+        transparent 28%,
+        rgba(224, 242, 254, 0.14) 46%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(186, 230, 253, 0.10) 54%,
+        transparent 72%
+    );
     content: "";
-    opacity: 0;
     transform: translateX(-100%);
-    animation: creation-pending-sheen 3.4s var(--motion-ease-in-out) infinite;
+    animation: creation-pending-sheen-soft 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 .creation-home .creation-media-pending[data-sync="interrupted"] .creation-media-pending-surface::after,
 .creation-home .creation-media-pending[data-phase="uncertain"] .creation-media-pending-surface::after { display: none; }
+
+@keyframes creation-pending-aurora {
+    0% { transform: scale(1) translate3d(-4%, -3%, 0) rotate(0deg); }
+    50% { transform: scale(1.08) translate3d(3%, 4%, 0) rotate(6deg); }
+    100% { transform: scale(1.04) translate3d(-2%, 5%, 0) rotate(-4deg); }
+}
+
+@keyframes creation-pending-sheen-soft {
+    0% { transform: translateX(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+}
 
 .creation-home .creation-media-pending-spec {
     display: inline-flex;
@@ -16369,17 +16394,20 @@ html:not(.dark) .creation-home .creation-user-message-copy-wrap { box-shadow: 0 
     justify-self: start;
     gap: 6px;
     overflow: hidden;
+    border: 1px solid rgba(224, 242, 254, 0.16);
     border-radius: var(--r-full);
-    background: color-mix(in srgb, var(--creation-surface) 72%, transparent);
-    color: var(--creation-muted);
-    padding: 3px 9px 3px 7px;
-    font-size: var(--fs-label);
+    background: rgba(8, 15, 28, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(224, 242, 254, 0.82);
+    padding: 3px 10px 3px 8px;
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
     line-height: 1.4;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.creation-home .creation-media-pending-spec svg { width: 12px; height: 12px; flex: 0 0 auto; }
+.creation-home .creation-media-pending-spec svg { width: 12px; height: 12px; flex: 0 0 auto; opacity: 0.85; }
 .creation-home .creation-media-pending-spec { grid-row: 1; }
 .creation-home .creation-media-pending-body { grid-row: 2; }
 .creation-home .creation-media-pending-foot { grid-row: 3; }
@@ -16390,7 +16418,7 @@ html:not(.dark) .creation-home .creation-user-message-copy-wrap { box-shadow: 0 
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     padding: var(--space-3) var(--space-2);
     text-align: center;
 }
@@ -16399,25 +16427,30 @@ html:not(.dark) .creation-home .creation-user-message-copy-wrap { box-shadow: 0 
     max-width: 100%;
     align-items: center;
     gap: 8px;
-    color: var(--creation-text);
-    font-size: var(--fs-body);
-    font-weight: 600;
+    color: rgba(248, 252, 255, 0.94);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     line-height: var(--lh-heading);
+    text-shadow: 0 2px 12px rgba(2, 8, 24, 0.55);
 }
 .creation-home .creation-media-pending-title::before {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     flex: 0 0 auto;
     border-radius: var(--r-full);
-    background: var(--creation-pending-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--creation-pending-accent) 18%, transparent);
+    background: #7dd3fc;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.85), 0 0 0 4px rgba(56, 189, 248, 0.18);
     content: "";
-    animation: creation-state-pulse 1.4s ease-in-out infinite;
+    animation: creation-state-pulse 1.6s ease-in-out infinite;
 }
-.creation-home .creation-media-pending-meta { min-height: 1.5em; color: var(--creation-muted); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; line-height: 1.5; }
-.creation-home .creation-media-pending-hint { color: var(--creation-muted); font-size: var(--fs-label); line-height: 1.5; opacity: .85; }
-.creation-home .creation-media-pending-foot { display: flex; min-height: 20px; align-items: flex-end; justify-content: center; }
-.creation-home .creation-media-pending-foot .generation-phase-steps { width: min(220px, 100%); }
+.creation-home .creation-media-pending-meta { min-height: 1.5em; color: rgba(224, 242, 254, 0.68); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.creation-home .creation-media-pending-hint { display: none; }
+.creation-home .creation-media-pending-foot { display: flex; min-height: 12px; align-items: flex-end; justify-content: center; }
+.creation-home .creation-media-pending-foot .generation-phase-steps {
+    width: min(180px, 72%);
+    opacity: 0.88;
+}
 
 /* 页面与任务的连接中断：任务没有失败，恢复监听在后台自动重连，这里只提供“立即刷新”。 */
 .creation-home .creation-sync-notice {

@@ -60,6 +60,7 @@
         "create": {
           "method": "POST",
           "path": "/api/workflow/generate",
+          "originPath": true,
           "contentType": "application/json",
           "body": {
             "workflow_id": {
@@ -80,6 +81,38 @@
                 {
                   "prompt": {
                     "$ref": "request.prompt"
+                  },
+                  "aspect_ratio": {
+                    "$omitEmpty": {
+                      "$switch": {
+                        "cases": [
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1:1"] }, "then": "1:1 (Square)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1024x1024"] }, "then": "1:1 (Square)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "2:3"] }, "then": "2:3 (Portrait Photo)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1024x1536"] }, "then": "2:3 (Portrait Photo)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "3:2"] }, "then": "3:2 (Photo)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1536x1024"] }, "then": "3:2 (Photo)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "3:4"] }, "then": "3:4 (Portrait Standard)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "4:3"] }, "then": "4:3 (Standard)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "9:16"] }, "then": "9:16 (Portrait Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1024x1792"] }, "then": "9:16 (Portrait Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "720x1280"] }, "then": "9:16 (Portrait Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "16:9"] }, "then": "16:9 (Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1792x1024"] }, "then": "16:9 (Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "1280x720"] }, "then": "16:9 (Widescreen)" },
+                          { "when": { "$eq": [{ "$ref": "request.aspectRatio" }, "21:9"] }, "then": "21:9 (Ultrawide)" }
+                        ],
+                        "default": "1:1 (Square)"
+                      }
+                    }
+                  },
+                  "megapixels": {
+                    "$coalesce": [
+                      {
+                        "$ref": "request.providerOptions.zealman-comfyui-image.megapixels"
+                      },
+                      2
+                    ]
                   }
                 }
               ]
@@ -94,6 +127,7 @@
         "poll": {
           "method": "GET",
           "path": "/api/workflow/result",
+          "originPath": true,
           "query": {
             "prompt_id": {
               "$ref": "taskId"
@@ -234,6 +268,7 @@
         "create": {
           "method": "POST",
           "path": "/api/workflow/generate",
+          "originPath": true,
           "contentType": "application/json",
           "body": {
             "workflow_id": {
@@ -254,7 +289,19 @@
                 {
                   "prompt": {
                     "$ref": "request.prompt"
-                  }
+                  },
+                  "ref_image_0": { "$omitEmpty": { "$ref": "request.images.0.value" } },
+                  "ref_image_1": { "$omitEmpty": { "$ref": "request.images.1.value" } },
+                  "ref_image_2": { "$omitEmpty": { "$ref": "request.images.2.value" } },
+                  "ref_image_3": { "$omitEmpty": { "$ref": "request.images.3.value" } },
+                  "ref_image_4": { "$omitEmpty": { "$ref": "request.images.4.value" } },
+                  "ref_image_5": { "$omitEmpty": { "$ref": "request.images.5.value" } },
+                  "ref_image_6": { "$omitEmpty": { "$ref": "request.images.6.value" } },
+                  "ref_image_7": { "$omitEmpty": { "$ref": "request.images.7.value" } },
+                  "ref_image_8": { "$omitEmpty": { "$ref": "request.images.8.value" } },
+                  "ref_audio_0": { "$omitEmpty": { "$ref": "request.audios.0.value" } },
+                  "ref_audio_1": { "$omitEmpty": { "$ref": "request.audios.1.value" } },
+                  "ref_audio_2": { "$omitEmpty": { "$ref": "request.audios.2.value" } }
                 }
               ]
             },
@@ -268,6 +315,7 @@
         "poll": {
           "method": "GET",
           "path": "/api/workflow/result",
+          "originPath": true,
           "query": {
             "prompt_id": {
               "$ref": "taskId"
@@ -394,6 +442,7 @@
         "create": {
           "method": "POST",
           "path": "/api/workflow/generate",
+          "originPath": true,
           "contentType": "application/json",
           "body": {
             "workflow_id": {
@@ -428,6 +477,7 @@
         "poll": {
           "method": "GET",
           "path": "/api/workflow/result",
+          "originPath": true,
           "query": {
             "prompt_id": {
               "$ref": "taskId"

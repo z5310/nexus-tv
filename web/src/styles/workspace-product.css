@@ -1281,8 +1281,10 @@
     color: #f0f9ff !important;
 }
 
-/* 创作主页输入框与最近画布卡片：克制的半透明暗色磨砂玻璃（参考图 2 生成历史栏） */
+/* 创作主页与对话页输入框及最近画布卡片：克制的半透明暗色磨砂玻璃（参考图 2 生成历史栏） */
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer,
+.dark .app-user-workspace .creation-thread-composer .creation-chat-composer,
+.dark .app-user-workspace .creation-chat-composer.is-thread,
 .dark .app-user-workspace .creation-composer,
 .dark .app-user-workspace .creation-empty-suggest .creation-hero-prompt,
 .dark .app-user-workspace .creation-empty-suggest .suggest-card {
@@ -1298,7 +1300,9 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer:focus-within {
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-composer:focus-within,
+.dark .app-user-workspace .creation-thread-composer .creation-chat-composer:focus-within,
+.dark .app-user-workspace .creation-chat-composer.is-thread:focus-within {
     border-color: rgba(56, 189, 248, 0.48) !important;
     background: rgba(14, 22, 34, 0.62) !important;
     box-shadow:
@@ -1307,9 +1311,64 @@
         inset 0 1px 0 rgba(186, 230, 253, 0.10) !important;
 }
 
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-dock .creation-mode-tabs {
+    background: rgba(15, 23, 36, 0.72) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    border-radius: 10px !important;
+}
+
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-dock .creation-mode-button {
+    color: rgba(203, 213, 225, 0.72) !important;
+    border-radius: 8px !important;
+}
+
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-dock .creation-mode-button:hover:not([aria-pressed="true"]):not([aria-selected="true"]) {
+    color: #e2e8f0 !important;
+}
+
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-dock .creation-mode-button:is([aria-pressed="true"], [aria-selected="true"], .is-active) {
+    color: #e0f2fe !important;
+}
+
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-dock .creation-mode-indicator {
+    background: rgba(56, 189, 248, 0.18) !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 12px -4px rgba(56, 189, 248, 0.32) !important;
+}
+
+.dark .app-user-workspace .creation-thread-composer .creation-submit .creation-submit-action {
+    min-width: 72px !important;
+    height: 34px !important;
+    padding: 0 22px !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px -4px rgba(14, 165, 233, 0.5) !important;
+    transition: filter 160ms ease, box-shadow 160ms ease, opacity 160ms ease !important;
+}
+
+.dark .app-user-workspace .creation-thread-composer .creation-submit:not(:disabled):hover .creation-submit-action {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px -4px rgba(56, 189, 248, 0.6) !important;
+}
+
+.dark .app-user-workspace .creation-thread-composer .creation-submit:disabled .creation-submit-action {
+    background: rgba(148, 197, 255, 0.14) !important;
+    color: rgba(226, 238, 255, 0.45) !important;
+    box-shadow: none !important;
+}
+
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-writing-surface,
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-editor,
-.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-mention-container {
+.dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-mention-container,
+.dark .app-user-workspace .creation-thread-composer .creation-chat-writing-surface,
+.dark .app-user-workspace .creation-thread-composer .creation-chat-editor,
+.dark .app-user-workspace .creation-thread-composer .creation-chat-mention-container,
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-writing-surface,
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-editor,
+.dark .app-user-workspace .creation-chat-composer.is-thread .creation-chat-mention-container {
     background: transparent !important;
 }
 
@@ -1377,7 +1436,8 @@
 }
 
 /* 输入框内参考图添加卡片、模型选择与底部发送按钮统一为冷色调磨砂 */
-.dark .app-user-workspace .creation-launchpad .creation-reference-add-button {
+.dark .app-user-workspace .creation-launchpad .creation-reference-add-button,
+.dark .app-user-workspace .creation-thread-composer .creation-reference-add-button {
     background: rgba(148, 197, 255, 0.065) !important;
     border: 1px solid rgba(148, 197, 255, 0.13) !important;
     color: rgba(226, 238, 255, 0.72) !important;
@@ -1385,7 +1445,8 @@
     -webkit-backdrop-filter: blur(12px);
 }
 
-.dark .app-user-workspace .creation-launchpad .creation-reference-add-button:hover:not(:disabled) {
+.dark .app-user-workspace .creation-launchpad .creation-reference-add-button:hover:not(:disabled),
+.dark .app-user-workspace .creation-thread-composer .creation-reference-add-button:hover:not(:disabled) {
     background: rgba(148, 197, 255, 0.12) !important;
     border-color: rgba(148, 197, 255, 0.24) !important;
     color: #f4f8ff !important;

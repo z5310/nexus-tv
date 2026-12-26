@@ -8,7 +8,7 @@ import { Button, Popover } from "antd";
 import { useWorkspaceTopBarMount } from "@/components/layout/workspace-top-bar-extension";
 import { Tooltip } from "@/components/ui/base/tooltip";
 import { Reorder, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { ArrowUp, Brain, Check, ChevronDown, Clapperboard, Clock3, Film, History, Image as ImageIcon, Images, Lightbulb, LoaderCircle, MessageSquareText, Orbit, PenLine, Plus, SlidersHorizontal, Trash2, Upload, WandSparkles, Waves, X } from "lucide-react";
+import { Brain, Check, ChevronDown, Clapperboard, Clock3, Film, History, Image as ImageIcon, Images, Lightbulb, LoaderCircle, MessageSquareText, Orbit, PenLine, Plus, SlidersHorizontal, Trash2, Upload, WandSparkles, Waves, X } from "lucide-react";
 
 import { WorkingGlow } from "@/components/ai/working-indicator";
 import { formatVideoResolutionLabel as videoResolutionLabel } from "@/lib/video-generation-options";
@@ -406,7 +406,7 @@ export function CreationComposer(props: ComposerProps) {
             >
                 {showWorkingGlow ? <WorkingGlow active color="var(--creation-text)" radius="var(--button-radius)" /> : null}
                 {showCost ? <span className="creation-submit-cost" title={routeQuote ? modelQuoteDescription(routeQuote) : undefined}><CreditSymbol /><span>{routeQuote?.estimated ? `预估:${formattedCredits}` : formattedCredits}</span></span> : null}
-                <span className="creation-submit-action" aria-hidden>{showWorkingSpinner ? <LoaderCircle className="size-3.5 animate-spin" /> : <ArrowUp className="size-3.5" />}{props.variant === "empty" ? <span>生成</span> : null}</span>
+                <span className="creation-submit-action" aria-hidden>{showWorkingSpinner ? <LoaderCircle className="size-3.5 animate-spin" /> : <WandSparkles className="size-3.5" />}{props.variant === "empty" ? <span>生成</span> : null}</span>
             </Button>
         </footer>
         <CreationMediaPreviewModal url={previewUrl} type={previewType} onClose={() => setPreviewUrl("")} />
