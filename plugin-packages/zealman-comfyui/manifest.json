@@ -1,0 +1,517 @@
+{
+  "apiVersion": "yingce.plugin/v2",
+  "id": "zealman-comfyui",
+  "name": "Zealman ComfyUI 工作流",
+  "version": "1.0.0",
+  "author": "鲸幕",
+  "description": "通过 Zealman 镜像 API（v8.8）接入 ComfyUI 异步图片、视频与音频工作流。",
+  "permissions": [
+    "generation.run",
+    "media.read"
+  ],
+  "contributes": {
+    "providers": [
+      {
+        "id": "zealman-comfyui-image",
+        "label": "Zealman ComfyUI 图片",
+        "capabilities": [
+          "image"
+        ],
+        "scopes": [
+          "admin.system-channel",
+          "user.custom-channel",
+          "canvas",
+          "creation"
+        ],
+        "requiresPublicMediaUrls": false,
+        "auth": {
+          "type": "none"
+        },
+        "parameters": [
+          {
+            "name": "model",
+            "type": "string",
+            "required": true,
+            "mapping": "workflow_id",
+            "description": "Zealman 面板「API 生成」页已保存的工作流 ID（workflow_id）。"
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "mapping": "input_values.prompt",
+            "description": "生成提示词；若通过 providerOptions.zealman-comfyui-image.input_values 显式传入节点映射，则以显式映射为准。"
+          },
+          {
+            "name": "images",
+            "type": "media[]",
+            "required": false,
+            "mapping": "input_values",
+            "description": "参考图片（公网 URL 或 base64），推荐在 providerOptions.zealman-comfyui-image.input_values 中按「节点ID:字段名」传入。"
+          },
+          {
+            "name": "providerOptions",
+            "type": "object",
+            "required": false,
+            "mapping": "input_values / workflow_id / client_id",
+            "description": "扩展参数，支持 workflow_id、input_values（如 {\"187:text\": \"...\"}）、client_id。"
+          }
+        ],
+        "create": {
+          "method": "POST",
+          "path": "/api/workflow/generate",
+          "contentType": "application/json",
+          "body": {
+            "workflow_id": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-image.workflow_id"
+                },
+                {
+                  "$ref": "request.model"
+                }
+              ]
+            },
+            "input_values": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-image.input_values"
+                },
+                {
+                  "prompt": {
+                    "$ref": "request.prompt"
+                  }
+                }
+              ]
+            },
+            "client_id": {
+              "$omitEmpty": {
+                "$ref": "request.providerOptions.zealman-comfyui-image.client_id"
+              }
+            }
+          }
+        },
+        "poll": {
+          "method": "GET",
+          "path": "/api/workflow/result",
+          "query": {
+            "prompt_id": {
+              "$ref": "taskId"
+            }
+          }
+        },
+        "response": {
+          "taskId": {
+            "$coalesce": [
+              {
+                "$ref": "response.prompt_id"
+              },
+              {
+                "$ref": "taskId"
+              }
+            ]
+          },
+          "status": {
+            "$if": {
+              "condition": {
+                "$eq": [
+                  {
+                    "$ref": "response.success"
+                  },
+                  false
+                ]
+              },
+              "then": "failed",
+              "else": {
+                "$if": {
+                  "condition": {
+                    "$eq": [
+                      {
+                        "$ref": "response.pending"
+                      },
+                      false
+                    ]
+                  },
+                  "then": "succeeded",
+                  "else": "pending"
+                }
+              }
+            }
+          },
+          "message": {
+            "$coalesce": [
+              {
+                "$ref": "response.error"
+              },
+              {
+                "$ref": "response.message"
+              }
+            ]
+          },
+          "images": {
+            "$map": {
+              "from": {
+                "$filter": {
+                  "from": {
+                    "$ref": "response.results"
+                  },
+                  "as": "item",
+                  "where": {
+                    "$eq": [
+                      {
+                        "$ref": "item.type"
+                      },
+                      "image"
+                    ]
+                  }
+                }
+              },
+              "as": "item",
+              "in": {
+                "$ref": "item.url"
+              }
+            }
+          },
+          "errorPaths": [
+            "error"
+          ],
+          "resultEphemeral": true
+        }
+      },
+      {
+        "id": "zealman-comfyui-video",
+        "label": "Zealman ComfyUI 视频",
+        "capabilities": [
+          "video"
+        ],
+        "scopes": [
+          "admin.system-channel",
+          "user.custom-channel",
+          "canvas",
+          "creation"
+        ],
+        "requiresPublicMediaUrls": false,
+        "auth": {
+          "type": "none"
+        },
+        "parameters": [
+          {
+            "name": "model",
+            "type": "string",
+            "required": true,
+            "mapping": "workflow_id",
+            "description": "Zealman 面板「API 生成」页已保存的工作流 ID（workflow_id）。"
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "mapping": "input_values.prompt",
+            "description": "视频生成提示词；若通过 providerOptions.zealman-comfyui-video.input_values 显式传入节点映射，则以显式映射为准。"
+          },
+          {
+            "name": "images",
+            "type": "media[]",
+            "required": false,
+            "mapping": "input_values",
+            "description": "首帧/参考图片（公网 URL 或 base64），推荐在 providerOptions.zealman-comfyui-video.input_values 中按「节点ID:字段名」传入。"
+          },
+          {
+            "name": "audios",
+            "type": "media[]",
+            "required": false,
+            "mapping": "input_values",
+            "description": "参考音频（公网 URL 或 base64）。"
+          },
+          {
+            "name": "providerOptions",
+            "type": "object",
+            "required": false,
+            "mapping": "input_values / workflow_id / client_id",
+            "description": "扩展参数，支持 workflow_id、input_values、client_id。"
+          }
+        ],
+        "create": {
+          "method": "POST",
+          "path": "/api/workflow/generate",
+          "contentType": "application/json",
+          "body": {
+            "workflow_id": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-video.workflow_id"
+                },
+                {
+                  "$ref": "request.model"
+                }
+              ]
+            },
+            "input_values": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-video.input_values"
+                },
+                {
+                  "prompt": {
+                    "$ref": "request.prompt"
+                  }
+                }
+              ]
+            },
+            "client_id": {
+              "$omitEmpty": {
+                "$ref": "request.providerOptions.zealman-comfyui-video.client_id"
+              }
+            }
+          }
+        },
+        "poll": {
+          "method": "GET",
+          "path": "/api/workflow/result",
+          "query": {
+            "prompt_id": {
+              "$ref": "taskId"
+            }
+          }
+        },
+        "response": {
+          "taskId": {
+            "$coalesce": [
+              {
+                "$ref": "response.prompt_id"
+              },
+              {
+                "$ref": "taskId"
+              }
+            ]
+          },
+          "status": {
+            "$if": {
+              "condition": {
+                "$eq": [
+                  {
+                    "$ref": "response.success"
+                  },
+                  false
+                ]
+              },
+              "then": "failed",
+              "else": {
+                "$if": {
+                  "condition": {
+                    "$eq": [
+                      {
+                        "$ref": "response.pending"
+                      },
+                      false
+                    ]
+                  },
+                  "then": "succeeded",
+                  "else": "pending"
+                }
+              }
+            }
+          },
+          "message": {
+            "$coalesce": [
+              {
+                "$ref": "response.error"
+              },
+              {
+                "$ref": "response.message"
+              }
+            ]
+          },
+          "videos": {
+            "$map": {
+              "from": {
+                "$filter": {
+                  "from": {
+                    "$ref": "response.results"
+                  },
+                  "as": "item",
+                  "where": {
+                    "$eq": [
+                      {
+                        "$ref": "item.type"
+                      },
+                      "video"
+                    ]
+                  }
+                }
+              },
+              "as": "item",
+              "in": {
+                "$ref": "item.url"
+              }
+            }
+          },
+          "errorPaths": [
+            "error"
+          ],
+          "resultEphemeral": true
+        }
+      },
+      {
+        "id": "zealman-comfyui-audio",
+        "label": "Zealman ComfyUI 音频",
+        "capabilities": [
+          "audio"
+        ],
+        "scopes": [
+          "admin.system-channel",
+          "user.custom-channel",
+          "canvas",
+          "creation"
+        ],
+        "requiresPublicMediaUrls": false,
+        "auth": {
+          "type": "none"
+        },
+        "parameters": [
+          {
+            "name": "model",
+            "type": "string",
+            "required": true,
+            "mapping": "workflow_id",
+            "description": "Zealman 面板「API 生成」页已保存的工作流 ID（workflow_id）。"
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "mapping": "input_values.prompt",
+            "description": "音频生成提示词。"
+          },
+          {
+            "name": "providerOptions",
+            "type": "object",
+            "required": false,
+            "mapping": "input_values / workflow_id / client_id",
+            "description": "扩展参数，支持 workflow_id、input_values、client_id。"
+          }
+        ],
+        "create": {
+          "method": "POST",
+          "path": "/api/workflow/generate",
+          "contentType": "application/json",
+          "body": {
+            "workflow_id": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-audio.workflow_id"
+                },
+                {
+                  "$ref": "request.model"
+                }
+              ]
+            },
+            "input_values": {
+              "$coalesce": [
+                {
+                  "$ref": "request.providerOptions.zealman-comfyui-audio.input_values"
+                },
+                {
+                  "prompt": {
+                    "$ref": "request.prompt"
+                  }
+                }
+              ]
+            },
+            "client_id": {
+              "$omitEmpty": {
+                "$ref": "request.providerOptions.zealman-comfyui-audio.client_id"
+              }
+            }
+          }
+        },
+        "poll": {
+          "method": "GET",
+          "path": "/api/workflow/result",
+          "query": {
+            "prompt_id": {
+              "$ref": "taskId"
+            }
+          }
+        },
+        "response": {
+          "taskId": {
+            "$coalesce": [
+              {
+                "$ref": "response.prompt_id"
+              },
+              {
+                "$ref": "taskId"
+              }
+            ]
+          },
+          "status": {
+            "$if": {
+              "condition": {
+                "$eq": [
+                  {
+                    "$ref": "response.success"
+                  },
+                  false
+                ]
+              },
+              "then": "failed",
+              "else": {
+                "$if": {
+                  "condition": {
+                    "$eq": [
+                      {
+                        "$ref": "response.pending"
+                      },
+                      false
+                    ]
+                  },
+                  "then": "succeeded",
+                  "else": "pending"
+                }
+              }
+            }
+          },
+          "message": {
+            "$coalesce": [
+              {
+                "$ref": "response.error"
+              },
+              {
+                "$ref": "response.message"
+              }
+            ]
+          },
+          "audios": {
+            "$map": {
+              "from": {
+                "$filter": {
+                  "from": {
+                    "$ref": "response.results"
+                  },
+                  "as": "item",
+                  "where": {
+                    "$eq": [
+                      {
+                        "$ref": "item.type"
+                      },
+                      "audio"
+                    ]
+                  }
+                }
+              },
+              "as": "item",
+              "in": {
+                "$ref": "item.url"
+              }
+            }
+          },
+          "errorPaths": [
+            "error"
+          ],
+          "resultEphemeral": true
+        }
+      }
+    ]
+  }
+}

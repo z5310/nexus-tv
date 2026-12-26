@@ -200,6 +200,13 @@ func protocolMediaBytesOnce(ctx context.Context, config providerConfig, referenc
 	if value == "" {
 		return nil, "", errors.New("声明式协议媒体结果地址为空")
 	}
+	if strings.HasPrefix(value, "/") && strings.TrimSpace(config.BaseURL) != "" {
+		if base, err := url.Parse(strings.TrimSpace(config.BaseURL)); err == nil {
+			if rel, err := url.Parse(value); err == nil {
+				value = base.ResolveReference(rel).String()
+			}
+		}
+	}
 	data, mimeType, err := getProviderExternalBinary(withProviderRequestKind(ctx, "download"), config, value)
 	return data, normalizedMediaMimeType(mimeType, data), err
 }
