@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - codex/create-home-redesign
   workflow_dispatch:
 
 permissions:
