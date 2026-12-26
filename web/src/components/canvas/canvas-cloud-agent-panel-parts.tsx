@@ -153,7 +153,7 @@ export const AgentLauncher = memo(function AgentLauncher({
             >
                 {collapsed ? (
                     <span className="pointer-events-none relative block size-[34px]" aria-hidden="true">
-                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} bleed={2.95} wobble={1} hoverIntensity={0.8} trail={1} rotateOnHover />
                     </span>
                 ) : live ? (
                     <Live2DAvatar
@@ -163,7 +163,7 @@ export const AgentLauncher = memo(function AgentLauncher({
                         reducedMotion={reducedMotion}
                         fallback={
                             <span className="pointer-events-none relative block size-[60px]" aria-hidden="true">
-                                <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                                <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} bleed={2.95} wobble={1} hoverIntensity={0.8} trail={1} rotateOnHover />
                             </span>
                         }
                         onReady={() => setLive2DError("")}
@@ -178,7 +178,7 @@ export const AgentLauncher = memo(function AgentLauncher({
                     </span>
                 ) : (
                     <span className="pointer-events-none relative block size-[60px]" aria-hidden="true">
-                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} hoverIntensity={0.8} trail={1} rotateOnHover />
+                        <Orb colors={["#9c43fe", "#4cc2e9", "#101499"]} bleed={2.95} wobble={1} hoverIntensity={0.8} trail={1} rotateOnHover />
                     </span>
                 )}
                 {appearance.launcherLabel && !collapsed ? <span className="canvas-agent-launcher-label">{appearance.launcherLabel}</span> : null}

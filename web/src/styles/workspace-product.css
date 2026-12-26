@@ -1538,14 +1538,32 @@
 }
 
 /* 比例图标改为细线框样式，选中时高亮为天空蓝 */
-.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .image-size-ratio-icon {
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-ratio-icon, .creation-ratio-preview > span) {
     background: transparent !important;
-    border: 1.5px solid currentColor !important;
-    border-radius: 3px !important;
-    opacity: 0.72;
+    border: 1.25px solid currentColor !important;
+    border-radius: 1.5px !important;
+    opacity: 0.78;
 }
 
-.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .image-size-ratios button[aria-pressed="true"] .image-size-ratio-icon {
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .creation-choice-grid button:has(.creation-ratio-preview) {
+    gap: 4px !important;
+    padding: 8px 6px 6px !important;
+    justify-content: center !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .creation-ratio-preview {
+    height: 22px !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .creation-ratio-preview > span {
+    transform: scale(1.28);
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-ratios button[aria-pressed="true"] .image-size-ratio-icon, .creation-choice-grid button.is-selected .creation-ratio-preview > span, .creation-choice-grid button[aria-pressed="true"] .creation-ratio-preview > span) {
     opacity: 1;
     color: #38bdf8;
 }

@@ -72,6 +72,7 @@ export function CanvasImagePreview({ src = "", storageKey, alt = "图片", onClo
             footer={null}
             centered
             width="min(1160px, calc(100vw - 32px))"
+            maskClosable
             onCancel={onClose}
             className="canvas-image-preview-modal"
         >

@@ -526,6 +526,7 @@ export default function TasksPage() {
                 onCancel={() => setMediaPreview(null)}
                 footer={null}
                 centered
+                maskClosable
                 width="min(1040px, calc(100vw - 32px))"
                 destroyOnHidden
                 className="library-modal task-media-preview-modal"

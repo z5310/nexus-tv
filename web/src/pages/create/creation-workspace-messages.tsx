@@ -687,14 +687,19 @@ export function CreationMessageReferences({ references }: { references: Creation
 export function CreationMediaPreviewModal({ url, type, onClose }: { url: string; type: "image" | "video" | "audio" | "file"; onClose: () => void }) {
     if (type === "image" || type === "video") return (
         <AppModal flush open={Boolean(url)} title={null} footer={null} centered destroyOnHidden width="100vw" onCancel={onClose} className="creation-media-preview-modal is-visual" maskClosable>
-            <div className="creation-media-preview-stage">
+            <div
+                className="creation-media-preview-stage"
+                onClick={(event) => {
+                    if (event.target === event.currentTarget) onClose();
+                }}
+            >
                 {type === "image" ? <img src={url} alt="" draggable={false} /> : <video controls autoPlay playsInline src={url} />}
             </div>
         </AppModal>
     );
 
     return (
-        <AppModal flush open={Boolean(url)} title={null} footer={null} centered destroyOnHidden width="min(1160px, calc(100vw - 32px))" onCancel={onClose} className="creation-media-preview-modal">
+        <AppModal flush open={Boolean(url)} title={null} footer={null} centered destroyOnHidden width="min(1160px, calc(100vw - 32px))" onCancel={onClose} className="creation-media-preview-modal" maskClosable>
             {url && type === "audio" ? <div className="creation-audio-preview"><Music2 /><audio controls autoPlay src={url} /></div> : null}
             {url && type === "file" ? <iframe className="creation-file-preview" src={url} title="文件预览" /> : null}
         </AppModal>
