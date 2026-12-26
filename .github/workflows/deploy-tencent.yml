@@ -59,6 +59,8 @@ jobs:
           file: ${{ matrix.dockerfile }}
           platforms: linux/amd64
           push: true
+          provenance: false
+          sbom: false
           build-args: |
             BUILD_VERSION=sha-${{ steps.meta.outputs.short_sha }}
             BUILD_COMMIT=${{ github.sha }}
