@@ -1360,6 +1360,45 @@
     box-shadow: none !important;
 }
 
+/* 对话记录：用户气泡、助手图标、生成同款按钮与镜号标签统一为深海蓝磨砂 + 天空蓝层级 */
+.dark .app-user-workspace .creation-home .creation-user-message-copy-wrap {
+    background: rgba(14, 24, 38, 0.62) !important;
+    border: 1px solid rgba(148, 197, 255, 0.16) !important;
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    box-shadow:
+        0 8px 24px -14px rgba(2, 6, 14, 0.45),
+        inset 0 1px 0 rgba(224, 242, 254, 0.08) !important;
+}
+
+.dark .app-user-workspace .creation-home .creation-message-mark {
+    background: rgba(18, 32, 52, 0.82) !important;
+    border: 1px solid rgba(148, 197, 255, 0.24) !important;
+    color: #7dd3fc !important;
+    border-radius: 9px !important;
+    box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.12) !important;
+}
+
+.dark .app-user-workspace .creation-home .creation-shot-badge {
+    background: rgba(148, 197, 255, 0.10) !important;
+    border: 1px solid rgba(148, 197, 255, 0.20) !important;
+    color: rgba(224, 242, 254, 0.88) !important;
+}
+
+.dark .app-user-workspace .creation-home .creation-message-variant-action {
+    background: rgba(148, 197, 255, 0.08) !important;
+    border: 1px solid rgba(148, 197, 255, 0.20) !important;
+    color: rgba(224, 242, 254, 0.88) !important;
+    border-radius: 8px !important;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+.dark .app-user-workspace .creation-home .creation-message-variant-action:hover {
+    background: rgba(56, 189, 248, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    color: #f0f9ff !important;
+}
+
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-writing-surface,
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-editor,
 .dark .app-user-workspace .creation-composer-stage.is-home-mode .creation-chat-mention-container,
@@ -1522,6 +1561,14 @@
     color: rgba(214, 228, 244, 0.78) !important;
     box-shadow: none !important;
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+.dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu .image-size-auto {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
 }
 
 .dark :is(.app-user-overlays, .app-product-overlays) .creation-parameter-menu :is(.image-size-tiers button, .image-size-ratios button, .image-size-auto, .creation-choice-grid button):hover {
